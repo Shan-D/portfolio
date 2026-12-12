@@ -1,12 +1,15 @@
 import { useEffect, useRef } from "react";
+import { useLocation } from "react-router";
 import { gsap, ScrollTrigger, useGSAP } from "../../animations/gsap-config";
 
 /**
- * 2px scroll-progress hairline pinned to the bottom edge of the sticky navbar.
- * Driven by ScrollTrigger scrub on GPU-composited scaleX; hidden under reduced motion.
+ * 3px scroll-progress hairline pinned to the bottom edge of the sticky navbar.
+ * Uses GSAP ScrollTrigger scrub when motion is enabled, and direct instant
+ * scroll-ratio updates when prefers-reduced-motion: reduce is active.
  */
 export function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
 
   useGSAP(
     () => {
@@ -14,6 +17,7 @@ export function ScrollProgress() {
       if (!bar) return;
 
       const mm = gsap.matchMedia();
+
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.set(bar, { scaleX: 0, transformOrigin: "left center" });
 
@@ -39,9 +43,30 @@ export function ScrollProgress() {
         };
       });
 
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        const updateDirect = () => {
+          const maxScroll = Math.max(
+            1,
+            document.documentElement.scrollHeight - window.innerHeight
+          );
+          const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          bar.style.transformOrigin = "left center";
+          bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        };
+
+        updateDirect();
+        window.addEventListener("scroll", updateDirect, { passive: true });
+        window.addEventListener("resize", updateDirect, { passive: true });
+
+        return () => {
+          window.removeEventListener("scroll", updateDirect);
+          window.removeEventListener("resize", updateDirect);
+        };
+      });
+
       return () => mm.revert();
     },
-    { scope: barRef }
+    { scope: barRef, dependencies: [pathname], revertOnUpdate: true }
   );
 
   // Keep measurements accurate when fonts load or content height changes.

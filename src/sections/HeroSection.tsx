@@ -73,6 +73,7 @@ export function HeroSection() {
             >
               <a
                 href="#projects"
+                data-cursor="magnetic"
                 className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#F2F4F8] px-6 py-3 text-sm font-semibold text-[#07080C] transition-colors duration-200 hover:bg-[#4F8BFF] hover:text-[#07080C] sm:w-auto"
               >
                 <span>Explore My Work</span>
@@ -84,6 +85,7 @@ export function HeroSection() {
 
               <a
                 href="#contact"
+                data-cursor="magnetic"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[rgba(242,244,248,0.18)] bg-[#151924]/70 px-6 py-3 text-sm font-medium text-[#F2F4F8] transition-colors duration-200 hover:border-[#4F8BFF]/50 hover:bg-[#1C2230] sm:w-auto"
               >
                 <span>Get In Touch</span>

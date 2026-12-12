@@ -2,7 +2,7 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import { HomePage } from "../pages/HomePage";
 import { ProjectDetailPage } from "../pages/ProjectDetailPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
-import { PointerSpotlight } from "../components/layout/PointerSpotlight";
+import { CustomCursor } from "../components/layout/CustomCursor";
 
 const router = createBrowserRouter([
   {
@@ -22,7 +22,7 @@ const router = createBrowserRouter([
 export function App() {
   return (
     <>
-      <PointerSpotlight />
+      <CustomCursor />
       <RouterProvider router={router} />
     </>
   );

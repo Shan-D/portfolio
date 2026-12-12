@@ -14,6 +14,7 @@ function ProjectActionMeta({ project }: { project: Project }) {
       {project.links.caseStudyReady ? (
         <Link
           to={`/projects/${project.slug}`}
+          data-cursor="magnetic"
           className="group/link inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F2F4F8] px-4 py-2.5 text-sm font-semibold text-[#07080C] transition-colors duration-200 hover:bg-[#4F8BFF] hover:text-[#07080C]"
         >
           <span>{project.links.caseStudyStatusNote}</span>

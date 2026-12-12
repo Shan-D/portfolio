@@ -73,6 +73,108 @@
   }
 }
 
+/* Pointer-reactive enhancements: fine-pointer desktop + no reduced-motion only */
+.pointer-spotlight {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pointer-spotlight {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    background-image: radial-gradient(
+      rgba(242, 244, 248, 0.05) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  .pointer-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background:
+      radial-gradient(
+        320px circle at calc(var(--cursor-x, 0) * 1px) calc(var(--cursor-y, 0) * 1px),
+        rgba(79, 139, 255, 0.06),
+        rgba(124, 92, 255, 0.03) 45%,
+        transparent 72%
+      ),
+      radial-gradient(rgba(122, 167, 255, 0.55) 1px, transparent 1px) 0 0 / 24px 24px;
+    -webkit-mask-image: radial-gradient(
+      320px circle at calc(var(--cursor-x, 0) * 1px) calc(var(--cursor-y, 0) * 1px),
+      #000 0%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      320px circle at calc(var(--cursor-x, 0) * 1px) calc(var(--cursor-y, 0) * 1px),
+      #000 0%,
+      transparent 100%
+    );
+  }
+
+  .pointer-spotlight[data-active="true"]::before {
+    opacity: 1;
+  }
+
+  .surface-glow {
+    position: relative;
+  }
+
+  .surface-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(79, 139, 255, 0.05),
+      transparent 70%
+    );
+    padding: 1px;
+  }
+
+  .surface-glow[data-glow-active="true"]::after {
+    opacity: 1;
+  }
+
+  .surface-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 1px;
+    background: radial-gradient(
+      200px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(79, 139, 255, 0.35),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .surface-glow[data-glow-active="true"]::before {
+    opacity: 1;
+  }
+}
+
 .architectural-grid-bg {
   background-image:
     linear-gradient(to right, rgba(242, 244, 248, 0.035) 1px, transparent 1px),

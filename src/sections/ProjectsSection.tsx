@@ -66,7 +66,7 @@ function FlagshipProjectCard({ project }: { project: Project }) {
     <article
       id={`project-${project.slug}`}
       data-reveal-block
-      className="group rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 transition-colors duration-300 hover:border-[#4F8BFF]/35 sm:p-8 lg:p-10"
+      className="surface-glow group rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 transition-colors duration-300 hover:border-[#4F8BFF]/35 sm:p-8 lg:p-10"
     >
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
@@ -129,7 +129,7 @@ function CompactEditorialProjectCard({ project }: { project: Project }) {
     <article
       id={`project-${project.slug}`}
       data-reveal-block
-      className="group flex flex-col rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 transition-colors duration-300 hover:border-[#4F8BFF]/35 sm:p-8"
+      className="surface-glow group flex flex-col rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 transition-colors duration-300 hover:border-[#4F8BFF]/35 sm:p-8"
     >
       <ProjectCategoryHeader project={project} />
 
@@ -202,7 +202,7 @@ function UtilitySpotlightCard({ project }: { project: Project }) {
     <article
       id={`project-${project.slug}`}
       data-reveal-block
-      className="group rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 transition-colors duration-300 hover:border-[#4F8BFF]/35 sm:p-8 lg:p-10"
+      className="surface-glow group rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 transition-colors duration-300 hover:border-[#4F8BFF]/35 sm:p-8 lg:p-10"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <ProjectCategoryHeader project={project} />

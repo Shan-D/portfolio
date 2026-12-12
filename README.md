@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shanaka Dilsara — Personal Developer Portfolio
 
-## Getting Started
+Static personal developer portfolio built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, **GSAP (ScrollTrigger)**, **Lucide Icons**, and an optional lazy-loaded **Three.js / React Three Fiber** hero lattice.
 
-First, run the development server:
+## Source-of-Truth Documentation
+
+- [docs/PORTFOLIO_BRIEF.md](docs/PORTFOLIO_BRIEF.md)
+- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)
+- [docs/CONTENT_INVENTORY.md](docs/CONTENT_INVENTORY.md)
+- [docs/ANIMATION_SPEC.md](docs/ANIMATION_SPEC.md)
+- [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md)
+- [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md)
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Verification Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npm run preview
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Current Phase
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Homepage Prototype:** Navigation, Hero, Selected Projects (`01`–`04`), About, Interactive 7-Category Skills, Contact, and Footer.
+- **Next Phase (Pending Homepage Approval):** Individual `/projects/:slug` case-study pages and static SEO prerendering.

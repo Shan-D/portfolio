@@ -1,0 +1,67 @@
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router";
+import { ScrollTrigger, useGSAP } from "../animations/gsap-config";
+import {
+  refreshScrollTriggersOnFonts,
+  setupSectionScrollAnimations,
+} from "../animations/scroll-animations";
+import { profileData } from "../data/profile";
+import { SkipLink } from "../components/layout/SkipLink";
+import { Navbar } from "../components/layout/Navbar";
+import { Footer } from "../components/layout/Footer";
+import { HeroSection } from "../sections/HeroSection";
+import { ProjectsSection } from "../sections/ProjectsSection";
+import { AboutSection } from "../sections/AboutSection";
+import { SkillsSection } from "../sections/SkillsSection";
+import { ContactSection } from "../sections/ContactSection";
+
+export function HomePage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  const { hash } = useLocation();
+
+  useGSAP(
+    () => {
+      if (!pageRef.current) return;
+      setupSectionScrollAnimations(pageRef.current);
+    },
+    { scope: pageRef }
+  );
+
+  useEffect(() => {
+    return refreshScrollTriggersOnFonts();
+  }, []);
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const targetId = hash.replace(/^#/, "");
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView();
+      ScrollTrigger.refresh();
+    }
+  }, [hash]);
+
+  return (
+    <div ref={pageRef} className="min-h-screen bg-[#07080C] text-[#F2F4F8]">
+      <title>{profileData.name} — Software Developer</title>
+      <meta
+        name="description"
+        content="Personal developer portfolio of Shanaka Dilsara — Software Developer, Technology Enthusiast, and Content Creator."
+      />
+      <SkipLink />
+      <Navbar />
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        <HeroSection />
+        <ProjectsSection />
+        <AboutSection />
+        <SkillsSection />
+        <ContactSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}

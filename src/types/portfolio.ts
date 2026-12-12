@@ -1,0 +1,183 @@
+export type ProjectNumber = "01" | "02" | "03" | "04";
+
+export type ProjectStatusKey =
+  | "completed"
+  | "production-ready"
+  | "backend-completed"
+  | "frontend-in-progress";
+
+export type HomeLayoutVariant =
+  | "flagship-split"
+  | "editorial-feature"
+  | "architectural-panel"
+  | "utility-spotlight";
+
+export interface ProjectStatusBadge {
+  key: ProjectStatusKey;
+  label: string;
+}
+
+export interface ProjectStatusPart {
+  area: string;
+  state: "completed" | "in-progress";
+  summary: string;
+}
+
+export interface ProjectStatus {
+  summaryLabel: string;
+  badges: ProjectStatusBadge[];
+  parts?: ProjectStatusPart[];
+}
+
+export interface ProjectLinks {
+  repositoryUrl?: string;
+  liveDemoUrl?: string;
+  repositoryStatusNote: string;
+  liveDemoStatusNote?: string;
+  caseStudyReady: boolean;
+  caseStudyStatusNote: string;
+}
+
+export interface ConceptArchitectureNode {
+  id: string;
+  label: string;
+  shortLabel: string;
+  detail: string;
+  tone: "blue" | "violet" | "emerald" | "amber" | "neutral";
+}
+
+export interface ProjectConceptVisual {
+  badgeLabel: string;
+  title: string;
+  subtitle: string;
+  nodes: ConceptArchitectureNode[];
+  footerNote: string;
+}
+
+export interface MediaAsset {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
+export interface CaseStudyArchitectureLayer {
+  id: string;
+  layer: string;
+  technology: string;
+  responsibility: string;
+  connectsTo?: string;
+  tone: "blue" | "violet" | "emerald" | "amber" | "neutral";
+}
+
+export interface CaseStudyTechRole {
+  name: string;
+  role: string;
+  category: string;
+}
+
+export interface CaseStudyImplementationArea {
+  id: string;
+  title: string;
+  summary: string;
+  details: string[];
+}
+
+export interface CaseStudyDecision {
+  challenge: string;
+  decision: string;
+  rationale: string;
+}
+
+export interface CaseStudyData {
+  overview: {
+    headline: string;
+    paragraphs: string[];
+    scopeMetadata: Array<{ label: string; value: string }>;
+  };
+  objectives: string[];
+  architecture: {
+    summary: string;
+    layers: CaseStudyArchitectureLayer[];
+    dataFlowSteps: string[];
+  };
+  technologyStack: CaseStudyTechRole[];
+  coreImplementation: CaseStudyImplementationArea[];
+  challengesAndDecisions: CaseStudyDecision[];
+  scopeMaturity?: {
+    implemented: string[];
+    futureImprovements: string[];
+  };
+  visualsNote: string;
+  disclaimer?: string;
+}
+
+export interface Project {
+  slug: string;
+  projectNumber: ProjectNumber;
+  name: string;
+  category: string;
+  shortDescription: string;
+  homeLayout: HomeLayoutVariant;
+  status: ProjectStatus;
+  technologies: string[];
+  keyContributions: string[];
+  disclaimer?: string;
+  screenshot?: MediaAsset;
+  conceptVisual: ProjectConceptVisual;
+  links: ProjectLinks;
+  caseStudy?: CaseStudyData;
+}
+
+export type SkillCategoryId =
+  | "programming-languages"
+  | "frontend-development"
+  | "backend-development"
+  | "desktop-application-development"
+  | "game-interactive-technologies"
+  | "databases-cloud-infrastructure"
+  | "development-engineering";
+
+export interface SkillItem {
+  name: string;
+  relatedProjectSlugs: string[];
+}
+
+export interface SkillCategory {
+  id: SkillCategoryId;
+  label: string;
+  shortLabel: string;
+  summary: string;
+  iconKey:
+    | "code"
+    | "layout"
+    | "server"
+    | "monitor"
+    | "gamepad"
+    | "database"
+    | "shield";
+  items: SkillItem[];
+}
+
+export interface SocialProfileSlot {
+  id: "email" | "github" | "linkedin" | "creator";
+  label: string;
+  href?: string;
+  displayValue: string;
+  available: boolean;
+}
+
+export interface ProfileData {
+  name: string;
+  monogram: string;
+  headline: string;
+  descriptor: string;
+  heroSupportingText: string;
+  aboutIntroduction: string;
+  aboutPillars: Array<{
+    title: string;
+    description: string;
+  }>;
+  cvUrl?: string;
+}

@@ -1,0 +1,65 @@
+import { Cpu, Lock, Wrench } from "lucide-react";
+import { profileData } from "../data/profile";
+import { Container } from "../components/layout/Container";
+import { SectionHeader } from "../components/shared/SectionHeader";
+
+const pillarIcons = [Cpu, Lock, Wrench] as const;
+
+export function AboutSection() {
+  return (
+    <section
+      id="about"
+      className="border-b border-[rgba(242,244,248,0.08)] bg-[#0E1118]/70 py-16 sm:py-24 lg:py-28"
+    >
+      <Container>
+        <SectionHeader
+          index="02"
+          eyebrow="ABOUT"
+          title="Engineering with Clarity, Security, and Maintainability"
+        />
+
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <div data-reveal-block className="lg:sticky lg:top-28 lg:col-span-6 lg:self-start">
+            <p className="max-w-[62ch] text-base leading-relaxed text-[#F2F4F8] sm:text-lg">
+              {profileData.aboutIntroduction}
+            </p>
+            <div className="mt-8 h-px w-full hairline-rule" aria-hidden="true" />
+            <p className="mt-6 max-w-[58ch] text-sm leading-relaxed text-[#A0A8B8] sm:text-base">
+              Across web, backend API, and desktop engineering, I prioritize clear
+              architectural boundaries, practical reliability, and secure-by-default
+              design—continuously exploring cybersecurity principles and modern
+              systems tooling.
+            </p>
+          </div>
+
+          <div className="space-y-4 lg:col-span-6">
+            {profileData.aboutPillars.map((pillar, index) => {
+              const Icon = pillarIcons[index % pillarIcons.length] ?? Cpu;
+              return (
+                <div
+                  key={pillar.title}
+                  data-reveal-block
+                  className="rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[rgba(242,244,248,0.14)] bg-[#1C2230] text-[#7AA7FF]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-base font-semibold text-[#F2F4F8] sm:text-lg">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#A0A8B8]">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

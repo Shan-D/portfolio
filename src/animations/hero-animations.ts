@@ -1,0 +1,89 @@
+import { gsap } from "./gsap-config";
+
+export function setupHeroAnimations(container: HTMLElement): void {
+  const mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    tl.from("[data-hero-descriptor]", {
+      opacity: 0,
+      y: 14,
+      duration: 0.45,
+      clearProps: "transform,opacity",
+    })
+      .from(
+        "[data-hero-headline-line]",
+        {
+          opacity: 0,
+          y: 22,
+          stagger: 0.08,
+          duration: 0.6,
+          clearProps: "transform,opacity",
+        },
+        0.12
+      )
+      .from(
+        "[data-hero-supporting]",
+        {
+          opacity: 0,
+          y: 16,
+          duration: 0.5,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        },
+        0.32
+      )
+      .from(
+        "[data-hero-actions]",
+        {
+          opacity: 0,
+          y: 14,
+          duration: 0.45,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        },
+        0.42
+      )
+      .from(
+        "[data-hero-visual]",
+        {
+          opacity: 0,
+          scale: 0.96,
+          duration: 0.75,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        },
+        0.25
+      );
+  });
+
+  mm.add("(pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
+    const visualEl = container.querySelector<HTMLElement>("[data-hero-parallax]");
+    if (!visualEl) return;
+
+    const xTo = gsap.quickTo(visualEl, "x", { duration: 0.65, ease: "power2.out" });
+    const yTo = gsap.quickTo(visualEl, "y", { duration: 0.65, ease: "power2.out" });
+
+    const handleMove = (event: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      const relX = (event.clientX - rect.left) / rect.width - 0.5;
+      const relY = (event.clientY - rect.top) / rect.height - 0.5;
+      xTo(relX * 14);
+      yTo(relY * 14);
+    };
+
+    const handleLeave = () => {
+      xTo(0);
+      yTo(0);
+    };
+
+    container.addEventListener("pointermove", handleMove, { passive: true });
+    container.addEventListener("pointerleave", handleLeave, { passive: true });
+
+    return () => {
+      container.removeEventListener("pointermove", handleMove);
+      container.removeEventListener("pointerleave", handleLeave);
+    };
+  });
+}

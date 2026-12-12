@@ -1,0 +1,168 @@
+import { Layers } from "lucide-react";
+import type { MediaAsset, ProjectConceptVisual } from "../../types/portfolio";
+import { cn } from "../../lib/cn";
+
+interface ConceptVisualFrameProps {
+  projectName: string;
+  projectNumber: string;
+  screenshot?: MediaAsset;
+  conceptVisual: ProjectConceptVisual;
+  layout?: "vertical" | "horizontal";
+  variant?: "preview" | "detailed";
+}
+
+const nodeToneClasses: Record<
+  ProjectConceptVisual["nodes"][number]["tone"],
+  string
+> = {
+  blue: "border-[#4F8BFF]/40 bg-[#4F8BFF]/12 text-[#7AA7FF]",
+  violet: "border-[#A78BFA]/40 bg-[#7C5CFF]/14 text-[#A78BFA]",
+  emerald: "border-[#34D399]/40 bg-[#34D399]/12 text-[#34D399]",
+  amber: "border-[#FBBF24]/40 bg-[#FBBF24]/12 text-[#FBBF24]",
+  neutral: "border-[rgba(242,244,248,0.18)] bg-[#1C2230] text-[#F2F4F8]",
+};
+
+export function ConceptVisualFrame({
+  projectName,
+  projectNumber,
+  screenshot,
+  conceptVisual,
+  layout = "vertical",
+  variant = "preview",
+}: ConceptVisualFrameProps) {
+  if (screenshot) {
+    return (
+      <figure className="relative overflow-hidden rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118]">
+        <img
+          src={screenshot.src}
+          alt={screenshot.alt}
+          width={screenshot.width}
+          height={screenshot.height}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.02]"
+        />
+        {screenshot.caption ? (
+          <figcaption className="border-t border-[rgba(242,244,248,0.08)] px-4 py-2.5 font-mono text-xs text-[#8D97AB]">
+            {screenshot.caption}
+          </figcaption>
+        ) : null}
+      </figure>
+    );
+  }
+
+  if (variant === "preview") {
+    return (
+      <div className="relative overflow-hidden rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118] p-4 architectural-grid-bg">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#4F8BFF]/10 blur-3xl"
+        />
+        <div data-parallax-media className="relative z-10 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(242,244,248,0.08)] pb-2 font-mono text-[11px] text-[#8D97AB]">
+            <span className="inline-flex items-center gap-1.5">
+              <Layers className="h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+              <span>{conceptVisual.badgeLabel}</span>
+            </span>
+            <span>SYS-{projectNumber}</span>
+          </div>
+
+          <p className="font-display text-sm font-medium text-[#F2F4F8]">
+            {conceptVisual.title}
+          </p>
+
+          <ol
+            aria-label={`${projectName} concept flow`}
+            className={cn(
+              "gap-2",
+              layout === "horizontal"
+                ? "grid grid-cols-1 md:grid-cols-3"
+                : "flex flex-col"
+            )}
+          >
+            {conceptVisual.nodes.map((node, idx) => (
+              <li
+                key={node.id}
+                className="flex items-center gap-2.5 rounded-lg border border-[rgba(242,244,248,0.09)] bg-[#07080C]/75 px-3 py-2"
+              >
+                <span
+                  className={cn(
+                    "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border font-mono text-[11px] font-medium",
+                    nodeToneClasses[node.tone]
+                  )}
+                >
+                  {idx + 1}
+                </span>
+                <span className="truncate font-mono text-xs text-[#F2F4F8]">
+                  {node.shortLabel}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118] p-5 architectural-grid-bg sm:p-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-[#4F8BFF]/10 blur-3xl"
+      />
+      <div className="relative z-10 flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(242,244,248,0.08)] pb-3 font-mono text-xs text-[#8D97AB]">
+          <span className="inline-flex items-center gap-1.5">
+            <Layers className="h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+            <span>{conceptVisual.badgeLabel}</span>
+          </span>
+          <span>SYS-{projectNumber}</span>
+        </div>
+
+        <div>
+          <p className="font-display text-base font-medium text-[#F2F4F8]">
+            {conceptVisual.title}
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-[#A0A8B8]">
+            {conceptVisual.subtitle}
+          </p>
+        </div>
+
+        <ol
+          aria-label={`${projectName} architectural layers`}
+          className={cn(
+            "rounded-lg border border-[rgba(242,244,248,0.1)] bg-[#07080C]/70",
+            layout === "horizontal"
+              ? "grid grid-cols-1 divide-y divide-[rgba(242,244,248,0.08)] md:grid-cols-3 md:divide-x md:divide-y-0"
+              : "divide-y divide-[rgba(242,244,248,0.08)]"
+          )}
+        >
+          {conceptVisual.nodes.map((node, idx) => (
+            <li key={node.id} className="flex items-start gap-3 p-4">
+              <span
+                className={cn(
+                  "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-medium",
+                  nodeToneClasses[node.tone]
+                )}
+              >
+                {idx + 1}
+              </span>
+              <div className="min-w-0">
+                <p className="font-mono text-xs font-medium text-[#F2F4F8] sm:text-sm">
+                  {node.label}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#A0A8B8] sm:text-sm">
+                  {node.detail}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <p className="font-mono text-xs text-[#8D97AB]">
+          {conceptVisual.footerNote}
+        </p>
+      </div>
+    </div>
+  );
+}

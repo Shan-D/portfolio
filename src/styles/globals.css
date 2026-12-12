@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg-canvas: var(--color-bg-canvas);
+  --color-bg-surface: var(--color-bg-surface);
+  --color-bg-card: var(--color-bg-card);
+  --color-bg-elevated: var(--color-bg-elevated);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-accent-primary: var(--color-accent-primary);
+  --color-accent-secondary: var(--color-accent-secondary);
+
+  --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.architectural-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(242, 244, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 244, 248, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(
+      ellipse 60% 52% at 68% 28%,
+      rgba(79, 139, 255, 0.13),
+      rgba(124, 92, 255, 0.065) 45%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 22% 70%,
+      rgba(124, 92, 255, 0.06),
+      transparent 70%
+    );
+}
+
+.hairline-rule {
+  background: linear-gradient(
+    90deg,
+    rgba(79, 139, 255, 0.45),
+    rgba(124, 92, 255, 0.3),
+    rgba(242, 244, 248, 0.06) 65%,
+    transparent
+  );
+}

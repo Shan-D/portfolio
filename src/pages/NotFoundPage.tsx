@@ -1,15 +1,20 @@
+import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router";
 import { profileData } from "../data/profile";
+import { applyDocumentMeta } from "../lib/seo";
 import { SkipLink } from "../components/layout/SkipLink";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
 import { Container } from "../components/layout/Container";
 
 export function NotFoundPage() {
+  useEffect(() => {
+    applyDocumentMeta(`Page Not Found — ${profileData.name}`);
+  }, []);
+
   return (
     <div className="flex min-h-screen flex-col bg-[#07080C] text-[#F2F4F8]">
-      <title>Page Not Found — {profileData.name}</title>
       <SkipLink />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex flex-1 items-center py-20">

@@ -8,6 +8,7 @@ import {
 } from "../animations/scroll-animations";
 import { getProjectBySlug, projects } from "../data/projects";
 import { profileData } from "../data/profile";
+import { applyDocumentMeta } from "../lib/seo";
 import { SkipLink } from "../components/layout/SkipLink";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
@@ -104,11 +105,12 @@ export function ProjectDetailPage() {
     ? project.shortDescription
     : "Technical project case study by Shanaka Dilsara.";
 
+  useEffect(() => {
+    applyDocumentMeta(pageTitle, pageDescription);
+  }, [pageTitle, pageDescription]);
+
   return (
     <div ref={pageRef} className="min-h-screen bg-[#07080C] text-[#F2F4F8]">
-      <title>{pageTitle}</title>
-      <meta name="description" content={pageDescription} />
-
       <SkipLink />
       <Navbar />
 

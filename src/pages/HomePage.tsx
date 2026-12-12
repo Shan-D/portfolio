@@ -6,6 +6,7 @@ import {
   setupSectionScrollAnimations,
 } from "../animations/scroll-animations";
 import { profileData } from "../data/profile";
+import { applyDocumentMeta } from "../lib/seo";
 import { SkipLink } from "../components/layout/SkipLink";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
@@ -32,6 +33,13 @@ export function HomePage() {
   }, []);
 
   useEffect(() => {
+    applyDocumentMeta(
+      `${profileData.name} — Software Developer`,
+      "Personal developer portfolio of Shanaka Dilsara — Software Developer, Technology Enthusiast, and Content Creator."
+    );
+  }, []);
+
+  useEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0);
       return;
@@ -47,11 +55,6 @@ export function HomePage() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-[#07080C] text-[#F2F4F8]">
-      <title>{profileData.name} — Software Developer</title>
-      <meta
-        name="description"
-        content="Personal developer portfolio of Shanaka Dilsara — Software Developer, Technology Enthusiast, and Content Creator."
-      />
       <SkipLink />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="outline-none">

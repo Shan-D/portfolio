@@ -14,7 +14,8 @@ export type HomeLayoutVariant =
 
 export type CaseStudyPresentationVariant =
   | "desktop-architecture"
-  | "fullstack-logistics";
+  | "fullstack-logistics"
+  | "offline-pwa-utility";
 
 export interface ProjectStatusBadge {
   key: ProjectStatusKey;
@@ -108,6 +109,21 @@ export interface CaseStudySchemaEntity {
   tone: "blue" | "violet" | "emerald" | "neutral";
 }
 
+export interface CaseStudyCalculationBlueprint {
+  title: string;
+  subtitle: string;
+  modes: Array<{
+    mode: string;
+    formula: string;
+    precisionNote: string;
+    tone: "blue" | "emerald";
+  }>;
+  a4Zones: Array<{
+    zone: string;
+    content: string;
+  }>;
+}
+
 export interface CaseStudyData {
   presentationVariant: CaseStudyPresentationVariant;
   overview: {
@@ -128,6 +144,7 @@ export interface CaseStudyData {
     subtitle: string;
     entities: CaseStudySchemaEntity[];
   };
+  calculationBlueprint?: CaseStudyCalculationBlueprint;
   technologyStack: CaseStudyTechRole[];
   coreImplementation: {
     heading: string;

@@ -2,7 +2,7 @@ import type { Project } from "../../types/portfolio";
 import { aatsProject } from "./aats";
 import { supplyManagementProject } from "./supply-management";
 import { tradexProject } from "./tradex";
-import { vatInvoiceProject } from "./vat-fuel-tax-invoice-generator";
+import { vatInvoiceProject } from "./vat-invoice-generator";
 
 export const projects: Project[] = [
   aatsProject,

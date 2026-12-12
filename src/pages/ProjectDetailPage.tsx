@@ -298,6 +298,8 @@ export function ProjectDetailPage() {
                       );
                     }
 
+                    const isWipProject = item.slug === "tradex";
+
                     return (
                       <div
                         key={item.slug}
@@ -305,9 +307,15 @@ export function ProjectDetailPage() {
                       >
                         <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#8D97AB]">
                           <span>{item.projectNumber}</span>
-                          <span className="inline-flex items-center gap-1">
+                          <span
+                            className={
+                              isWipProject
+                                ? "inline-flex items-center gap-1 text-[#FBBF24]"
+                                : "inline-flex items-center gap-1"
+                            }
+                          >
                             <Clock className="h-3 w-3" aria-hidden="true" />
-                            <span>Next</span>
+                            <span>{isWipProject ? "In Progress" : "Next"}</span>
                           </span>
                         </div>
                         <p className="mt-1 font-display text-base font-medium text-[#A0A8B8]">

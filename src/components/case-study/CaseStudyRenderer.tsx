@@ -1,10 +1,13 @@
 import {
   ArrowRight,
+  Calculator,
   CheckCircle2,
   Compass,
   Database,
+  FileText,
   FolderGit2,
   GitBranch,
+  Info,
   Layers,
   ShieldCheck,
 } from "lucide-react";
@@ -34,6 +37,7 @@ export function CaseStudyRenderer({
   caseStudy,
 }: CaseStudyRendererProps) {
   const isLogistics = caseStudy.presentationVariant === "fullstack-logistics";
+  const isUtility = caseStudy.presentationVariant === "offline-pwa-utility";
   const hasMaturity = Boolean(caseStudy.scopeMaturity);
   const visualsNum = hasMaturity ? "08" : "07";
   const linksNum = hasMaturity ? "09" : "08";
@@ -63,7 +67,7 @@ export function CaseStudyRenderer({
         <dl
           className={cn(
             "mt-8 grid grid-cols-1 gap-4",
-            isLogistics ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2"
+            isLogistics || isUtility ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2"
           )}
         >
           {caseStudy.overview.scopeMetadata.map((item) => (
@@ -78,6 +82,13 @@ export function CaseStudyRenderer({
             </div>
           ))}
         </dl>
+
+        {caseStudy.disclaimer ? (
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118] p-4 text-sm leading-relaxed text-[#A0A8B8]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+            <span>{caseStudy.disclaimer}</span>
+          </div>
+        ) : null}
       </section>
 
       <section
@@ -143,7 +154,7 @@ export function CaseStudyRenderer({
         <div
           className={cn(
             "mt-8 grid grid-cols-1 gap-4",
-            isLogistics ? "lg:grid-cols-3" : "sm:grid-cols-2"
+            isLogistics || isUtility ? "lg:grid-cols-3" : "sm:grid-cols-2"
           )}
         >
           {caseStudy.architecture.layers.map((layer) => (
@@ -247,6 +258,69 @@ export function CaseStudyRenderer({
             </div>
           </div>
         ) : null}
+
+        {caseStudy.calculationBlueprint ? (
+          <div className="mt-6 rounded-2xl border border-[rgba(242,244,248,0.1)] bg-[#0E1118] p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#7AA7FF]">
+                <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{caseStudy.calculationBlueprint.title}</span>
+              </div>
+              <span className="font-mono text-[11px] text-[#8D97AB]">
+                CONCEPT BLUEPRINT
+              </span>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8]">
+              {caseStudy.calculationBlueprint.subtitle}
+            </p>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {caseStudy.calculationBlueprint.modes.map((item) => (
+                <div
+                  key={item.mode}
+                  className="rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4"
+                >
+                  <span
+                    className={cn(
+                      "inline-flex rounded-md border px-2.5 py-0.5 font-mono text-xs font-medium",
+                      layerToneClasses[item.tone]
+                    )}
+                  >
+                    {item.mode}
+                  </span>
+                  <p className="mt-3 rounded-lg border border-[rgba(242,244,248,0.08)] bg-[#07080C] px-3 py-2 font-mono text-xs text-[#F2F4F8]">
+                    {item.formula}
+                  </p>
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#A0A8B8]">
+                    {item.precisionNote}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-4 rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#F2F4F8]">
+                <FileText className="h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+                <span>Standard A4 Document Layout Zones (Concept)</span>
+              </div>
+              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {caseStudy.calculationBlueprint.a4Zones.map((zone) => (
+                  <div
+                    key={zone.zone}
+                    className="rounded-lg border border-[rgba(242,244,248,0.08)] bg-[#0E1118] p-3"
+                  >
+                    <p className="font-mono text-[11px] font-medium text-[#7AA7FF]">
+                      {zone.zone}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#A0A8B8]">
+                      {zone.content}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : null}
       </section>
 
       <section
@@ -297,37 +371,71 @@ export function CaseStudyRenderer({
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
           {caseStudy.coreImplementation.heading}
         </h2>
-        <div
-          className={cn(
-            "mt-6 gap-5",
-            isLogistics ? "grid grid-cols-1 md:grid-cols-2" : "space-y-5"
-          )}
-        >
-          {caseStudy.coreImplementation.areas.map((area) => (
-            <article
-              key={area.id}
-              className="flex flex-col rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
-            >
-              <h3 className="font-display text-lg font-semibold text-[#F2F4F8]">
-                {area.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8] sm:text-base">
-                {area.summary}
-              </p>
-              <ul className="mt-4 space-y-2 border-t border-[rgba(242,244,248,0.08)] pt-4 text-sm text-[#A0A8B8]">
-                {area.details.map((detail) => (
-                  <li key={detail} className="flex items-start gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4F8BFF]"
-                    />
-                    <span className="leading-relaxed">{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        {isUtility ? (
+          <div className="mt-6 divide-y divide-[rgba(242,244,248,0.08)] rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924]">
+            {caseStudy.coreImplementation.areas.map((area, index) => (
+              <article
+                key={area.id}
+                className="grid grid-cols-1 gap-4 p-5 sm:p-6 lg:grid-cols-12 lg:gap-8"
+              >
+                <div className="lg:col-span-5">
+                  <span className="font-mono text-xs text-[#7AA7FF]">
+                    {String(index + 1).padStart(2, "0")} · MODULE
+                  </span>
+                  <h3 className="mt-1.5 font-display text-lg font-semibold text-[#F2F4F8]">
+                    {area.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8]">
+                    {area.summary}
+                  </p>
+                </div>
+                <ul className="space-y-2.5 text-sm text-[#A0A8B8] lg:col-span-7">
+                  {area.details.map((detail) => (
+                    <li key={detail} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#34D399]"
+                      />
+                      <span className="leading-relaxed">{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div
+            className={cn(
+              "mt-6 gap-5",
+              isLogistics ? "grid grid-cols-1 md:grid-cols-2" : "space-y-5"
+            )}
+          >
+            {caseStudy.coreImplementation.areas.map((area) => (
+              <article
+                key={area.id}
+                className="flex flex-col rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
+              >
+                <h3 className="font-display text-lg font-semibold text-[#F2F4F8]">
+                  {area.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8] sm:text-base">
+                  {area.summary}
+                </p>
+                <ul className="mt-4 space-y-2 border-t border-[rgba(242,244,248,0.08)] pt-4 text-sm text-[#A0A8B8]">
+                  {area.details.map((detail) => (
+                    <li key={detail} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4F8BFF]"
+                      />
+                      <span className="leading-relaxed">{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section
@@ -450,7 +558,7 @@ export function CaseStudyRenderer({
             projectNumber={project.projectNumber}
             screenshot={project.screenshot}
             conceptVisual={project.conceptVisual}
-            layout={isLogistics ? "horizontal" : "vertical"}
+            layout={isLogistics || isUtility ? "horizontal" : "vertical"}
             variant="detailed"
           />
         </div>

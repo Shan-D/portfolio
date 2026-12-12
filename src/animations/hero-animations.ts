@@ -1,6 +1,6 @@
 import { gsap } from "./gsap-config";
 
-export function setupHeroAnimations(container: HTMLElement): void {
+export function setupHeroAnimations(container: HTMLElement): () => void {
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -58,6 +58,15 @@ export function setupHeroAnimations(container: HTMLElement): void {
       );
   });
 
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    const heroElements = container.querySelectorAll<HTMLElement>(
+      "[data-hero-descriptor], [data-hero-headline-line], [data-hero-supporting], [data-hero-actions], [data-hero-visual], [data-hero-parallax]"
+    );
+    if (heroElements.length > 0) {
+      gsap.set(heroElements, { clearProps: "opacity,transform" });
+    }
+  });
+
   mm.add("(pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
     const visualEl = container.querySelector<HTMLElement>("[data-hero-parallax]");
     if (!visualEl) return;
@@ -67,6 +76,7 @@ export function setupHeroAnimations(container: HTMLElement): void {
 
     const handleMove = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
       const relX = (event.clientX - rect.left) / rect.width - 0.5;
       const relY = (event.clientY - rect.top) / rect.height - 0.5;
       xTo(relX * 14);
@@ -86,4 +96,8 @@ export function setupHeroAnimations(container: HTMLElement): void {
       container.removeEventListener("pointerleave", handleLeave);
     };
   });
+
+  return () => {
+    mm.revert();
+  };
 }

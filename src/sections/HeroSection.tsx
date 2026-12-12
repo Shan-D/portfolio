@@ -14,7 +14,7 @@ export function HeroSection() {
   useGSAP(
     () => {
       if (!sectionRef.current) return;
-      setupHeroAnimations(sectionRef.current);
+      return setupHeroAnimations(sectionRef.current);
     },
     { scope: sectionRef }
   );

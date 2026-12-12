@@ -23,7 +23,7 @@ export function HomePage() {
   useGSAP(
     () => {
       if (!pageRef.current) return;
-      setupSectionScrollAnimations(pageRef.current);
+      return setupSectionScrollAnimations(pageRef.current);
     },
     { scope: pageRef }
   );
@@ -42,6 +42,7 @@ export function HomePage() {
   useEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0);
+      ScrollTrigger.refresh();
       return;
     }
 

@@ -17,11 +17,25 @@ const navItems = [
 const sectionIds = navItems.map((item) => item.id);
 
 export function Navbar() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const routeKey = `${pathname}${hash}`;
   const isHome = pathname === "/";
   const isCaseStudy = pathname.startsWith("/projects/");
   const activeId = useScrollSpy(sectionIds);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [drawerState, setDrawerState] = useState<{ routeKey: string; open: boolean }>({
+    routeKey,
+    open: false,
+  });
+  const menuOpen = drawerState.routeKey === routeKey && drawerState.open;
+  const setMenuOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    setDrawerState((prev) => {
+      const currentOpen = prev.routeKey === routeKey && prev.open;
+      return {
+        routeKey,
+        open: typeof next === "function" ? next(currentOpen) : next,
+      };
+    });
+  };
   const triggerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -40,7 +54,7 @@ export function Navbar() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setMenuOpen(false);
+        setDrawerState({ routeKey, open: false });
         triggerRef.current?.focus();
         return;
       }
@@ -58,7 +72,7 @@ export function Navbar() {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [menuOpen]);
+  }, [menuOpen, routeKey]);
 
   const isNavItemActive = (id: string) => {
     if (isCaseStudy) return id === "projects";

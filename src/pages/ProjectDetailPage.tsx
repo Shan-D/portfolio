@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Link, useParams } from "react-router";
-import { useGSAP } from "../animations/gsap-config";
+import { ScrollTrigger, useGSAP } from "../animations/gsap-config";
 import {
   refreshScrollTriggersOnFonts,
   setupSectionScrollAnimations,
@@ -59,6 +59,7 @@ export function ProjectDetailPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     mainRef.current?.focus({ preventScroll: true });
+    ScrollTrigger.refresh();
   }, [slug]);
 
   useEffect(() => {
@@ -94,9 +95,9 @@ export function ProjectDetailPage() {
   useGSAP(
     () => {
       if (!pageRef.current) return;
-      setupSectionScrollAnimations(pageRef.current);
+      return setupSectionScrollAnimations(pageRef.current);
     },
-    { scope: pageRef, dependencies: [slug] }
+    { scope: pageRef, dependencies: [slug], revertOnUpdate: true }
   );
 
   useEffect(() => {
@@ -105,14 +106,18 @@ export function ProjectDetailPage() {
 
   const pageTitle = project
     ? `${project.name} Case Study — ${profileData.name}`
-    : `Project Case Study — ${profileData.name}`;
+    : `Project Not Found — ${profileData.name}`;
   const pageDescription = project
     ? project.shortDescription
-    : "Technical project case study by Shanaka Dilsara.";
+    : "No portfolio project matches that identifier. Return to Shanaka Dilsara's portfolio.";
 
   useEffect(() => {
-    applyDocumentMeta(pageTitle, pageDescription);
-  }, [pageTitle, pageDescription]);
+    applyDocumentMeta(
+      pageTitle,
+      pageDescription,
+      project ? undefined : { robots: "noindex" }
+    );
+  }, [pageTitle, pageDescription, project]);
 
   return (
     <div ref={pageRef} className="min-h-screen bg-[#07080C] text-[#F2F4F8]">
@@ -159,8 +164,8 @@ export function ProjectDetailPage() {
                 {project.name} Case Study
               </h1>
               <p className="mt-3 text-base text-[#A0A8B8]">
-                This detailed case study is scheduled in the next development step after
-                AATS review.
+                Detailed documentation for this case study is currently unavailable.
+                Return to Selected Projects or browse the AATS architecture study.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link

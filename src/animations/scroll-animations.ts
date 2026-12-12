@@ -1,6 +1,6 @@
 import { gsap, ScrollTrigger } from "./gsap-config";
 
-export function setupSectionScrollAnimations(container: HTMLElement): void {
+export function setupSectionScrollAnimations(container: HTMLElement): () => void {
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -37,6 +37,15 @@ export function setupSectionScrollAnimations(container: HTMLElement): void {
     });
   });
 
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    const revealTargets = container.querySelectorAll<HTMLElement>(
+      "[data-reveal-header], [data-reveal-block], [data-parallax-media]"
+    );
+    if (revealTargets.length > 0) {
+      gsap.set(revealTargets, { clearProps: "opacity,transform" });
+    }
+  });
+
   mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
     const mediaLayers = container.querySelectorAll<HTMLElement>("[data-parallax-media]");
     mediaLayers.forEach((layer) => {
@@ -56,6 +65,10 @@ export function setupSectionScrollAnimations(container: HTMLElement): void {
       );
     });
   });
+
+  return () => {
+    mm.revert();
+  };
 }
 
 export function refreshScrollTriggersOnFonts(): () => void {

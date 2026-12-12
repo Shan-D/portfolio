@@ -27,6 +27,7 @@
     color: var(--color-text-primary);
     font-family: var(--font-sans);
     overflow-x: clip;
+    scroll-padding-top: 88px;
   }
 
   @media (prefers-reduced-motion: no-preference) {

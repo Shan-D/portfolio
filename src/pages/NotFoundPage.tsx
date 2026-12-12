@@ -10,7 +10,11 @@ import { Container } from "../components/layout/Container";
 
 export function NotFoundPage() {
   useEffect(() => {
-    applyDocumentMeta(`Page Not Found — ${profileData.name}`);
+    applyDocumentMeta(
+      `Page Not Found — ${profileData.name}`,
+      "The requested portfolio path does not exist. Return to the portfolio homepage or browse the selected projects.",
+      { robots: "noindex" }
+    );
   }, []);
 
   return (

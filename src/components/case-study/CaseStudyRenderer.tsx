@@ -2,6 +2,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Compass,
+  Database,
   FolderGit2,
   GitBranch,
   Layers,
@@ -32,6 +33,11 @@ export function CaseStudyRenderer({
   project,
   caseStudy,
 }: CaseStudyRendererProps) {
+  const isLogistics = caseStudy.presentationVariant === "fullstack-logistics";
+  const hasMaturity = Boolean(caseStudy.scopeMaturity);
+  const visualsNum = hasMaturity ? "08" : "07";
+  const linksNum = hasMaturity ? "09" : "08";
+
   return (
     <div className="space-y-16 sm:space-y-20">
       <section id="overview" data-reveal-block className="scroll-mt-24">
@@ -54,7 +60,12 @@ export function CaseStudyRenderer({
           ))}
         </div>
 
-        <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <dl
+          className={cn(
+            "mt-8 grid grid-cols-1 gap-4",
+            isLogistics ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2"
+          )}
+        >
           {caseStudy.overview.scopeMetadata.map((item) => (
             <div
               key={item.label}
@@ -69,7 +80,11 @@ export function CaseStudyRenderer({
         </dl>
       </section>
 
-      <section id="objectives" data-reveal-block className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14">
+      <section
+        id="objectives"
+        data-reveal-block
+        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+      >
         <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
           <span className="text-[#7AA7FF]">02</span>
           <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
@@ -78,36 +93,59 @@ export function CaseStudyRenderer({
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
           Engineering Goals &amp; Operational Priorities
         </h2>
-        <ul className="mt-6 space-y-3">
-          {caseStudy.objectives.map((objective) => (
-            <li
-              key={objective}
-              className="flex items-start gap-3 rounded-xl border border-[rgba(242,244,248,0.09)] bg-[#0E1118] p-4 text-sm leading-relaxed text-[#A0A8B8] sm:text-base"
-            >
-              <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]"
-                aria-hidden="true"
-              />
-              <span>{objective}</span>
-            </li>
-          ))}
+        <ul
+          className={cn(
+            "mt-6 gap-3",
+            isLogistics ? "grid grid-cols-1 md:grid-cols-2" : "space-y-3"
+          )}
+        >
+          {caseStudy.objectives.map((objective, idx) => {
+            const isOddTail =
+              isLogistics &&
+              caseStudy.objectives.length % 2 === 1 &&
+              idx === caseStudy.objectives.length - 1;
+            return (
+              <li
+                key={objective}
+                className={cn(
+                  "flex items-start gap-3 rounded-xl border border-[rgba(242,244,248,0.09)] bg-[#0E1118] p-4 text-sm leading-relaxed text-[#A0A8B8] sm:text-base",
+                  isOddTail && "md:col-span-2"
+                )}
+              >
+                <CheckCircle2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]"
+                  aria-hidden="true"
+                />
+                <span>{objective}</span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
-      <section id="architecture" data-reveal-block className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14">
+      <section
+        id="architecture"
+        data-reveal-block
+        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+      >
         <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
           <span className="text-[#7AA7FF]">03</span>
           <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
           <span>SYSTEM ARCHITECTURE</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
-          Desktop, Backend API, Database &amp; Object Storage
+          {caseStudy.architecture.heading}
         </h2>
         <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#A0A8B8]">
           {caseStudy.architecture.summary}
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div
+          className={cn(
+            "mt-8 grid grid-cols-1 gap-4",
+            isLogistics ? "lg:grid-cols-3" : "sm:grid-cols-2"
+          )}
+        >
           {caseStudy.architecture.layers.map((layer) => (
             <div
               key={layer.id}
@@ -132,8 +170,8 @@ export function CaseStudyRenderer({
                 </p>
               </div>
               {layer.connectsTo ? (
-                <p className="mt-4 flex items-center gap-2 border-t border-[rgba(242,244,248,0.08)] pt-3 font-mono text-xs text-[#8D97AB]">
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+                <p className="mt-4 flex items-start gap-2 border-t border-[rgba(242,244,248,0.08)] pt-3 font-mono text-xs text-[#8D97AB]">
+                  <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
                   <span>{layer.connectsTo}</span>
                 </p>
               ) : null}
@@ -143,8 +181,8 @@ export function CaseStudyRenderer({
 
         <div className="mt-6 rounded-2xl border border-[rgba(242,244,248,0.1)] bg-[#0E1118] p-5 sm:p-6">
           <div className="flex items-center gap-2 font-mono text-xs text-[#7AA7FF]">
-            <GitBranch className="h-4 w-4" aria-hidden="true" />
-            <span>END-TO-END REQUEST &amp; STORAGE FLOW</span>
+            <GitBranch className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{caseStudy.architecture.flowTitle}</span>
           </div>
           <ol className="mt-4 space-y-3">
             {caseStudy.architecture.dataFlowSteps.map((step, index) => (
@@ -157,9 +195,65 @@ export function CaseStudyRenderer({
             ))}
           </ol>
         </div>
+
+        {caseStudy.relationalSchema ? (
+          <div className="mt-6 rounded-2xl border border-[rgba(242,244,248,0.1)] bg-[#0E1118] p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#7AA7FF]">
+                <Database className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{caseStudy.relationalSchema.title}</span>
+              </div>
+              <span className="font-mono text-[11px] text-[#8D97AB]">
+                CONCEPT SCHEMA
+              </span>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8]">
+              {caseStudy.relationalSchema.subtitle}
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {caseStudy.relationalSchema.entities.map((item) => (
+                <div
+                  key={item.entity}
+                  className="flex flex-col justify-between rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={cn(
+                          "rounded-md border px-2.5 py-0.5 font-mono text-xs font-medium",
+                          layerToneClasses[item.tone]
+                        )}
+                      >
+                        {item.entity}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs text-[#A0A8B8]">{item.role}</p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {item.keyFields.map((field) => (
+                        <span
+                          key={field}
+                          className="rounded border border-[rgba(242,244,248,0.1)] bg-[#07080C] px-2 py-0.5 font-mono text-[11px] text-[#F2F4F8]"
+                        >
+                          {field}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="mt-3 border-t border-[rgba(242,244,248,0.08)] pt-2.5 font-mono text-[11px] text-[#8D97AB]">
+                    {item.linksTo}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </section>
 
-      <section id="technology-stack" data-reveal-block className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14">
+      <section
+        id="technology-stack"
+        data-reveal-block
+        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+      >
         <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
           <span className="text-[#7AA7FF]">04</span>
           <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
@@ -190,20 +284,29 @@ export function CaseStudyRenderer({
         </div>
       </section>
 
-      <section id="implementation" data-reveal-block className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14">
+      <section
+        id="implementation"
+        data-reveal-block
+        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+      >
         <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
           <span className="text-[#7AA7FF]">05</span>
           <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
           <span>CORE IMPLEMENTATION</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
-          Workflow, Security &amp; Storage Engineering
+          {caseStudy.coreImplementation.heading}
         </h2>
-        <div className="mt-6 space-y-5">
-          {caseStudy.coreImplementation.map((area) => (
+        <div
+          className={cn(
+            "mt-6 gap-5",
+            isLogistics ? "grid grid-cols-1 md:grid-cols-2" : "space-y-5"
+          )}
+        >
+          {caseStudy.coreImplementation.areas.map((area) => (
             <article
               key={area.id}
-              className="rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
+              className="flex flex-col rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
             >
               <h3 className="font-display text-lg font-semibold text-[#F2F4F8]">
                 {area.title}
@@ -227,17 +330,21 @@ export function CaseStudyRenderer({
         </div>
       </section>
 
-      <section id="decisions" data-reveal-block className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14">
+      <section
+        id="decisions"
+        data-reveal-block
+        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+      >
         <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
           <span className="text-[#7AA7FF]">06</span>
           <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
           <span>CHALLENGES &amp; DECISIONS</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
-          Architectural Trade-Offs &amp; Solutions
+          {caseStudy.challengesAndDecisions.heading}
         </h2>
         <div className="mt-6 space-y-4">
-          {caseStudy.challengesAndDecisions.map((entry) => (
+          {caseStudy.challengesAndDecisions.items.map((entry) => (
             <div
               key={entry.challenge}
               className="rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
@@ -267,7 +374,11 @@ export function CaseStudyRenderer({
       </section>
 
       {caseStudy.scopeMaturity ? (
-        <section id="maturity" data-reveal-block className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14">
+        <section
+          id="maturity"
+          data-reveal-block
+          className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+        >
           <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
             <span className="text-[#7AA7FF]">07</span>
             <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
@@ -316,9 +427,13 @@ export function CaseStudyRenderer({
         </section>
       ) : null}
 
-      <section id="visuals" data-reveal-block className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14">
+      <section
+        id="visuals"
+        data-reveal-block
+        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+      >
         <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">08</span>
+          <span className="text-[#7AA7FF]">{visualsNum}</span>
           <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
           <span>CONCEPT VISUALS &amp; SCREENSHOTS</span>
         </div>
@@ -335,6 +450,7 @@ export function CaseStudyRenderer({
             projectNumber={project.projectNumber}
             screenshot={project.screenshot}
             conceptVisual={project.conceptVisual}
+            layout={isLogistics ? "horizontal" : "vertical"}
             variant="detailed"
           />
         </div>
@@ -343,17 +459,14 @@ export function CaseStudyRenderer({
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#8D97AB]">
             <span className="inline-flex items-center gap-2">
               <Layers className="h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
-              <span>Concept Workflow Schematic — Genuine UI Screenshots Pending</span>
+              <span>{caseStudy.workflowSchematic.label}</span>
             </span>
-            <span className="shrink-0 whitespace-nowrap">AUDIT FLOW</span>
+            <span className="shrink-0 whitespace-nowrap">
+              {caseStudy.workflowSchematic.tag}
+            </span>
           </div>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-4">
-            {[
-              { step: "01", title: "Audit Setup", desc: "Structured workflow initialization in Avalonia UI" },
-              { step: "02", title: "Execution & Evidence", desc: "Field entries & file attachments queued safely" },
-              { step: "03", title: "API & Auth Gate", desc: "ASP.NET Core validation & activity logging" },
-              { step: "04", title: "Cloud Persistence", desc: "Records in Supabase, files stored in R2" },
-            ].map((stage) => (
+            {caseStudy.workflowSchematic.stages.map((stage) => (
               <div
                 key={stage.step}
                 className="rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4"
@@ -371,9 +484,13 @@ export function CaseStudyRenderer({
         </div>
       </section>
 
-      <section id="links" data-reveal-block className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14">
+      <section
+        id="links"
+        data-reveal-block
+        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+      >
         <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">09</span>
+          <span className="text-[#7AA7FF]">{linksNum}</span>
           <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
           <span>TECHNOLOGIES &amp; LINKS</span>
         </div>

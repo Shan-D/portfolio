@@ -35,11 +35,12 @@ export function ProjectDetailPage() {
     ];
     if (project.caseStudy.scopeMaturity) {
       list.push({ id: "maturity", number: "07", label: "Production Readiness" });
+      list.push({ id: "visuals", number: "08", label: "Concept Visuals" });
+      list.push({ id: "links", number: "09", label: "Stack & Links" });
+    } else {
+      list.push({ id: "visuals", number: "07", label: "Concept Visuals" });
+      list.push({ id: "links", number: "08", label: "Stack & Links" });
     }
-    list.push(
-      { id: "visuals", number: "08", label: "Concept Visuals" },
-      { id: "links", number: "09", label: "Stack & Links" }
-    );
     return list;
   }, [project]);
 
@@ -283,9 +284,13 @@ export function ProjectDetailPage() {
                           to={`/projects/${item.slug}`}
                           className="group rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-4 transition-colors hover:border-[#4F8BFF]/45"
                         >
-                          <p className="font-mono text-xs text-[#7AA7FF]">
-                            {item.projectNumber}
-                          </p>
+                          <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#7AA7FF]">
+                            <span>{item.projectNumber}</span>
+                            <span className="inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5">
+                              <span>Read</span>
+                              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                            </span>
+                          </div>
                           <p className="mt-1 font-display text-base font-semibold text-[#F2F4F8]">
                             {item.name}
                           </p>

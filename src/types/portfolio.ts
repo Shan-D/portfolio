@@ -12,6 +12,10 @@ export type HomeLayoutVariant =
   | "architectural-panel"
   | "utility-spotlight";
 
+export type CaseStudyPresentationVariant =
+  | "desktop-architecture"
+  | "fullstack-logistics";
+
 export interface ProjectStatusBadge {
   key: ProjectStatusKey;
   label: string;
@@ -90,7 +94,22 @@ export interface CaseStudyDecision {
   rationale: string;
 }
 
+export interface CaseStudyWorkflowStage {
+  step: string;
+  title: string;
+  desc: string;
+}
+
+export interface CaseStudySchemaEntity {
+  entity: string;
+  role: string;
+  keyFields: string[];
+  linksTo: string;
+  tone: "blue" | "violet" | "emerald" | "neutral";
+}
+
 export interface CaseStudyData {
+  presentationVariant: CaseStudyPresentationVariant;
   overview: {
     headline: string;
     paragraphs: string[];
@@ -98,16 +117,34 @@ export interface CaseStudyData {
   };
   objectives: string[];
   architecture: {
+    heading: string;
     summary: string;
+    flowTitle: string;
     layers: CaseStudyArchitectureLayer[];
     dataFlowSteps: string[];
   };
+  relationalSchema?: {
+    title: string;
+    subtitle: string;
+    entities: CaseStudySchemaEntity[];
+  };
   technologyStack: CaseStudyTechRole[];
-  coreImplementation: CaseStudyImplementationArea[];
-  challengesAndDecisions: CaseStudyDecision[];
+  coreImplementation: {
+    heading: string;
+    areas: CaseStudyImplementationArea[];
+  };
+  challengesAndDecisions: {
+    heading: string;
+    items: CaseStudyDecision[];
+  };
   scopeMaturity?: {
     implemented: string[];
     futureImprovements: string[];
+  };
+  workflowSchematic: {
+    label: string;
+    tag: string;
+    stages: CaseStudyWorkflowStage[];
   };
   visualsNote: string;
   disclaimer?: string;

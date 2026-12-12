@@ -64,6 +64,7 @@ export const aatsProject: Project = {
     caseStudyStatusNote: "Explore Case Study",
   },
   caseStudy: {
+    presentationVariant: "desktop-architecture",
     overview: {
       headline:
         "Production-ready desktop audit management built around clear architectural boundaries and secure data handling.",
@@ -86,8 +87,10 @@ export const aatsProject: Project = {
       "Account for local-first desktop responsiveness without sacrificing backend data integrity.",
     ],
     architecture: {
+      heading: "Desktop, Backend API, Database & Object Storage",
       summary:
         "AATS follows a four-tier separation of concerns where the desktop client communicates exclusively with the ASP.NET Core Web API, which coordinates authorization, activity logging, relational writes to Supabase, and object operations on Cloudflare R2.",
+      flowTitle: "END-TO-END REQUEST & STORAGE FLOW",
       layers: [
         {
           id: "desktop",
@@ -160,74 +163,80 @@ export const aatsProject: Project = {
         role: "Handles scalable binary file storage for audit documents and attachments without inflating relational tables.",
       },
     ],
-    coreImplementation: [
-      {
-        id: "desktop-workflows",
-        title: "Desktop Application & Structured Audit Workflows",
-        summary:
-          "Built with Avalonia UI in C# to organize audit execution into clear, repeatable stages.",
-        details: [
-          "Separates presentation views from workflow logic so audit states remain predictable and maintainable.",
-          "Supports local-first desktop ergonomics, keeping form entry and navigation responsive rather than blocking every UI interaction on round-trip network latency.",
-        ],
-      },
-      {
-        id: "api-integration",
-        title: "ASP.NET Core API & Desktop-to-Backend Integration",
-        summary:
-          "Dedicated REST API boundary coordinating all persistent actions between the desktop client and cloud services.",
-        details: [
-          "Typed request/response contracts isolate desktop UI changes from internal database schema evolution.",
-          "Server-side validation ensures malformed or unauthorized state transitions are rejected consistently at the API perimeter.",
-        ],
-      },
-      {
-        id: "security-logging",
-        title: "Authentication, Authorization & Activity Logging",
-        summary:
-          "Security-focused design treating access enforcement and audit trail visibility as first-class primitives.",
-        details: [
-          "Authentication and authorization checks gate API endpoints before audit records or storage objects can be read or mutated.",
-          "Activity logging captures operational events alongside audit progression so changes remain traceable.",
-        ],
-      },
-      {
-        id: "storage-r2",
-        title: "Data Persistence & Cloud Object Storage Integration",
-        summary:
-          "Coordinated hybrid storage separating relational state in Supabase from document files in Cloudflare R2.",
-        details: [
-          "Structured audit data and file references live in relational storage while binary files reside in Cloudflare R2.",
-          "Desktop clients never embed raw storage bucket master credentials; file operations are mediated through the backend service.",
-        ],
-      },
-    ],
-    challengesAndDecisions: [
-      {
-        challenge:
-          "Preventing thick-client credential exposure while integrating cloud databases and object storage.",
-        decision:
-          "Route all sensitive persistence and Cloudflare R2 operations through the ASP.NET Core Web API instead of connecting Avalonia UI directly to storage providers.",
-        rationale:
-          "Centralizes authorization, input validation, and activity logging in a single trusted server boundary and keeps storage secrets off user workstations.",
-      },
-      {
-        challenge:
-          "Managing audit document attachments without degrading relational database performance or backup simplicity.",
-        decision:
-          "Store structured metadata and object keys in Supabase while offloading document payloads to Cloudflare R2.",
-        rationale:
-          "Keeps relational queries fast and predictable while allowing attachment storage to scale independently.",
-      },
-      {
-        challenge:
-          "Maintaining desktop responsiveness alongside server-enforced audit consistency.",
-        decision:
-          "Adopt local-first UI design considerations for client interaction while keeping authoritative state transitions and activity logs synchronized through explicit API boundaries.",
-        rationale:
-          "Delivers smooth desktop usability during audit work without sacrificing traceability or server-side validation.",
-      },
-    ],
+    coreImplementation: {
+      heading: "Workflow, Security & Storage Engineering",
+      areas: [
+        {
+          id: "desktop-workflows",
+          title: "Desktop Application & Structured Audit Workflows",
+          summary:
+            "Built with Avalonia UI in C# to organize audit execution into clear, repeatable stages.",
+          details: [
+            "Separates presentation views from workflow logic so audit states remain predictable and maintainable.",
+            "Supports local-first desktop ergonomics, keeping form entry and navigation responsive rather than blocking every UI interaction on round-trip network latency.",
+          ],
+        },
+        {
+          id: "api-integration",
+          title: "ASP.NET Core API & Desktop-to-Backend Integration",
+          summary:
+            "Dedicated REST API boundary coordinating all persistent actions between the desktop client and cloud services.",
+          details: [
+            "Typed request/response contracts isolate desktop UI changes from internal database schema evolution.",
+            "Server-side validation ensures malformed or unauthorized state transitions are rejected consistently at the API perimeter.",
+          ],
+        },
+        {
+          id: "security-logging",
+          title: "Authentication, Authorization & Activity Logging",
+          summary:
+            "Security-focused design treating access enforcement and audit trail visibility as first-class primitives.",
+          details: [
+            "Authentication and authorization checks gate API endpoints before audit records or storage objects can be read or mutated.",
+            "Activity logging captures operational events alongside audit progression so changes remain traceable.",
+          ],
+        },
+        {
+          id: "storage-r2",
+          title: "Data Persistence & Cloud Object Storage Integration",
+          summary:
+            "Coordinated hybrid storage separating relational state in Supabase from document files in Cloudflare R2.",
+          details: [
+            "Structured audit data and file references live in relational storage while binary files reside in Cloudflare R2.",
+            "Desktop clients never embed raw storage bucket master credentials; file operations are mediated through the backend service.",
+          ],
+        },
+      ],
+    },
+    challengesAndDecisions: {
+      heading: "Architectural Trade-Offs & Solutions",
+      items: [
+        {
+          challenge:
+            "Preventing thick-client credential exposure while integrating cloud databases and object storage.",
+          decision:
+            "Route all sensitive persistence and Cloudflare R2 operations through the ASP.NET Core Web API instead of connecting Avalonia UI directly to storage providers.",
+          rationale:
+            "Centralizes authorization, input validation, and activity logging in a single trusted server boundary and keeps storage secrets off user workstations.",
+        },
+        {
+          challenge:
+            "Managing audit document attachments without degrading relational database performance or backup simplicity.",
+          decision:
+            "Store structured metadata and object keys in Supabase while offloading document payloads to Cloudflare R2.",
+          rationale:
+            "Keeps relational queries fast and predictable while allowing attachment storage to scale independently.",
+        },
+        {
+          challenge:
+            "Maintaining desktop responsiveness alongside server-enforced audit consistency.",
+          decision:
+            "Adopt local-first UI design considerations for client interaction while keeping authoritative state transitions and activity logs synchronized through explicit API boundaries.",
+          rationale:
+            "Delivers smooth desktop usability during audit work without sacrificing traceability or server-side validation.",
+        },
+      ],
+    },
     scopeMaturity: {
       implemented: [
         "Structured desktop audit workflows in Avalonia UI (C# / .NET)",
@@ -241,6 +250,32 @@ export const aatsProject: Project = {
         "Expanded background sync queuing for prolonged disconnected field sessions",
         "Automated reporting and batch export refinements built on the existing data model",
         "Extended operational telemetry and diagnostics hooks as deployment footprint grows",
+      ],
+    },
+    workflowSchematic: {
+      label: "Concept Workflow Schematic — Genuine UI Screenshots Pending",
+      tag: "AUDIT FLOW",
+      stages: [
+        {
+          step: "01",
+          title: "Audit Setup",
+          desc: "Structured workflow initialization in Avalonia UI",
+        },
+        {
+          step: "02",
+          title: "Execution & Evidence",
+          desc: "Field entries & file attachments queued safely",
+        },
+        {
+          step: "03",
+          title: "API & Auth Gate",
+          desc: "ASP.NET Core validation & activity logging",
+        },
+        {
+          step: "04",
+          title: "Cloud Persistence",
+          desc: "Records in Supabase, files stored in R2",
+        },
       ],
     },
     visualsNote:

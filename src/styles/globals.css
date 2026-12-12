@@ -73,6 +73,27 @@
   }
 }
 
+/* Scroll-progress hairline (bottom edge of sticky navbar) */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #4f8bff, #7c5cff);
+  box-shadow: 0 0 8px rgba(79, 139, 255, 0.45);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
 /* Pointer-reactive enhancements: fine-pointer desktop + no reduced-motion only */
 .pointer-spotlight {
   display: none;

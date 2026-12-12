@@ -5,6 +5,7 @@ import { profileData } from "../../data/profile";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
 import { cn } from "../../lib/cn";
 import { Container } from "./Container";
+import { ScrollProgress } from "./ScrollProgress";
 
 const navItems = [
   { id: "home", label: "Home", href: "#home" },
@@ -216,6 +217,7 @@ export function Navbar() {
           </nav>
         </div>
       ) : null}
+      <ScrollProgress />
     </header>
   );
 }

@@ -76,7 +76,9 @@ export function ConceptVisualFrame({
             className={cn(
               "gap-2",
               layout === "horizontal"
-                ? "grid grid-cols-1 md:grid-cols-3"
+                ? conceptVisual.nodes.length === 2
+                  ? "grid grid-cols-1 md:grid-cols-2"
+                  : "grid grid-cols-1 md:grid-cols-3"
                 : "flex flex-col"
             )}
           >
@@ -133,7 +135,9 @@ export function ConceptVisualFrame({
           className={cn(
             "rounded-lg border border-[rgba(242,244,248,0.1)] bg-[#07080C]/70",
             layout === "horizontal"
-              ? "grid grid-cols-1 divide-y divide-[rgba(242,244,248,0.08)] md:grid-cols-3 md:divide-x md:divide-y-0"
+              ? conceptVisual.nodes.length === 2
+                ? "grid grid-cols-1 divide-y divide-[rgba(242,244,248,0.08)] md:grid-cols-2 md:divide-x md:divide-y-0"
+                : "grid grid-cols-1 divide-y divide-[rgba(242,244,248,0.08)] md:grid-cols-3 md:divide-x md:divide-y-0"
               : "divide-y divide-[rgba(242,244,248,0.08)]"
           )}
         >

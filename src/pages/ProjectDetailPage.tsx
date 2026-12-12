@@ -34,7 +34,11 @@ export function ProjectDetailPage() {
       { id: "decisions", number: "06", label: "Challenges & Decisions" },
     ];
     if (project.caseStudy.scopeMaturity) {
-      list.push({ id: "maturity", number: "07", label: "Production Readiness" });
+      list.push({
+        id: "maturity",
+        number: "07",
+        label: project.caseStudy.scopeMaturity.tocLabel,
+      });
       list.push({ id: "visuals", number: "08", label: "Concept Visuals" });
       list.push({ id: "links", number: "09", label: "Stack & Links" });
     } else {
@@ -198,6 +202,15 @@ export function ProjectDetailPage() {
                   </p>
 
                   <div className="flex flex-wrap items-center gap-2">
+                    {project.slug === "tradex" ? (
+                      <span className="inline-flex items-start gap-2 rounded-md border border-[#FBBF24]/35 bg-[#FBBF24]/12 px-2.5 py-1 font-mono text-xs font-medium text-[#FBBF24]">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FBBF24]"
+                        />
+                        <span>{project.status.summaryLabel}</span>
+                      </span>
+                    ) : null}
                     {project.status.badges.map((badge) => (
                       <StatusBadge key={badge.key} badge={badge} />
                     ))}
@@ -273,6 +286,11 @@ export function ProjectDetailPage() {
                           <p className="mt-1 font-display text-base font-semibold text-[#F2F4F8]">
                             {item.name}
                           </p>
+                          {item.slug === "tradex" ? (
+                            <p className="mt-1 font-mono text-[11px] text-[#FBBF24]">
+                              {item.status.summaryLabel}
+                            </p>
+                          ) : null}
                         </div>
                       );
                     }
@@ -294,6 +312,11 @@ export function ProjectDetailPage() {
                           <p className="mt-1 font-display text-base font-semibold text-[#F2F4F8]">
                             {item.name}
                           </p>
+                          {item.slug === "tradex" ? (
+                            <p className="mt-1 font-mono text-[11px] text-[#FBBF24]">
+                              {item.status.summaryLabel}
+                            </p>
+                          ) : null}
                         </Link>
                       );
                     }

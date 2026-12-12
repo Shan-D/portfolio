@@ -1,4 +1,5 @@
 import {
+  Activity,
   ArrowRight,
   Calculator,
   CheckCircle2,
@@ -38,7 +39,9 @@ export function CaseStudyRenderer({
 }: CaseStudyRendererProps) {
   const isLogistics = caseStudy.presentationVariant === "fullstack-logistics";
   const isUtility = caseStudy.presentationVariant === "offline-pwa-utility";
-  const hasMaturity = Boolean(caseStudy.scopeMaturity);
+  const isAnalytical = caseStudy.presentationVariant === "analytical-simulation";
+  const maturity = caseStudy.scopeMaturity;
+  const hasMaturity = Boolean(maturity);
   const visualsNum = hasMaturity ? "08" : "07";
   const linksNum = hasMaturity ? "09" : "08";
 
@@ -67,7 +70,9 @@ export function CaseStudyRenderer({
         <dl
           className={cn(
             "mt-8 grid grid-cols-1 gap-4",
-            isLogistics || isUtility ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2"
+            isLogistics || isUtility || isAnalytical
+              ? "sm:grid-cols-2 lg:grid-cols-4"
+              : "sm:grid-cols-2"
           )}
         >
           {caseStudy.overview.scopeMetadata.map((item) => (
@@ -321,6 +326,58 @@ export function CaseStudyRenderer({
             </div>
           </div>
         ) : null}
+
+        {caseStudy.simulationBlueprint ? (
+          <div className="mt-6 rounded-2xl border border-[rgba(242,244,248,0.1)] bg-[#0E1118] p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#7AA7FF]">
+                <Activity className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{caseStudy.simulationBlueprint.title}</span>
+              </div>
+              <span className="font-mono text-[11px] text-[#8D97AB]">
+                CONCEPT ARCHITECTURE
+              </span>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8]">
+              {caseStudy.simulationBlueprint.subtitle}
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {caseStudy.simulationBlueprint.streams.map((stream) => (
+                <div
+                  key={stream.id}
+                  className="flex flex-col justify-between rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4"
+                >
+                  <div>
+                    <span
+                      className={cn(
+                        "inline-flex rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-medium",
+                        layerToneClasses[stream.tone]
+                      )}
+                    >
+                      {stream.stateLabel}
+                    </span>
+                    <p className="mt-2.5 font-display text-base font-medium text-[#F2F4F8]">
+                      {stream.label}
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#A0A8B8]">
+                      {stream.description}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[rgba(242,244,248,0.08)] pt-3">
+                    {stream.inputsOutputs.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border border-[rgba(242,244,248,0.1)] bg-[#07080C] px-2 py-0.5 font-mono text-[11px] text-[#F2F4F8]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </section>
 
       <section
@@ -407,7 +464,7 @@ export function CaseStudyRenderer({
           <div
             className={cn(
               "mt-6 gap-5",
-              isLogistics ? "grid grid-cols-1 md:grid-cols-2" : "space-y-5"
+              isLogistics || isAnalytical ? "grid grid-cols-1 md:grid-cols-2" : "space-y-5"
             )}
           >
             {caseStudy.coreImplementation.areas.map((area) => (
@@ -415,6 +472,16 @@ export function CaseStudyRenderer({
                 key={area.id}
                 className="flex flex-col rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
               >
+                {area.stateBadge ? (
+                  <span
+                    className={cn(
+                      "mb-3 w-fit rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-medium",
+                      layerToneClasses[area.stateBadge.tone]
+                    )}
+                  >
+                    {area.stateBadge.label}
+                  </span>
+                ) : null}
                 <h3 className="font-display text-lg font-semibold text-[#F2F4F8]">
                   {area.title}
                 </h3>
@@ -481,7 +548,7 @@ export function CaseStudyRenderer({
         </div>
       </section>
 
-      {caseStudy.scopeMaturity ? (
+      {maturity ? (
         <section
           id="maturity"
           data-reveal-block
@@ -490,23 +557,36 @@ export function CaseStudyRenderer({
           <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
             <span className="text-[#7AA7FF]">07</span>
             <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
-            <span>PRODUCTION READINESS</span>
+            <span>{maturity.eyebrow}</span>
           </div>
           <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
-            Implemented Scope vs. Future Architectural Improvements
+            {maturity.heading}
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <div className="rounded-2xl border border-[#34D399]/25 bg-[#151924] p-5 sm:p-6">
-              <div className="flex items-center gap-2 font-mono text-xs font-medium text-[#34D399]">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>IMPLEMENTED · PRODUCTION READY</span>
+            <div
+              className={cn(
+                "rounded-2xl border bg-[#151924] p-5 sm:p-6",
+                isAnalytical ? "border-[#A78BFA]/30" : "border-[#34D399]/25"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex items-center gap-2 font-mono text-xs font-medium",
+                  isAnalytical ? "text-[#A78BFA]" : "text-[#34D399]"
+                )}
+              >
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{maturity.implementedTitle}</span>
               </div>
               <ul className="mt-4 space-y-2.5 text-sm text-[#A0A8B8]">
-                {caseStudy.scopeMaturity.implemented.map((item) => (
+                {maturity.implemented.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#34D399]"
+                      className={cn(
+                        "mt-2 h-1.5 w-1.5 shrink-0 rounded-full",
+                        isAnalytical ? "bg-[#A78BFA]" : "bg-[#34D399]"
+                      )}
                     />
                     <span className="leading-relaxed">{item}</span>
                   </li>
@@ -514,17 +594,36 @@ export function CaseStudyRenderer({
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118] p-5 sm:p-6">
-              <div className="flex items-center gap-2 font-mono text-xs font-medium text-[#7AA7FF]">
-                <Compass className="h-4 w-4" aria-hidden="true" />
-                <span>FUTURE ARCHITECTURAL EVOLUTION</span>
+            <div
+              className={cn(
+                "rounded-2xl border bg-[#0E1118] p-5 sm:p-6",
+                maturity.futureTone === "amber"
+                  ? "border-[#FBBF24]/30"
+                  : "border-[rgba(242,244,248,0.12)]"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex items-center gap-2 font-mono text-xs font-medium",
+                  maturity.futureTone === "amber"
+                    ? "text-[#FBBF24]"
+                    : "text-[#7AA7FF]"
+                )}
+              >
+                <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{maturity.futureTitle}</span>
               </div>
               <ul className="mt-4 space-y-2.5 text-sm text-[#A0A8B8]">
-                {caseStudy.scopeMaturity.futureImprovements.map((item) => (
+                {maturity.futureImprovements.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7AA7FF]"
+                      className={cn(
+                        "mt-2 h-1.5 w-1.5 shrink-0 rounded-full",
+                        maturity.futureTone === "amber"
+                          ? "bg-[#FBBF24]"
+                          : "bg-[#7AA7FF]"
+                      )}
                     />
                     <span className="leading-relaxed">{item}</span>
                   </li>
@@ -558,7 +657,7 @@ export function CaseStudyRenderer({
             projectNumber={project.projectNumber}
             screenshot={project.screenshot}
             conceptVisual={project.conceptVisual}
-            layout={isLogistics || isUtility ? "horizontal" : "vertical"}
+            layout={isLogistics || isUtility || isAnalytical ? "horizontal" : "vertical"}
             variant="detailed"
           />
         </div>

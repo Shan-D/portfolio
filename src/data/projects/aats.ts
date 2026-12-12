@@ -238,6 +238,12 @@ export const aatsProject: Project = {
       ],
     },
     scopeMaturity: {
+      tocLabel: "Production Readiness",
+      eyebrow: "PRODUCTION READINESS",
+      heading: "Implemented Scope vs. Future Architectural Improvements",
+      implementedTitle: "IMPLEMENTED · PRODUCTION READY",
+      futureTitle: "FUTURE ARCHITECTURAL EVOLUTION",
+      futureTone: "blue",
       implemented: [
         "Structured desktop audit workflows in Avalonia UI (C# / .NET)",
         "ASP.NET Core Web API service layer with typed client-server integration",

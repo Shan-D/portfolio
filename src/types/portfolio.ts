@@ -15,7 +15,8 @@ export type HomeLayoutVariant =
 export type CaseStudyPresentationVariant =
   | "desktop-architecture"
   | "fullstack-logistics"
-  | "offline-pwa-utility";
+  | "offline-pwa-utility"
+  | "analytical-simulation";
 
 export interface ProjectStatusBadge {
   key: ProjectStatusKey;
@@ -87,6 +88,10 @@ export interface CaseStudyImplementationArea {
   title: string;
   summary: string;
   details: string[];
+  stateBadge?: {
+    label: string;
+    tone: "violet" | "amber" | "emerald" | "blue";
+  };
 }
 
 export interface CaseStudyDecision {
@@ -124,6 +129,19 @@ export interface CaseStudyCalculationBlueprint {
   }>;
 }
 
+export interface CaseStudySimulationBlueprint {
+  title: string;
+  subtitle: string;
+  streams: Array<{
+    id: string;
+    label: string;
+    stateLabel: string;
+    tone: "violet" | "amber" | "blue";
+    description: string;
+    inputsOutputs: string[];
+  }>;
+}
+
 export interface CaseStudyData {
   presentationVariant: CaseStudyPresentationVariant;
   overview: {
@@ -145,6 +163,7 @@ export interface CaseStudyData {
     entities: CaseStudySchemaEntity[];
   };
   calculationBlueprint?: CaseStudyCalculationBlueprint;
+  simulationBlueprint?: CaseStudySimulationBlueprint;
   technologyStack: CaseStudyTechRole[];
   coreImplementation: {
     heading: string;
@@ -155,6 +174,12 @@ export interface CaseStudyData {
     items: CaseStudyDecision[];
   };
   scopeMaturity?: {
+    tocLabel: string;
+    eyebrow: string;
+    heading: string;
+    implementedTitle: string;
+    futureTitle: string;
+    futureTone: "blue" | "amber";
     implemented: string[];
     futureImprovements: string[];
   };

@@ -82,79 +82,12 @@
   will-change: transform;
 }
 
-/* Pointer-reactive architectural grid & custom cursor: fine-pointer desktop + no reduced-motion only */
-.pointer-spotlight,
+/* Custom cursor: fine-pointer desktop + no reduced-motion only */
 .custom-cursor {
   display: none;
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .pointer-spotlight {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    user-select: none;
-    background-image:
-      radial-gradient(
-        ellipse 55% 45% at 75% 18%,
-        rgba(79, 139, 255, 0.04),
-        transparent 70%
-      ),
-      radial-gradient(
-        ellipse 45% 40% at 18% 72%,
-        rgba(124, 92, 255, 0.035),
-        transparent 70%
-      ),
-      linear-gradient(to right, rgba(242, 244, 248, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(242, 244, 248, 0.035) 1px, transparent 1px),
-      radial-gradient(rgba(242, 244, 248, 0.07) 1px, transparent 1px);
-    background-size:
-      100% 100%,
-      100% 100%,
-      24px 24px,
-      24px 24px,
-      48px 48px;
-  }
-
-  .pointer-spotlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    background-image:
-      radial-gradient(
-        220px circle at calc(var(--cursor-x, 0) * 1px) calc(var(--cursor-y, 0) * 1px),
-        rgba(79, 139, 255, 0.14),
-        rgba(124, 92, 255, 0.08) 46%,
-        transparent 75%
-      ),
-      linear-gradient(to right, rgba(79, 139, 255, 0.18) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(124, 92, 255, 0.16) 1px, transparent 1px),
-      radial-gradient(rgba(122, 167, 255, 0.8) 1.25px, transparent 1.25px);
-    background-size:
-      100% 100%,
-      24px 24px,
-      24px 24px,
-      48px 48px;
-    -webkit-mask-image: radial-gradient(
-      220px circle at calc(var(--cursor-x, 0) * 1px) calc(var(--cursor-y, 0) * 1px),
-      #000 0%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      220px circle at calc(var(--cursor-x, 0) * 1px) calc(var(--cursor-y, 0) * 1px),
-      #000 0%,
-      transparent 100%
-    );
-  }
-
-  .pointer-spotlight[data-active="true"]::before {
-    opacity: 1;
-  }
-
   /* Centralized Custom Cursor (dot + trailing ring + contextual pill) */
   .custom-cursor {
     display: block;

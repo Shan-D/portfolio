@@ -6,6 +6,7 @@ import {
   refreshScrollTriggersOnFonts,
   setupSectionScrollAnimations,
 } from "../animations/scroll-animations";
+import { useSmoothHashLinks } from "../animations/smooth-scroll";
 import { getProjectBySlug, projects } from "../data/projects";
 import { profileData } from "../data/profile";
 import { applyDocumentMeta } from "../lib/seo";
@@ -55,6 +56,8 @@ export function ProjectDetailPage() {
 
   const activeSectionId =
     activeSelection.slug === slug ? activeSelection.sectionId : "overview";
+
+  useSmoothHashLinks();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -305,7 +308,7 @@ export function ProjectDetailPage() {
                         <Link
                           key={item.slug}
                           to={`/projects/${item.slug}`}
-                          className="group rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-4 transition-colors hover:border-[#4F8BFF]/45"
+                          className="surface-glow group rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-4 transition-colors hover:border-[#4F8BFF]/45"
                         >
                           <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#7AA7FF]">
                             <span>{item.projectNumber}</span>

@@ -5,6 +5,10 @@ import {
   refreshScrollTriggersOnFonts,
   setupSectionScrollAnimations,
 } from "../animations/scroll-animations";
+import {
+  smoothScrollToSection,
+  useSmoothHashLinks,
+} from "../animations/smooth-scroll";
 import { profileData } from "../data/profile";
 import { applyDocumentMeta } from "../lib/seo";
 import { SkipLink } from "../components/layout/SkipLink";
@@ -39,6 +43,8 @@ export function HomePage() {
     );
   }, []);
 
+  useSmoothHashLinks();
+
   useEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0);
@@ -47,11 +53,19 @@ export function HomePage() {
     }
 
     const targetId = hash.replace(/^#/, "");
-    const target = document.getElementById(targetId);
-    if (target) {
-      target.scrollIntoView();
+    let cancelScroll: (() => void) | null = null;
+    const rafId = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
-    }
+      cancelScroll = smoothScrollToSection(targetId, {
+        updateHash: false,
+        focusTarget: false,
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      cancelScroll?.();
+    };
   }, [hash]);
 
   return (

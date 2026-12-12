@@ -98,11 +98,12 @@ export function ScrollProgress() {
   }, []);
 
   return (
-    <div
-      ref={barRef}
-      aria-hidden="true"
-      data-scroll-progress
-      className="scroll-progress"
-    />
+    <div aria-hidden="true" className="scroll-progress-track">
+      <div
+        ref={barRef}
+        data-scroll-progress
+        className="scroll-progress"
+      />
+    </div>
   );
 }

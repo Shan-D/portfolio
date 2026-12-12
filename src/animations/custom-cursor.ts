@@ -3,7 +3,7 @@ import { gsap } from "./gsap-config";
 export type CursorState = "default" | "link" | "button" | "project" | "interactive";
 
 const FINE_POINTER_QUERY =
-  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+  "(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)";
 const MAGNETIC_MAX_SHIFT = 6;
 const MAGNETIC_SELECTOR =
   'button:not([disabled]), [data-cursor="magnetic"]';
@@ -93,6 +93,10 @@ export function setupCustomCursor(refs: CustomCursorRefs): () => void {
 
     const handleMove = (event: PointerEvent) => {
       if (document.hidden) return;
+      if (event.pointerType === "touch") {
+        handleLeave();
+        return;
+      }
       if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
 
       const targetX = event.clientX;

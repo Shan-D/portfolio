@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import { HomePage } from "../pages/HomePage";
 import { ProjectDetailPage } from "../pages/ProjectDetailPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
@@ -8,6 +8,10 @@ const router = createBrowserRouter([
   {
     path: "/",
     Component: HomePage,
+  },
+  {
+    path: "/projects/vat-invoice-generator",
+    element: <Navigate to="/projects/vat-fuel-tax-invoice-generator" replace />,
   },
   {
     path: "/projects/:slug",

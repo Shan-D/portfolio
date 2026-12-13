@@ -6,55 +6,110 @@ export const vatInvoiceProject: Project = {
   name: "VAT Fuel Tax Invoice Generator",
   category: "Progressive Web Application / Billing and Tax Compliance",
   shortDescription:
-    "A mobile-first, offline-capable web application designed to generate compliant VAT fuel tax invoices with configurable monthly pricing, bi-directional 18% tax calculations and persistent local profile storage.",
+    "An offline-first Progressive Web App for Sri Lankan fuel stations and fleet operators that converts VAT-inclusive pump sales into itemized, print-calibrated A4 tax invoices with real-time cloud synchronization.",
   homeLayout: "utility-spotlight",
   status: {
-    summaryLabel: "Completed",
-    badges: [{ key: "completed", label: "Completed" }],
+    summaryLabel: "Completed · Production Ready",
+    badges: [
+      { key: "completed", label: "Completed" },
+      { key: "production-ready", label: "Production Ready" },
+    ],
+    parts: [
+      {
+        area: "Mobile Workflow, Reverse-VAT & A4 PDF Engine",
+        state: "completed",
+        summary:
+          "100% complete — two-step forecourt entry, 18% reverse-VAT math, and viewport-independent 794×1123 A4 PDF export.",
+      },
+      {
+        area: "Offline PWA & Firestore Multi-Device Sync",
+        state: "completed",
+        summary:
+          "95% complete — Workbox precaching, localStorage persistence, and real-time Firestore onSnapshot sync.",
+      },
+    ],
   },
   technologies: [
-    "React",
-    "Node.js",
-    "LocalStorage",
-    "Offline PWA Architecture",
-    "Client-Side PDF Generation",
-    "A4 Standard PDF Layout",
+    "React 18",
+    "TypeScript",
+    "Tailwind CSS",
+    "Vite",
+    "PWA / Workbox",
+    "jsPDF",
+    "html2canvas",
+    "Firebase Firestore",
   ],
   keyContributions: [
-    "Offline-first PWA with LocalStorage sequential numbering",
-    "Bi-directional 18% VAT calculation and rounding precision",
-    "Client-side A4 PDF invoice generation for mobile workflows",
+    "Bidirectional 18% reverse-VAT engine (gross LKR ↔ litres) with Number.EPSILON rounding & LKR words",
+    "Off-screen 794×1123 A4 PDF rasterization (scale: 3) + @media print calibration from mobile & desktop",
+    "Offline-first Workbox PWA with localStorage, sequential YYMMM_PLC1_0000 numbering & Firestore sync",
   ],
   disclaimer:
     "Engineered for offline calculation accuracy and A4 formatting without claiming government certification.",
+  screenshot: {
+    src: "/images/projects/vat-invoice-generator/vat-a4-preview-1440.png",
+    alt: "VAT Fuel Tax Invoice Generator 1440x900 desktop A4 Tax Invoice preview modal showing supplier/purchaser TIN grid, itemized fuel lines, 18% VAT split, and LKR amount in words",
+    width: 1440,
+    height: 900,
+    caption:
+      "Desktop A4 Tax Invoice Preview (1440x900) — Sequential invoice 26DEC_PLC1_0043 with supplier/purchaser TIN grid, itemized fuel breakdown, 18% VAT split, and LKR amount-in-words.",
+  },
+  screenshots: [
+    {
+      src: "/images/projects/vat-invoice-generator/vat-a4-preview-1440.png",
+      alt: "VAT Fuel Tax Invoice Generator 1440x900 desktop A4 Tax Invoice preview modal showing supplier/purchaser TIN grid, itemized fuel lines, 18% VAT split, and LKR amount in words",
+      width: 1440,
+      height: 900,
+      caption:
+        "A4 Tax Invoice Preview (1440x900) — Print-calibrated A4 portrait layout (26DEC_PLC1_0043) with itemized multi-fuel lines, net value, 18% VAT split, grand total (66,720.00), and LKR words.",
+    },
+    {
+      src: "/images/projects/vat-invoice-generator/vat-mobile-entry-390.png",
+      alt: "VAT Fuel Tax Invoice Generator 390x844 mobile Step 2 fuel entry view showing Auto Diesel grade selector, linked gross LKR and litre inputs, live VAT summary card, and sticky action bar",
+      width: 390,
+      height: 844,
+      caption:
+        "Mobile-First Forecourt Entry (390x844) — Configurable fuel grade selector, bidirectional gross-amount & litre inputs, live 18% VAT breakdown card, and sticky action bar.",
+    },
+    {
+      src: "/images/projects/vat-invoice-generator/vat-history-or-export-1440.png",
+      alt: "VAT Fuel Tax Invoice Generator 1440x900 Saved Tax Invoices history view displaying searchable invoice cards, TIN/phone metadata, and Preview, Download PDF, and Delete actions",
+      width: 1440,
+      height: 900,
+      caption:
+        "Saved Tax Invoices History & Buyers Directory (1440x900) — Instant search across invoice numbers, TINs, phone numbers, and fuel grades with one-click Preview and PDF re-export.",
+    },
+  ],
   conceptVisual: {
-    badgeLabel: "Concept Visual — Preview Pending",
-    title: "Offline PWA ↔ Client-Side A4 PDF",
-    subtitle: "Zero-server sequential invoicing, 18% VAT logic, and printable A4 output.",
+    badgeLabel: "Offline PWA & A4 PDF Architecture",
+    title: "Offline PWA ↔ 18% Reverse-VAT ↔ A4 PDF",
+    subtitle:
+      "Two-step forecourt entry with Workbox offline caching, Firestore sync, and 794×1123 PDF export.",
     nodes: [
       {
-        id: "pwa",
-        label: "Mobile-First React PWA",
-        shortLabel: "Mobile React PWA",
-        detail: "Rapid forecourt entry & record validation",
+        id: "pwa-storage",
+        label: "Mobile PWA + Firestore Sync",
+        shortLabel: "Workbox PWA + Firestore",
+        detail: "localStorage cache + persistentLocalCache real-time sync",
         tone: "blue",
       },
       {
-        id: "math",
-        label: "18% VAT Engine + LocalStorage",
-        shortLabel: "18% VAT + LocalStorage",
-        detail: "Bi-directional math, profiles & sequential IDs",
+        id: "vat-engine",
+        label: "18% Reverse-VAT Engine",
+        shortLabel: "gross / 1.18 + Number.EPSILON",
+        detail: "Bidirectional LKR ↔ litres + LKR amount-in-words",
         tone: "emerald",
       },
       {
-        id: "pdf",
-        label: "Client-Side A4 PDF Renderer",
-        shortLabel: "A4 PDF Generator",
-        detail: "Offline print-ready standard A4 layout",
+        id: "pdf-output",
+        label: "A4 PDF & Print Calibration",
+        shortLabel: "794×1123 scale:3 A4 PDF",
+        detail: "Off-screen html2canvas + jsPDF + @media print rules",
         tone: "neutral",
       },
     ],
-    footerNote: "Concept schematic shown until genuine invoice previews are supplied.",
+    footerNote:
+      "Completed (~98%) — real captures below taken with non-sensitive sample business data.",
   },
   links: {
     repositoryUrl: undefined,
@@ -67,250 +122,250 @@ export const vatInvoiceProject: Project = {
     presentationVariant: "offline-pwa-utility",
     overview: {
       headline:
-        "Mobile-first, offline-capable invoice generation combining LocalStorage persistence, bi-directional 18% VAT precision, and client-side A4 PDF output.",
+        "Offline-first Progressive Web App converting VAT-inclusive pump sales into itemized, print-calibrated A4 tax invoices with real-time cloud sync.",
       paragraphs: [
-        "VAT Fuel Tax Invoice Generator is a completed Progressive Web Application built for rapid forecourt data entry and reliable invoice generation without requiring a continuous internet connection or central database.",
-        "By combining configurable monthly fuel pricing, persistent supplier/purchaser profiles in LocalStorage, deterministic sequential invoice numbering, bi-directional 18% tax math, and client-side A4 PDF rendering, the application operates completely inside the user's browser environment.",
+        "The VAT Fuel Tax Invoice Generator is a mobile-first Progressive Web Application engineered to streamline tax-invoice issuance at the forecourt and back office. Designed around a two-step field data-entry workflow, it lets attendants select or autofill frequent fleet buyers, choose from configurable pump fuel grades, and enter either the gross transaction amount or fuel quantity in litres to compute deterministic 18% reverse-VAT breakdowns in real time.",
+        "Each transaction is rendered into a print-calibrated A4 tax invoice template with itemized net values, VAT splits, grand totals, and Sri Lankan Rupees amount-in-words, exportable to high-resolution A4 PDF directly in the browser. Built with an offline-first architecture combining localStorage, Workbox service-worker caching, and real-time Firebase Firestore synchronization, the application keeps station profiles, fuel rates, buyer directories, and invoice histories consistent across mobile and desktop devices.",
       ],
       scopeMetadata: [
-        { label: "Application Type", value: "Offline-First Progressive Web App" },
-        { label: "Delivery Status", value: "Completed" },
-        { label: "Tax & Document Scope", value: "18% Bi-Directional VAT · Standard A4 PDF" },
-        { label: "Persistence Model", value: "Browser LocalStorage (Zero Central DB)" },
+        { label: "Overall Completion", value: "Completed (~98%)" },
+        { label: "Status", value: "Completed · Production Ready" },
+        { label: "VAT & PDF Engine", value: "18% Reverse-VAT · 794×1123 A4" },
+        { label: "Offline & Sync", value: "Workbox PWA · Firestore · localStorage" },
       ],
     },
     disclaimer:
-      "Scope Notice: This application is engineered for offline invoice calculation precision, supplier/purchaser record validation, and A4 PDF formatting. It makes no claim of official government, revenue-authority, or regulatory certification.",
+      "Scope Note: Built for offline calculation precision, A4 print/PDF formatting, and sequential record keeping at fuel stations and fleet back offices without claiming official government or revenue-authority certification.",
     objectives: [
-      "Enable reliable forecourt invoice creation in offline or low-connectivity environments through Progressive Web Application caching.",
-      "Persist configurable monthly pricing, supplier/purchaser profiles, and sequential invoice counters locally without a backend database.",
-      "Compute accurate 18% VAT totals bi-directionally (from net subtotal to gross total, and reverse-derived from gross total) with consistent rounding.",
-      "Generate clean, print-ready A4 standard PDF invoices entirely on the client device.",
-      "Enforce compliance-driven form validation on supplier and purchaser fields through a mobile-first rapid-entry interface.",
+      "Streamline two-step mobile forecourt data entry with frequent fleet buyer autofill and configurable VAT-inclusive fuel rates.",
+      "Compute deterministic 18% reverse-VAT splits from either gross LKR payment or fuel quantity (litres) using two-decimal Number.EPSILON rounding.",
+      "Produce identical, high-resolution A4 portrait PDFs from both 390px mobile viewports and desktop browsers via off-screen 794×1123 rasterization.",
+      "Guarantee uninterrupted offline operation via Workbox precaching and localStorage while synchronizing invoices, buyers, and settings across devices via Firestore.",
     ],
     architecture: {
-      heading: "Offline PWA Shell, LocalStorage State & Client-Side A4 PDF Pipeline",
+      heading: "Offline-First PWA, Reverse-VAT Engine & Off-Screen A4 PDF Pipeline",
       summary:
-        "Designed as a self-contained browser runtime: static assets and calculation modules cache for offline execution, LocalStorage maintains profiles and invoice sequences, and the PDF engine renders standard A4 documents directly on the device.",
-      flowTitle: "OFFLINE PWA & LOCALSTORAGE STATE FLOW",
+        "The application runs a deterministic client-side state and calculation loop backed by `localStorage` and Workbox (`vite-plugin-pwa`), synchronized across devices through Firebase Firestore `onSnapshot` listeners with `persistentLocalCache`.",
+      flowTitle: "FORECOURT ENTRY, VAT CALCULATION & A4 PDF PIPELINE",
       layers: [
         {
-          id: "pwa-shell",
-          layer: "01 · Offline PWA Shell",
-          technology: "React · Offline PWA Architecture",
+          id: "mobile-ui",
+          layer: "01 · Two-Step Forecourt UI & Buyer Autofill [100%]",
+          technology: "React 18 · TypeScript · Tailwind CSS",
           responsibility:
-            "Caches the mobile-first interface and validation rules locally so forecourt entry works immediately even when network access drops.",
-          connectsTo: "Reads & updates persisted profiles and counters in LocalStorage",
+            "Guides attendants through buyer selection (`BuyerList.tsx` autocomplete) and linked fuel entry (`FuelCalculator.tsx`) with sticky `A4 Preview`, `Download PDF`, and `Save & Next` controls.",
+          connectsTo: "Passes validated items to vatCalculator.ts & InvoiceDocument.tsx",
           tone: "blue",
         },
         {
-          id: "state-engine",
-          layer: "02 · Persistence & 18% VAT Engine",
-          technology: "LocalStorage · Precision Calculation Logic",
+          id: "vat-engine",
+          layer: "02 · Reverse-VAT & Sequential Numbering [100%]",
+          technology: "vatCalculator.ts · numberToWords.ts · storage.ts",
           responsibility:
-            "Stores monthly fuel price configurations, reusable supplier/purchaser profiles, and sequential invoice IDs while resolving net/gross 18% VAT calculations.",
-          connectsTo: "Feeds validated invoice line items and totals into the PDF layout builder",
+            "Derives net value (`gross / 1.18`) and 18% VAT (`gross - net`) with `Number.EPSILON` rounding, converts totals to LKR words, and manages date-aware `YYMMM_PLC1_0000` invoice IDs.",
+          connectsTo: "Feeds itemized totals into A4 preview & history ledger",
           tone: "emerald",
         },
         {
-          id: "pdf-output",
-          layer: "03 · Document & Print Output",
-          technology: "Client-Side PDF Generation · A4 Standard Layout",
+          id: "pdf-layer",
+          layer: "03 · Viewport-Independent A4 PDF & Print [100%]",
+          technology: "pdfExport.ts · jsPDF · html2canvas · @media print",
           responsibility:
-            "Assembles supplier details, purchaser records, tax breakdown, and sequential invoice numbers into a consistent A4 print format without server round-trips.",
-          connectsTo: "Outputs downloadable/printable A4 PDF directly on the user's device",
+            "Clones `InvoiceDocument.tsx` into an off-screen `794px × 1123px` light-mode container and rasterizes at `scale: 3` via `html2canvas` + `jsPDF`, alongside `@page { size: A4 portrait }` CSS.",
+          connectsTo: "Triggers auto-save into InvoiceHistory & Firestore sync",
           tone: "neutral",
+        },
+        {
+          id: "pwa-firestore",
+          layer: "04 · Workbox PWA & Real-Time Firestore Sync [95%]",
+          technology: "vite-plugin-pwa · localStorage · Firebase Firestore",
+          responsibility:
+            "Precaches app assets via Workbox `generateSW`, persists local state immediately, and reconciles `invoices`, `buyers`, and `settings` collections across devices via `persistentLocalCache`.",
+          connectsTo: "Keeps mobile forecourt and desktop back-office state unified",
+          tone: "blue",
         },
       ],
       dataFlowSteps: [
-        "Operator opens the installed or cached PWA on mobile and selects or updates configurable monthly fuel pricing and supplier/purchaser profiles.",
-        "Rapid-entry form validates required supplier and purchaser records before accepting invoice quantities or gross/net target amounts.",
-        "Bi-directional 18% VAT engine calculates net value, tax amount, and rounded gross total deterministically.",
-        "LocalStorage increments and stores the sequential invoice number while the client-side PDF generator renders an A4 standard invoice ready for print or export.",
+        "Attendant selects or autofills a fleet buyer in Step 1 (`BuyerList.tsx`) and picks configurable pump fuel grades in Step 2 (`FuelCalculator.tsx`).",
+        "Entering either gross LKR or litres updates the linked counterpart and computes `amountExclVat = round(gross / 1.18)` and `vatAmount = round(gross - amountExclVat)`.",
+        "`pdfExport.ts` clones `InvoiceDocument.tsx` into a `794px × 1123px` off-screen light-mode wrapper, capturing at `scale: 3` into an A4 portrait PDF and auto-saving the invoice.",
+        "`storage.ts` and `firebaseSync.ts` persist the deduplicated `YYMMM_PLC1_0000` record locally and synchronize it across connected station devices.",
       ],
     },
     calculationBlueprint: {
-      title: "BI-DIRECTIONAL 18% VAT PIPELINE & A4 DOCUMENT BLUEPRINT",
+      title: "BIDIRECTIONAL 18% REVERSE-VAT & A4 DOCUMENT STRUCTURE",
       subtitle:
-        "Conceptual calculation paths and standard A4 page structure (no real customer records or fabricated invoice previews).",
+        "Deterministic `Number.EPSILON` two-decimal arithmetic paired with a print-calibrated `210mm × 297mm` invoice layout.",
       modes: [
         {
-          mode: "Forward Calculation (Net → Gross)",
-          formula: "VAT = round(Net × 0.18)  |  Gross = Net + VAT",
+          mode: "Gross LKR → Net & 18% VAT (`vatCalculator.ts`)",
+          formula: "amountExclVat = round((gross / 1.18) + Number.EPSILON) · vatAmount = round(gross - amountExclVat)",
           precisionNote:
-            "Applies consistent decimal rounding on tax computation so line items, VAT summary, and payable total reconcile cleanly.",
+            "Derives litres (`gross / pumpRate`), enforces `amountExclVat + vatAmount === gross`, and formats LKR amount-in-words (`numberToWords.ts`).",
           tone: "blue",
         },
         {
-          mode: "Reverse Calculation (Gross → Net)",
-          formula: "Net = round(Gross ÷ 1.18)  |  VAT = Gross − Net",
+          mode: "Litres × Pump Rate → Gross & VAT Split (`FuelCalculator.tsx`)",
+          formula: "gross = round(litres * pumpRate) · amountExclVat = round(gross / 1.18) · vatAmount = gross - amountExclVat",
           precisionNote:
-            "Derives pre-tax base from gross forecourt amounts and computes VAT as the exact remainder to prevent penny/cent drift.",
+            "Supports configurable VAT-inclusive rates (`95 Octane Petrol`, `Super Diesel`, `92 Petrol`, `Auto Diesel`) and multi-item totals (`calculateInvoiceTotals`).",
           tone: "emerald",
         },
       ],
       a4Zones: [
-        {
-          zone: "A4 Zone 01 · Header & Sequence",
-          content: "Invoice title, timestamp, and locally incremented sequential invoice ID",
-        },
-        {
-          zone: "A4 Zone 02 · Party Records",
-          content: "Validated supplier profile & purchaser details loaded from LocalStorage",
-        },
-        {
-          zone: "A4 Zone 03 · Fuel & Pricing Rows",
-          content: "Configured monthly unit pricing, quantity, and derived subtotal values",
-        },
-        {
-          zone: "A4 Zone 04 · 18% VAT Summary",
-          content: "Reconciled net amount, 18% VAT breakdown, and final payable total",
-        },
+        { zone: "Header & TIN Grid", content: "Station profile, supplier/purchaser TINs, addresses, and `YYMMM_PLC1_0000` invoice ID" },
+        { zone: "Delivery & Vehicle", content: "Invoice date (auto-syncing prefix), vehicle number, and payment mode" },
+        { zone: "Itemized Fuel Table", content: "Grade, pump rate, litres, net value (excl. VAT), and 18% VAT per line" },
+        { zone: "Totals & LKR Words", content: "Total excl. VAT, total 18% VAT, grand total (`en-LK`), and Sri Lankan Rupees words" },
       ],
     },
     technologyStack: [
       {
-        name: "React",
-        category: "Frontend UI Architecture",
-        role: "Drives the mobile-first multi-section invoice form, live calculation feedback, and saved profile controls.",
+        name: "React 18 & TypeScript",
+        category: "Frontend & Workflow (100%)",
+        role: "Powers the two-step forecourt workflow, frequent buyers autocomplete, searchable history, and settings modal.",
       },
       {
-        name: "Node.js",
-        category: "Build & Tooling Runtime",
-        role: "Powers the application build pipeline, dependency tooling, and PWA asset bundling.",
+        name: "Tailwind CSS & Lucide React",
+        category: "Responsive Styling & Controls",
+        role: "Delivers mobile-first forecourt touch targets, light/dark toggle, and clean print-safe document styling.",
       },
       {
-        name: "LocalStorage",
-        category: "Client State Persistence",
-        role: "Persists monthly pricing settings, reusable supplier/purchaser profiles, and sequential invoice numbering locally without a central database.",
+        name: "jsPDF & html2canvas",
+        category: "Client-Side A4 PDF Engine (100%)",
+        role: "Rasterizes an off-screen `794px × 1123px` light-mode clone at `scale: 3` for uniform A4 portrait PDFs from any device.",
       },
       {
-        name: "Offline PWA Architecture",
-        category: "Reliability & Caching Layer",
-        role: "Enables installable mobile access and offline execution in forecourt environments with intermittent connectivity.",
+        name: "Vite & PWA / Workbox",
+        category: "Offline Precaching (95%)",
+        role: "Bundles assets and generates a Workbox service worker (`generateSW`) so forecourt invoicing works without connectivity.",
       },
       {
-        name: "Client-Side PDF Generation",
-        category: "Document Rendering Engine",
-        role: "Generates formatted invoice PDFs directly in the browser without uploading transaction data to an external rendering server.",
-      },
-      {
-        name: "A4 Standard PDF Layout",
-        category: "Print & Document Formatting",
-        role: "Structures margins, typography, party blocks, and 18% tax tables for predictable physical A4 printing.",
+        name: "Firebase Firestore",
+        category: "Real-Time Cloud Sync (95%)",
+        role: "Synchronizes `invoices`, `buyers`, and `settings` collections across mobile and desktop devices using `persistentLocalCache`.",
       },
     ],
     coreImplementation: {
-      heading: "Offline Reliability, VAT Precision & Client-Side PDF Engineering",
+      heading: "Core Implemented Engineering Modules (~98% Complete)",
       areas: [
         {
-          id: "offline-pwa",
-          title: "Offline-First Progressive Web Application Architecture",
+          id: "vat-engine-impl",
+          title: "Bidirectional Reverse-VAT Calculation Engine (`vatCalculator.ts`)",
           summary:
-            "Built to remain functional in forecourt conditions without depending on continuous mobile data connectivity.",
+            "Synchronizes gross LKR input and fuel quantity (litres) against configurable VAT-inclusive pump rates.",
           details: [
-            "Caches UI assets and client-side calculation logic locally so invoice workflows launch reliably offline.",
-            "Eliminates network wait states during active customer billing by executing validation, math, and PDF rendering on-device.",
+            "Computes `amountExclVat = round(gross / 1.18)` and `vatAmount = round(gross - amountExclVat)` with `Number.EPSILON` two-decimal rounding across multi-item invoices.",
+            "Formats values in `en-LK` currency and generates Sri Lankan Rupees amount-in-words (`numberToWords.ts`).",
           ],
         },
         {
-          id: "local-persistence",
-          title: "LocalStorage Persistence & Sequential Numbering",
+          id: "a4-pdf-impl",
+          title: "Viewport-Independent A4 PDF & Print Calibration (`pdfExport.ts`)",
           summary:
-            "Maintains operational continuity across browser sessions without a central server database.",
+            "Produces crisp light-mode A4 portrait PDFs identically from 390px mobile screens and desktop browsers.",
           details: [
-            "Stores configurable monthly pricing schedules and recurring supplier/purchaser profiles so operators avoid repetitive re-typing.",
-            "Tracks sequential invoice counters in LocalStorage with deterministic increment rules upon finalized invoice generation.",
+            "Clones `InvoiceDocument.tsx` into an off-screen `794px × 1123px` container stripped of dark-mode classes and rasterizes at `scale: 3` via `html2canvas` + `jsPDF`.",
+            "Pairs client-side PDF export with native CSS `@media print` (`@page { size: A4 portrait; margin: 0; }`) rules.",
           ],
         },
         {
-          id: "vat-precision",
-          title: "Bi-Directional 18% VAT Logic & Rounding Precision",
+          id: "sequential-numbering",
+          title: "Date-Aware Sequential Invoice Numbering & Buyers Directory",
           summary:
-            "Supports both forward (net-to-gross) and reverse (gross-to-net) 18% tax workflows with reconciled totals.",
+            "Manages `YYMMM_PLC1_0000` invoice IDs (`26DEC_PLC1_0043`) alongside searchable fleet buyer autofill.",
           details: [
-            "Computes net, 18% VAT, and gross values symmetrically so operators entering an inclusive forecourt pump total get an exact reconciled breakdown.",
-            "Handles rounding boundaries explicitly so displayed Net + VAT always equals the printed Gross total.",
+            "Synchronizes the `YYMMM` prefix automatically when the invoice date changes and deduplicates IDs so downloading before saving never double-increments.",
+            "Maintains a `buyers` Firestore collection and local cache (`BuyerList.tsx`) for one-click TIN, phone, and address autofill.",
           ],
         },
         {
-          id: "a4-pdf",
-          title: "Client-Side A4 PDF Generation & Print Formatting",
+          id: "offline-firestore",
+          title: "Offline-First Workbox PWA, History & Real-Time Firestore Sync",
           summary:
-            "Produces structured A4 invoices directly in the browser ready for standard office or thermal-companion A4 printers.",
+            "Workbox precaching, `localStorage` persistence, searchable invoice history, and `onSnapshot` multi-device sync.",
           details: [
-            "Maps validated form state into fixed A4 coordinate zones with clear supplier, purchaser, line-item, and tax-summary alignment.",
-            "Operates entirely client-side for speed, privacy, and zero dependency on server-side PDF workers.",
-          ],
-        },
-        {
-          id: "mobile-validation",
-          title: "Mobile-First Rapid Entry & Compliance-Driven Validation",
-          summary:
-            "Ergonomic touch-friendly layout enforcing structured supplier and purchaser record completeness before output.",
-          details: [
-            "Prioritizes large, scannable inputs and minimal step friction suited to handheld forecourt usage.",
-            "Validates required supplier and purchaser identifiers and numeric constraints before enabling PDF export.",
+            "Auto-saves newly downloaded invoices into `InvoiceHistory.tsx` with instant search across invoice numbers, buyer TINs, phones, and fuel grades.",
+            "Uses Firestore `persistentLocalCache` and `persistentMultipleTabManager` to keep mobile and back-office devices in sync.",
           ],
         },
       ],
     },
     challengesAndDecisions: {
-      heading: "Engineering Challenges & Architectural Decisions",
+      heading: "Engineering Challenges & Technical Decisions",
       items: [
         {
           challenge:
-            "Preventing floating-point rounding drift when reversing 18% VAT from inclusive gross fuel totals.",
+            "Exporting full-size A4 portrait PDFs from narrow 390px mobile forecourt screens or active dark-mode sessions without layout clipping.",
           decision:
-            "Round the derived net amount cleanly and calculate VAT as Gross minus rounded Net rather than rounding Net and VAT independently.",
+            "Clone `InvoiceDocument.tsx` into a detached `794px × 1123px` light-mode DOM container and capture at `scale: 3` via `html2canvas` + `jsPDF`.",
           rationale:
-            "Guarantees strict arithmetic consistency (`Net + VAT === Gross`) on every printed invoice.",
+            "Decouples PDF geometry from the user's viewport width and theme mode so every exported invoice prints identically.",
         },
         {
           challenge:
-            "Maintaining sequential invoice numbers and reusable profiles without a central database server.",
+            "Preventing sequential invoice numbers from skipping when an attendant downloads a PDF before clicking Save.",
           decision:
-            "Persist structured state namespaces in browser LocalStorage for supplier/purchaser profiles, monthly pricing, and monotonic local counters.",
+            "Derive and deduplicate `YYMMM_PLC1_0000` identifiers atomically while auto-persisting downloaded invoices into local and Firestore history.",
           rationale:
-            "Keeps the app zero-infrastructure and 100% offline-capable while preserving reliable single-device sequencing.",
+            "Eliminates duplicate sequence increments and ensures every issued PDF has a corresponding saved record.",
         },
         {
           challenge:
-            "Producing consistent A4 print documents from a mobile-first screen layout.",
+            "Ensuring uninterrupted forecourt usage across flaky mobile connections while keeping back-office records synchronized.",
           decision:
-            "Decouple the mobile data-entry UI from a dedicated client-side A4 PDF layout template.",
+            "Pair Workbox `generateSW` asset precaching and synchronous `localStorage` writes with Firestore `persistentLocalCache` and `onSnapshot` listeners.",
           rationale:
-            "Ensures handheld usability during input while guaranteeing crisp, predictable A4 proportions on print.",
+            "Forecourt attendants never block on network latency, and updates propagate automatically once connectivity stabilizes.",
         },
       ],
     },
+    scopeMaturity: {
+      tocLabel: "Completion (~98%)",
+      eyebrow: "COMPLETION BREAKDOWN (~98% OVERALL)",
+      heading: "Completed Production Scope vs. Optional Future Enhancements",
+      implementedTitle: "COMPLETED & VERIFIED (~98%)",
+      futureTitle: "OPTIONAL FUTURE ENHANCEMENTS",
+      futureTone: "blue",
+      implemented: [
+        "Frontend UI & Mobile-First Workflow (100%): Two-step entry, sticky bar, light/dark toggle, frequent buyers autocomplete & settings modal",
+        "Reverse-VAT & Financial Engine (100%): Bidirectional gross LKR ↔ litres math, 18% reverse-VAT split, Number.EPSILON rounding & LKR words",
+        "A4 Print & PDF Export Engine (100%): Off-screen 794×1123 light-mode clone at scale: 3 via html2canvas + jsPDF + @media print rules",
+        "Offline-First & Cloud Persistence (95%): Workbox PWA precaching, localStorage, sequential YYMMM_PLC1_0000 IDs & Firestore onSnapshot sync",
+      ],
+      futureImprovements: [
+        "Multi-cashier Firebase Auth / Firestore RBAC security rules for station logins",
+        "Bulk monthly VAT return summary CSV / Excel exports for accounting software ingestion",
+        "Automated Vitest + Playwright CI regression tests for VAT rounding edge cases and PDF exports",
+      ],
+    },
     workflowSchematic: {
-      label: "Concept Offline Invoice Workflow Schematic — Genuine Previews Pending",
-      tag: "OFFLINE PWA FLOW",
+      label: "Forecourt Entry → Reverse-VAT → A4 PDF & Sync",
+      tag: "PWA WORKFLOW",
       stages: [
         {
           step: "01",
-          title: "Monthly Price & Profile",
-          desc: "Load saved supplier/purchaser records & pricing from LocalStorage",
+          title: "Buyer & Grade",
+          desc: "Autofill fleet buyer (`BuyerList.tsx`) and select pump fuel grade",
         },
         {
           step: "02",
-          title: "Bi-Directional 18% Math",
-          desc: "Compute net-to-gross or gross-to-net with exact rounding",
+          title: "18% Reverse-VAT",
+          desc: "Bidirectional LKR ↔ litres with Number.EPSILON rounding",
         },
         {
           step: "03",
-          title: "Sequential Invoice ID",
-          desc: "Validate compliance fields & advance local counter",
+          title: "A4 Scale-3 PDF",
+          desc: "Off-screen 794×1123 light-mode capture via html2canvas + jsPDF",
         },
         {
           step: "04",
-          title: "Client-Side A4 PDF",
-          desc: "Render printable standard A4 document fully offline",
+          title: "PWA + Firestore",
+          desc: "Offline Workbox cache + real-time multi-device sync",
         },
       ],
     },
     visualsNote:
-      "Genuine UI screenshots and sample A4 PDF captures for VAT Fuel Tax Invoice Generator have not yet been supplied. The concept diagrams below illustrate the implemented offline PWA state flow, 18% VAT pipeline, and A4 document zones without fabricating screenshots.",
+      "All three captures below were taken against the live VAT Fuel Tax Invoice Generator application using non-sensitive sample business and fleet data, demonstrating the desktop A4 preview, mobile-first Step 2 entry, and searchable invoice history.",
   },
 };

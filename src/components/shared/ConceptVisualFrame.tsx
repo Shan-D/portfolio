@@ -15,11 +15,11 @@ const nodeToneClasses: Record<
   ProjectConceptVisual["nodes"][number]["tone"],
   string
 > = {
-  blue: "border-[#4F8BFF]/40 bg-[#4F8BFF]/12 text-[#7AA7FF]",
-  violet: "border-[#A78BFA]/40 bg-[#7C5CFF]/14 text-[#A78BFA]",
+  blue: "border-[#DCE4EE]/40 bg-[#DCE4EE]/12 text-[#DCE4EE]",
+  violet: "border-[#C8D3E0]/40 bg-[#8E9BAE]/14 text-[#C8D3E0]",
   emerald: "border-[#34D399]/40 bg-[#34D399]/12 text-[#34D399]",
   amber: "border-[#FBBF24]/40 bg-[#FBBF24]/12 text-[#FBBF24]",
-  neutral: "border-[rgba(242,244,248,0.18)] bg-[#1C2230] text-[#F2F4F8]",
+  neutral: "border-[rgba(220,228,238,0.18)] bg-[#1A1A1F] text-[#F2F4F8]",
 };
 
 export function ConceptVisualFrame({
@@ -32,7 +32,7 @@ export function ConceptVisualFrame({
 }: ConceptVisualFrameProps) {
   if (screenshot) {
     return (
-      <figure className="relative overflow-hidden rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118]">
+      <figure className="relative overflow-hidden rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#0C0C0E]">
         <img
           src={screenshot.src}
           alt={screenshot.alt}
@@ -43,7 +43,7 @@ export function ConceptVisualFrame({
           className="h-auto w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.02]"
         />
         {screenshot.caption ? (
-          <figcaption className="border-t border-[rgba(242,244,248,0.08)] px-4 py-2.5 font-mono text-xs text-[#8D97AB]">
+          <figcaption className="border-t border-[rgba(220,228,238,0.09)] px-4 py-2.5 font-mono text-xs text-[#8E9BAE]">
             {screenshot.caption}
           </figcaption>
         ) : null}
@@ -53,15 +53,15 @@ export function ConceptVisualFrame({
 
   if (variant === "preview") {
     return (
-      <div className="relative overflow-hidden rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118] p-4 architectural-grid-bg">
+      <div className="relative overflow-hidden rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#0C0C0E] p-4 architectural-grid-bg">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#4F8BFF]/10 blur-3xl"
+          className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#DCE4EE]/10 blur-3xl"
         />
         <div data-parallax-media className="relative z-10 flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(242,244,248,0.08)] pb-2 font-mono text-[11px] text-[#8D97AB]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(220,228,238,0.09)] pb-2 font-mono text-[11px] text-[#8E9BAE]">
             <span className="inline-flex items-center gap-1.5">
-              <Layers className="h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+              <Layers className="h-3.5 w-3.5 shrink-0 text-[#DCE4EE]" aria-hidden="true" />
               <span>{conceptVisual.badgeLabel}</span>
             </span>
             <span>SYS-{projectNumber}</span>
@@ -85,7 +85,7 @@ export function ConceptVisualFrame({
             {conceptVisual.nodes.map((node, idx) => (
               <li
                 key={node.id}
-                className="flex items-center gap-2.5 rounded-lg border border-[rgba(242,244,248,0.09)] bg-[#07080C]/75 px-3 py-2"
+                className="flex items-center gap-2.5 rounded-lg border border-[rgba(220,228,238,0.09)] bg-[#050506]/75 px-3 py-2"
               >
                 <span
                   className={cn(
@@ -107,15 +107,15 @@ export function ConceptVisualFrame({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118] p-5 architectural-grid-bg sm:p-6">
+    <div className="relative overflow-hidden rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#0C0C0E] p-5 architectural-grid-bg sm:p-6">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-[#4F8BFF]/10 blur-3xl"
+        className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-[#DCE4EE]/10 blur-3xl"
       />
       <div className="relative z-10 flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(242,244,248,0.08)] pb-3 font-mono text-xs text-[#8D97AB]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(220,228,238,0.09)] pb-3 font-mono text-xs text-[#8E9BAE]">
           <span className="inline-flex items-center gap-1.5">
-            <Layers className="h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+            <Layers className="h-3.5 w-3.5 shrink-0 text-[#DCE4EE]" aria-hidden="true" />
             <span>{conceptVisual.badgeLabel}</span>
           </span>
           <span>SYS-{projectNumber}</span>
@@ -125,7 +125,7 @@ export function ConceptVisualFrame({
           <p className="font-display text-base font-medium text-[#F2F4F8]">
             {conceptVisual.title}
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-[#A0A8B8]">
+          <p className="mt-1 text-sm leading-relaxed text-[#A4ACB8]">
             {conceptVisual.subtitle}
           </p>
         </div>
@@ -133,12 +133,12 @@ export function ConceptVisualFrame({
         <ol
           aria-label={`${projectName} architectural layers`}
           className={cn(
-            "rounded-lg border border-[rgba(242,244,248,0.1)] bg-[#07080C]/70",
+            "rounded-lg border border-[rgba(220,228,238,0.09)] bg-[#050506]/70",
             layout === "horizontal"
               ? conceptVisual.nodes.length === 2
-                ? "grid grid-cols-1 divide-y divide-[rgba(242,244,248,0.08)] md:grid-cols-2 md:divide-x md:divide-y-0"
-                : "grid grid-cols-1 divide-y divide-[rgba(242,244,248,0.08)] md:grid-cols-3 md:divide-x md:divide-y-0"
-              : "divide-y divide-[rgba(242,244,248,0.08)]"
+                ? "grid grid-cols-1 divide-y divide-[rgba(220,228,238,0.09)] md:grid-cols-2 md:divide-x md:divide-y-0"
+                : "grid grid-cols-1 divide-y divide-[rgba(220,228,238,0.09)] md:grid-cols-3 md:divide-x md:divide-y-0"
+              : "divide-y divide-[rgba(220,228,238,0.09)]"
           )}
         >
           {conceptVisual.nodes.map((node, idx) => (
@@ -155,7 +155,7 @@ export function ConceptVisualFrame({
                 <p className="font-mono text-xs font-medium text-[#F2F4F8] sm:text-sm">
                   {node.label}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#A0A8B8] sm:text-sm">
+                <p className="mt-1 text-xs leading-relaxed text-[#A4ACB8] sm:text-sm">
                   {node.detail}
                 </p>
               </div>
@@ -163,7 +163,7 @@ export function ConceptVisualFrame({
           ))}
         </ol>
 
-        <p className="font-mono text-xs text-[#8D97AB]">
+        <p className="font-mono text-xs text-[#8E9BAE]">
           {conceptVisual.footerNote}
         </p>
       </div>

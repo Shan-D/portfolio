@@ -23,7 +23,7 @@ export function HeroSection() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-[rgba(242,244,248,0.08)] hero-atmosphere"
+      className="relative overflow-hidden border-b border-[rgba(220,228,238,0.09)] hero-atmosphere"
     >
       <Container className="py-12 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -32,18 +32,18 @@ export function HeroSection() {
               data-hero-descriptor
               className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2.5"
             >
-              <span className="inline-flex items-center gap-2 rounded-md border border-[rgba(242,244,248,0.14)] bg-[#151924]/90 px-3 py-1 font-mono text-xs text-[#7AA7FF]">
+              <span className="inline-flex items-center gap-2 rounded-md border border-[rgba(220,228,238,0.14)] bg-[#131316]/90 px-3 py-1 font-mono text-xs text-[#DCE4EE]">
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-[#4F8BFF]"
+                  className="h-1.5 w-1.5 rounded-full bg-[#DCE4EE]"
                 />
                 <span>{profileData.name}</span>
               </span>
-              <p className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#8D97AB]">
+              <p className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#8E9BAE]">
                 {roleSegments.map((role) => (
                   <span
                     key={role}
-                    className="inline-flex items-center rounded-md border border-[rgba(242,244,248,0.08)] bg-[#0E1118] px-2.5 py-1"
+                    className="inline-flex items-center rounded-md border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] px-2.5 py-1"
                   >
                     {role}
                   </span>
@@ -56,13 +56,13 @@ export function HeroSection() {
                 I Build Things{" "}
               </span>
               <span data-hero-headline-line className="block text-[#F2F4F8]">
-                That <span className="text-[#7AA7FF]">Matter.</span>
+                That <span className="text-[#DCE4EE]">Matter.</span>
               </span>
             </h1>
 
             <p
               data-hero-supporting
-              className="mt-5 max-w-[54ch] text-base leading-relaxed text-[#A0A8B8] sm:mt-6 sm:text-lg md:text-xl"
+              className="mt-5 max-w-[54ch] text-base leading-relaxed text-[#A4ACB8] sm:mt-6 sm:text-lg md:text-xl"
             >
               {profileData.heroSupportingText}
             </p>
@@ -74,7 +74,7 @@ export function HeroSection() {
               <a
                 href="#projects"
                 data-cursor="magnetic"
-                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#F2F4F8] px-6 py-3 text-sm font-semibold text-[#07080C] transition-colors duration-200 hover:bg-[#4F8BFF] hover:text-[#07080C] sm:w-auto"
+                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#DCE4EE] px-6 py-3 text-sm font-semibold text-[#050506] transition-colors duration-200 hover:bg-[#EFF4FA] hover:text-[#050506] sm:w-auto"
               >
                 <span>Explore My Work</span>
                 <ArrowRight
@@ -86,10 +86,10 @@ export function HeroSection() {
               <a
                 href="#contact"
                 data-cursor="magnetic"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[rgba(242,244,248,0.18)] bg-[#151924]/70 px-6 py-3 text-sm font-medium text-[#F2F4F8] transition-colors duration-200 hover:border-[#4F8BFF]/50 hover:bg-[#1C2230] sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[rgba(220,228,238,0.18)] bg-[#131316]/70 px-6 py-3 text-sm font-medium text-[#F2F4F8] transition-colors duration-200 hover:border-[#DCE4EE]/50 hover:bg-[#1A1A1F] sm:w-auto"
               >
                 <span>Get In Touch</span>
-                <ArrowDownRight className="h-4 w-4 text-[#7AA7FF]" aria-hidden="true" />
+                <ArrowDownRight className="h-4 w-4 text-[#DCE4EE]" aria-hidden="true" />
               </a>
             </div>
           </div>

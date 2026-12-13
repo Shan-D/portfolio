@@ -123,86 +123,86 @@ export function ProjectDetailPage() {
   }, [pageTitle, pageDescription, project]);
 
   return (
-    <div ref={pageRef} className="min-h-screen bg-[#07080C] text-[#F2F4F8]">
+    <div ref={pageRef} className="min-h-screen bg-[#050506] text-[#F2F4F8]">
       <SkipLink />
       <Navbar />
 
       <main id="main-content" ref={mainRef} tabIndex={-1} className="outline-none">
         {!project ? (
           <Container className="py-24">
-            <div className="mx-auto max-w-2xl rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-8">
-              <p className="font-mono text-xs text-[#7AA7FF]">404 // PROJECT NOT FOUND</p>
+            <div className="mx-auto max-w-2xl rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-8">
+              <p className="font-mono text-xs text-[#DCE4EE]">404 // PROJECT NOT FOUND</p>
               <h1 className="mt-3 font-display text-3xl font-bold text-[#F2F4F8]">
                 Case study route unavailable
               </h1>
-              <p className="mt-3 text-base text-[#A0A8B8]">
+              <p className="mt-3 text-base text-[#A4ACB8]">
                 No portfolio project matches that identifier. Return to the homepage or
                 view the completed AATS case study.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   to="/#projects"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F2F4F8] px-5 py-2.5 text-sm font-semibold text-[#07080C] transition-colors hover:bg-[#4F8BFF]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#DCE4EE] px-5 py-2.5 text-sm font-semibold text-[#050506] transition-colors hover:bg-[#EFF4FA]"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   <span>Back to Projects</span>
                 </Link>
                 <Link
                   to="/projects/aats"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[rgba(242,244,248,0.18)] bg-[#0E1118] px-5 py-2.5 text-sm font-medium text-[#F2F4F8] hover:border-[#4F8BFF]/50"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[rgba(220,228,238,0.18)] bg-[#0C0C0E] px-5 py-2.5 text-sm font-medium text-[#F2F4F8] hover:border-[#DCE4EE]/50"
                 >
                   <span>View AATS Case Study</span>
-                  <ArrowRight className="h-4 w-4 text-[#7AA7FF]" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 text-[#DCE4EE]" aria-hidden="true" />
                 </Link>
               </div>
             </div>
           </Container>
         ) : !project.caseStudy ? (
           <Container className="py-24">
-            <div className="mx-auto max-w-2xl rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-8">
-              <p className="font-mono text-xs text-[#7AA7FF]">
+            <div className="mx-auto max-w-2xl rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-8">
+              <p className="font-mono text-xs text-[#DCE4EE]">
                 {project.projectNumber} / {project.category}
               </p>
               <h1 className="mt-3 font-display text-3xl font-bold text-[#F2F4F8]">
                 {project.name} Case Study
               </h1>
-              <p className="mt-3 text-base text-[#A0A8B8]">
+              <p className="mt-3 text-base text-[#A4ACB8]">
                 Detailed documentation for this case study is currently unavailable.
                 Return to Selected Projects or browse the AATS architecture study.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   to="/#projects"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F2F4F8] px-5 py-2.5 text-sm font-semibold text-[#07080C] transition-colors hover:bg-[#4F8BFF]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#DCE4EE] px-5 py-2.5 text-sm font-semibold text-[#050506] transition-colors hover:bg-[#EFF4FA]"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   <span>Back to Projects</span>
                 </Link>
                 <Link
                   to="/projects/aats"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[rgba(242,244,248,0.18)] bg-[#0E1118] px-5 py-2.5 text-sm font-medium text-[#F2F4F8] hover:border-[#4F8BFF]/50"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[rgba(220,228,238,0.18)] bg-[#0C0C0E] px-5 py-2.5 text-sm font-medium text-[#F2F4F8] hover:border-[#DCE4EE]/50"
                 >
                   <span>Read AATS Case Study</span>
-                  <ArrowRight className="h-4 w-4 text-[#7AA7FF]" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 text-[#DCE4EE]" aria-hidden="true" />
                 </Link>
               </div>
             </div>
           </Container>
         ) : (
           <>
-            <section className="border-b border-[rgba(242,244,248,0.08)] hero-atmosphere py-12 sm:py-16 lg:py-20">
+            <section className="border-b border-[rgba(220,228,238,0.09)] hero-atmosphere py-12 sm:py-16 lg:py-20">
               <Container>
                 <Link
                   to="/#projects"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg font-mono text-xs text-[#A0A8B8] transition-colors hover:text-[#F2F4F8]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg font-mono text-xs text-[#A4ACB8] transition-colors hover:text-[#F2F4F8]"
                 >
-                  <ArrowLeft className="h-4 w-4 text-[#7AA7FF]" aria-hidden="true" />
+                  <ArrowLeft className="h-4 w-4 text-[#DCE4EE]" aria-hidden="true" />
                   <span>Back to Selected Projects</span>
                 </Link>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                  <p className="font-mono text-xs text-[#8D97AB] sm:text-sm">
-                    <span className="font-semibold text-[#7AA7FF]">
+                  <p className="font-mono text-xs text-[#8E9BAE] sm:text-sm">
+                    <span className="font-semibold text-[#DCE4EE]">
                       {project.projectNumber}
                     </span>
                     {" / "}
@@ -229,7 +229,7 @@ export function ProjectDetailPage() {
                   {project.name}
                 </h1>
 
-                <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#A0A8B8] sm:text-xl">
+                <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#A4ACB8] sm:text-xl">
                   {project.shortDescription}
                 </p>
               </Container>
@@ -257,12 +257,12 @@ export function ProjectDetailPage() {
 
             <section
               aria-label="Project navigation"
-              className="border-t border-[rgba(242,244,248,0.08)] bg-[#0E1118]/60 py-14"
+              className="border-t border-[rgba(220,228,238,0.09)] bg-[#0C0C0E]/60 py-14"
             >
               <Container>
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="font-mono text-xs text-[#8D97AB]">
+                    <p className="font-mono text-xs text-[#8E9BAE]">
                       PORTFOLIO PROJECTS (01 — 04)
                     </p>
                     <h2 className="mt-1 font-display text-xl font-semibold text-[#F2F4F8]">
@@ -271,9 +271,9 @@ export function ProjectDetailPage() {
                   </div>
                   <Link
                     to="/#projects"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[rgba(242,244,248,0.16)] bg-[#151924] px-4 py-2 text-sm font-medium text-[#F2F4F8] transition-colors hover:border-[#4F8BFF]/50"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[rgba(220,228,238,0.16)] bg-[#131316] px-4 py-2 text-sm font-medium text-[#F2F4F8] transition-colors hover:border-[#DCE4EE]/50"
                   >
-                    <ArrowLeft className="h-4 w-4 text-[#7AA7FF]" aria-hidden="true" />
+                    <ArrowLeft className="h-4 w-4 text-[#DCE4EE]" aria-hidden="true" />
                     <span>All Selected Projects</span>
                   </Link>
                 </div>
@@ -286,9 +286,9 @@ export function ProjectDetailPage() {
                         <div
                           key={item.slug}
                           aria-current="page"
-                          className="rounded-xl border border-[#4F8BFF]/50 bg-[#1C2230] p-4"
+                          className="rounded-xl border border-[#DCE4EE]/50 bg-[#1A1A1F] p-4"
                         >
-                          <p className="font-mono text-xs text-[#7AA7FF]">
+                          <p className="font-mono text-xs text-[#DCE4EE]">
                             {item.projectNumber} · Current
                           </p>
                           <p className="mt-1 font-display text-base font-semibold text-[#F2F4F8]">
@@ -308,9 +308,9 @@ export function ProjectDetailPage() {
                         <Link
                           key={item.slug}
                           to={`/projects/${item.slug}`}
-                          className="surface-glow group rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-4 transition-colors hover:border-[#4F8BFF]/45"
+                          className="surface-glow group rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-4 transition-colors hover:border-[#DCE4EE]/45"
                         >
-                          <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#7AA7FF]">
+                          <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#DCE4EE]">
                             <span>{item.projectNumber}</span>
                             <span className="inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5">
                               <span>Read</span>
@@ -334,9 +334,9 @@ export function ProjectDetailPage() {
                     return (
                       <div
                         key={item.slug}
-                        className="rounded-xl border border-[rgba(242,244,248,0.09)] bg-[#151924]/70 p-4"
+                        className="rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#131316]/70 p-4"
                       >
-                        <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#8D97AB]">
+                        <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#8E9BAE]">
                           <span>{item.projectNumber}</span>
                           <span
                             className={
@@ -349,7 +349,7 @@ export function ProjectDetailPage() {
                             <span>{isWipProject ? "In Progress" : "Next"}</span>
                           </span>
                         </div>
-                        <p className="mt-1 font-display text-base font-medium text-[#A0A8B8]">
+                        <p className="mt-1 font-display text-base font-medium text-[#A4ACB8]">
                           {item.name}
                         </p>
                       </div>

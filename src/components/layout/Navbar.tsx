@@ -81,7 +81,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[rgba(242,244,248,0.08)] bg-[#0E1118]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[rgba(220,228,238,0.09)] bg-[#0C0C0E]/85 backdrop-blur-md">
       <Container>
         <div className="flex h-16 items-center justify-between gap-4 sm:h-[72px]">
           <Link
@@ -91,10 +91,10 @@ export function Navbar() {
           >
             <span
               aria-hidden="true"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[rgba(242,244,248,0.16)] bg-[#151924] font-display text-sm font-bold tracking-tight text-[#F2F4F8]"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[rgba(220,228,238,0.16)] bg-[#131316] font-display text-sm font-bold tracking-tight text-[#F2F4F8]"
             >
               <span className="text-[#F2F4F8]">S</span>
-              <span className="text-[#7AA7FF]">D</span>
+              <span className="text-[#DCE4EE]">D</span>
             </span>
             <span className="font-display text-sm font-semibold tracking-tight text-[#F2F4F8] sm:text-base">
               {profileData.name}
@@ -108,8 +108,8 @@ export function Navbar() {
                 const linkClass = cn(
                   "inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200",
                   isActive
-                    ? "bg-[#1C2230] text-[#F2F4F8] ring-1 ring-[#4F8BFF]/40"
-                    : "text-[#A0A8B8] hover:bg-[#151924] hover:text-[#F2F4F8]"
+                    ? "bg-[#1A1A1F] text-[#F2F4F8] ring-1 ring-[#DCE4EE]/40"
+                    : "text-[#A4ACB8] hover:bg-[#131316] hover:text-[#F2F4F8]"
                 );
 
                 return (
@@ -140,7 +140,7 @@ export function Navbar() {
           <button
             ref={triggerRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[rgba(242,244,248,0.14)] bg-[#151924] text-[#F2F4F8] transition-colors hover:border-[#4F8BFF]/45 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#131316] text-[#F2F4F8] transition-colors hover:border-[#DCE4EE]/45 md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -162,7 +162,7 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="border-t border-[rgba(242,244,248,0.08)] bg-[#0E1118] px-5 py-4 md:hidden"
+          className="border-t border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] px-5 py-4 md:hidden"
         >
           <nav aria-label="Mobile sections">
             <ul className="flex flex-col gap-1.5">
@@ -171,8 +171,8 @@ export function Navbar() {
                 const mobileClass = cn(
                   "flex min-h-[44px] items-center justify-between rounded-lg px-4 py-2.5 text-base font-medium transition-colors",
                   isActive
-                    ? "bg-[#1C2230] text-[#F2F4F8] ring-1 ring-[#4F8BFF]/40"
-                    : "text-[#A0A8B8] hover:bg-[#151924] hover:text-[#F2F4F8]"
+                    ? "bg-[#1A1A1F] text-[#F2F4F8] ring-1 ring-[#DCE4EE]/40"
+                    : "text-[#A4ACB8] hover:bg-[#131316] hover:text-[#F2F4F8]"
                 );
 
                 return (
@@ -189,7 +189,7 @@ export function Navbar() {
                           aria-hidden="true"
                           className={cn(
                             "h-1.5 w-1.5 rounded-full",
-                            isActive ? "bg-[#4F8BFF]" : "bg-transparent"
+                            isActive ? "bg-[#DCE4EE]" : "bg-transparent"
                           )}
                         />
                       </a>
@@ -205,7 +205,7 @@ export function Navbar() {
                           aria-hidden="true"
                           className={cn(
                             "h-1.5 w-1.5 rounded-full",
-                            isActive ? "bg-[#4F8BFF]" : "bg-transparent"
+                            isActive ? "bg-[#DCE4EE]" : "bg-transparent"
                           )}
                         />
                       </Link>

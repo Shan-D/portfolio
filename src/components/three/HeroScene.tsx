@@ -23,7 +23,7 @@ function LatticeMesh({ active }: LatticeMeshProps) {
       <mesh>
         <icosahedronGeometry args={[1.55, 1]} />
         <meshBasicMaterial
-          color="#4F8BFF"
+          color="#DCE4EE"
           wireframe
           transparent
           opacity={0.42}
@@ -31,7 +31,7 @@ function LatticeMesh({ active }: LatticeMeshProps) {
       </mesh>
       <mesh rotation={[Math.PI / 3, 0, Math.PI / 6]}>
         <torusGeometry args={[2.05, 0.015, 8, 48]} />
-        <meshBasicMaterial color="#7C5CFF" transparent opacity={0.5} />
+        <meshBasicMaterial color="#8E9BAE" transparent opacity={0.5} />
       </mesh>
       <mesh rotation={[-Math.PI / 4, Math.PI / 5, 0]}>
         <icosahedronGeometry args={[0.92, 0]} />
@@ -72,9 +72,9 @@ export default function HeroScene({ active, onContextLost }: HeroSceneProps) {
   return (
     <div
       aria-hidden="true"
-      className="relative h-[280px] w-full overflow-hidden rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118]/90 architectural-grid-bg sm:h-[340px] lg:h-[420px]"
+      className="relative h-[280px] w-full overflow-hidden rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#0C0C0E]/90 architectural-grid-bg sm:h-[340px] lg:h-[420px]"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(79,139,255,0.14),rgba(124,92,255,0.07)_45%,transparent_75%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(220,228,238,0.14),rgba(142,155,174,0.07)_45%,transparent_75%)]" />
       <Canvas
         dpr={[1, 1.5]}
         frameloop={active ? "always" : "never"}
@@ -87,7 +87,7 @@ export default function HeroScene({ active, onContextLost }: HeroSceneProps) {
       >
         <LatticeMesh active={active} />
       </Canvas>
-      <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[11px] text-[#8D97AB]">
+      <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[11px] text-[#8E9BAE]">
         <span>ARCH.LATTICE // INTERACTIVE</span>
         <span>01 — 04</span>
       </div>

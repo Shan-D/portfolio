@@ -9,7 +9,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="border-b border-[rgba(242,244,248,0.08)] bg-[#0E1118]/70 py-16 sm:py-24 lg:py-28"
+      className="border-b border-[rgba(220,228,238,0.09)] bg-[#0C0C0E]/70 py-16 sm:py-24 lg:py-28"
     >
       <Container>
         <SectionHeader
@@ -24,7 +24,7 @@ export function AboutSection() {
               {profileData.aboutIntroduction}
             </p>
             <div className="mt-8 h-px w-full hairline-rule" aria-hidden="true" />
-            <p className="mt-6 max-w-[58ch] text-sm leading-relaxed text-[#A0A8B8] sm:text-base">
+            <p className="mt-6 max-w-[58ch] text-sm leading-relaxed text-[#A4ACB8] sm:text-base">
               Across web, backend API, and desktop engineering, I prioritize clear
               architectural boundaries, practical reliability, and secure-by-default
               design—continuously exploring cybersecurity principles and modern
@@ -39,17 +39,17 @@ export function AboutSection() {
                 <div
                   key={pillar.title}
                   data-reveal-block
-                  className="surface-glow rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
+                  className="surface-glow rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-6"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[rgba(242,244,248,0.14)] bg-[#1C2230] text-[#7AA7FF]">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#1A1A1F] text-[#DCE4EE]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
                       <h3 className="font-display text-base font-semibold text-[#F2F4F8] sm:text-lg">
                         {pillar.title}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#A0A8B8]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#A4ACB8]">
                         {pillar.description}
                       </p>
                     </div>

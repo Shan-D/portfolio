@@ -1,14 +1,14 @@
 # DESIGN SYSTEM — Shanaka Dilsara Portfolio
 
-> **Aesthetic Direction:** Dark Architectural Editorial — obsidian surfaces, hairline structural borders, crisp geometric-technical typography, restrained electric-blue and violet atmospheric accents, and disciplined whitespace.
+> **Aesthetic Direction:** Monochrome Obsidian & Cool Ice-Platinum — neutral obsidian/graphite luminance layers, restrained ice-platinum metallic accents, hairline structural borders, crisp geometric-technical typography, and disciplined whitespace.
 
 ---
 
 ## 1. Design Principles
 
 1. **Editorial Authority over Template Symmetry:** Break away from uniform SaaS card grids. Pair asymmetric hero framing and varied project showcase compositions with generous vertical breathing room.
-2. **Layered Depth via Luminance & Hairline Borders:** Establish hierarchy using subtle dark surface elevation steps and `1px` translucent borders rather than heavy drop shadows or noisy glassmorphism.
-3. **Restrained Atmospheric Lighting:** Use electric blue (`#4F8BFF`) and architectural violet (`#7C5CFF`) strictly for focal illumination, interactive indicators, and controlled gradient accents—never as overwhelming neon washes.
+2. **Layered Depth via Luminance & Hairline Borders:** Establish hierarchy using neutral dark surface elevation steps (`#050506` → `#0C0C0E` → `#131316` → `#1A1A1F`) and `1px` translucent borders (`rgba(220, 228, 238, 0.09)` / `0.22`) rather than heavy drop shadows or noisy glassmorphism.
+3. **Restrained Cool Ice-Platinum Accents:** Use cool ice-platinum (`#DCE4EE`), bright hover platinum (`#EFF4FA`), and muted metallic steel (`#8E9BAE`) for focal illumination, interactive indicators, and primary CTAs—avoiding stark-white glare or saturated neon washes.
 4. **Precision Typography:** Combine wide-set geometric display lettering with engineered humanist body copy and tabular monospace technical metadata.
 5. **Meaningful Status Encoding:** Status badges always pair color with explicit text and a subtle status indicator—never color alone.
 
@@ -22,16 +22,16 @@ Tokens follow a **Primitive → Semantic → Component** hierarchy implemented v
 
 | Token | Hex / Value | Role |
 |---|---|---|
-| `--primitive-obsidian-950` | `#07080C` | Deepest canvas base |
-| `--primitive-charcoal-900` | `#0E1118` | Secondary section surface |
-| `--primitive-graphite-850` | `#151924` | Card / panel surface |
-| `--primitive-slate-800` | `#1C2230` | Elevated hover / active surface |
-| `--primitive-snow-50` | `#F2F4F8` | Off-white primary ink |
-| `--primitive-silver-300` | `#A0A8B8` | Secondary readable ink |
-| `--primitive-steel-400` | `#8D97AB` | Muted metadata ink (adjusted for >= 5.4:1 AA across all dark surfaces) |
-| `--primitive-blue-500` | `#4F8BFF` | Primary electric blue |
-| `--primitive-blue-400` | `#7AA7FF` | Hover / focus blue highlight |
-| `--primitive-violet-500` | `#7C5CFF` | Architectural violet accent |
+| `--primitive-obsidian-950` | `#050506` | Deepest obsidian canvas base |
+| `--primitive-charcoal-900` | `#0C0C0E` | Secondary section surface |
+| `--primitive-graphite-850` | `#131316` | Card / panel surface |
+| `--primitive-slate-800` | `#1A1A1F` | Elevated hover / active surface |
+| `--primitive-snow-50` | `#F2F4F8` | Soft off-white primary ink |
+| `--primitive-silver-300` | `#A4ACB8` | Secondary readable ink |
+| `--primitive-steel-400` | `#8E9BAE` | Muted metallic platinum & metadata ink (`6.07:1`–`7.24:1` AA across all surfaces) |
+| `--primitive-platinum-200` | `#DCE4EE` | Primary Cool Ice-Platinum accent |
+| `--primitive-platinum-100` | `#EFF4FA` | Hover / focus Ice-Platinum highlight |
+| `--primitive-platinum-300` | `#C8D3E0` | Soft steel-platinum backend indicator |
 | `--primitive-emerald-400` | `#34D399` | Production-ready status indicator |
 | `--primitive-amber-400` | `#FBBF24` | In-progress status indicator |
 | `--primitive-rose-400` | `#FB7185` | Error / alert indicator |
@@ -40,35 +40,36 @@ Tokens follow a **Primitive → Semantic → Component** hierarchy implemented v
 
 | Semantic Token | Maps To | Contrast / Usage Notes |
 |---|---|---|
-| `--color-bg-canvas` | `--primitive-obsidian-950` (`#07080C`) | Page root background |
-| `--color-bg-surface` | `--primitive-charcoal-900` (`#0E1118`) | Alternating sections, footer, code/diagram frames |
-| `--color-bg-card` | `--primitive-graphite-850` (`#151924`) | Project showcases, skill panels, callouts |
-| `--color-bg-elevated` | `--primitive-slate-800` (`#1C2230`) | Dropdowns, hover states, active category pills |
-| `--color-text-primary` | `--primitive-snow-50` (`#F2F4F8`) | Headings, primary copy (`14.44:1`–`18.18:1` across surfaces) |
-| `--color-text-secondary` | `--primitive-silver-300` (`#A0A8B8`) | Lead paragraphs, descriptions (`6.65:1`–`8.38:1` across surfaces) |
-| `--color-text-muted` | `--primitive-steel-400` (`#8D97AB`) | Captions, indices, timestamps (`5.41:1`–`6.81:1` across surfaces, AA verified) |
-| `--color-accent-primary` | `--primitive-blue-500` (`#4F8BFF`) | Primary interactive highlights, active nav, CTAs |
-| `--color-accent-secondary` | `--primitive-violet-500` (`#7C5CFF`) | Secondary accent stops, architectural tags |
-| `--color-border-subtle` | `rgba(242, 244, 248, 0.08)` | Section dividers, subtle grid lines |
-| `--color-border-default` | `rgba(242, 244, 248, 0.14)` | Card frames, skill pills, interactive outlines |
-| `--color-border-accent` | `rgba(79, 139, 255, 0.40)` | Hover/focus container emphasis |
-| `--color-focus-ring` | `--primitive-blue-400` (`#7AA7FF`) | High-visibility keyboard `:focus-visible` outline (`2px`, `2px` offset) |
+| `--color-bg-canvas` | `--primitive-obsidian-950` (`#050506`) | Page root background |
+| `--color-bg-surface` | `--primitive-charcoal-900` (`#0C0C0E`) | Alternating sections, footer, code/diagram frames |
+| `--color-bg-card` | `--primitive-graphite-850` (`#131316`) | Project showcases, skill panels, callouts |
+| `--color-bg-elevated` | `--primitive-slate-800` (`#1A1A1F`) | Dropdowns, hover states, active category pills |
+| `--color-text-primary` | `--primitive-snow-50` (`#F2F4F8`) | Headings, primary copy (`15.1:1`–`18.5:1` across surfaces) |
+| `--color-text-secondary` | `--primitive-silver-300` (`#A4ACB8`) | Lead paragraphs, descriptions (`7.2:1`–`8.9:1` across surfaces) |
+| `--color-text-muted` | `--primitive-steel-400` (`#8E9BAE`) | Captions, indices, timestamps (`6.07:1`–`7.24:1` across surfaces, AA verified) |
+| `--color-accent-primary` | `--primitive-platinum-200` (`#DCE4EE`) | Primary interactive highlights, active nav, filled CTAs (`13.4:1`–`16.0:1`) |
+| `--color-accent-primary-hover` | `--primitive-platinum-100` (`#EFF4FA`) | Hover/focus interactive accent (`~17.8:1` with `#050506` ink) |
+| `--color-accent-secondary` | `--primitive-steel-400` (`#8E9BAE`) | Secondary metallic accent stops, architectural tags |
+| `--color-border-subtle` | `rgba(220, 228, 238, 0.09)` | Section dividers, subtle structural hairlines |
+| `--color-border-default` | `rgba(220, 228, 238, 0.14)` | Card frames, skill pills, interactive outlines |
+| `--color-border-accent` | `rgba(220, 228, 238, 0.22)` | Hover/focus container emphasis |
+| `--color-focus-ring` | `--primitive-platinum-100` (`#EFF4FA`) | High-visibility keyboard `:focus-visible` outline (`2px`, `3px` offset) |
 
 ### Layer 3: Component Tokens (Selected Examples)
 
 | Component | Token | Value |
 |---|---|---|
-| Primary CTA Button | `--btn-primary-bg` / `--btn-primary-text` | `#F2F4F8` / `#07080C` (high-contrast editorial invert) |
-| Primary CTA Hover | `--btn-primary-hover-bg` / `--btn-primary-hover-text` | `#4F8BFF` / `#07080C` (~6.0:1 verified WCAG AA contrast) |
+| Primary CTA Button | `--btn-primary-bg` / `--btn-primary-text` | `#DCE4EE` / `#050506` (`16.0:1` WCAG AAA/AA contrast) |
+| Primary CTA Hover | `--btn-primary-hover-bg` / `--btn-primary-hover-text` | `#EFF4FA` / `#050506` (`~17.8:1` contrast) |
 | Secondary CTA Button | `--btn-secondary-bg` / `--btn-secondary-border` | `transparent` / `var(--color-border-default)` |
 | Status Pill (`Production Ready`) | `--status-prod-text` / `--status-prod-bg` | `#34D399` / `rgba(52, 211, 153, 0.10)` |
-| Status Pill (`Completed`) | `--status-done-text` / `--status-done-bg` | `#7AA7FF` / `rgba(79, 139, 255, 0.12)` |
-| Status Pill (`Backend Completed`) | `--status-backend-text` / `--status-backend-bg` | `#A78BFA` / `rgba(124, 92, 255, 0.14)` |
-| Status Pill (`Frontend In Progress`) | `--status-wip-text` / `--status-wip-bg` | `#FBBF24` / `rgba(251, 191, 36, 0.12)` |
+| Status Pill (`Completed`) | `--status-done-text` / `--status-done-bg` | `#DCE4EE` / `rgba(220, 228, 238, 0.10)` |
+| Status Pill (`Backend Completed`) | `--status-backend-text` / `--status-backend-bg` | `#C8D3E0` / `rgba(142, 155, 174, 0.14)` |
+| Status Pill (`Frontend In Progress`) | `--status-wip-text` / `--status-wip-bg` | `#FBBF24` / `rgba(251, 191, 36, 0.10)` |
 
 ### Controlled Gradients
-- **Atmospheric Hero Glow:** Radial gradient `radial-gradient(ellipse 60% 50% at 65% 30%, rgba(79, 139, 255, 0.12), rgba(124, 92, 255, 0.06) 45%, transparent 75%)`.
-- **Hairline Accent Rule:** `linear-gradient(90deg, rgba(79, 139, 255, 0.5), rgba(124, 92, 255, 0.35), transparent)`.
+- **Atmospheric Hero Glow:** Radial gradient `radial-gradient(ellipse 60% 52% at 68% 28%, rgba(220, 228, 238, 0.06), rgba(142, 155, 174, 0.03) 45%, transparent 76%)`.
+- **Hairline Accent Rule:** `linear-gradient(90deg, rgba(220, 228, 238, 0.35), rgba(142, 155, 174, 0.2), transparent)`.
 
 ---
 

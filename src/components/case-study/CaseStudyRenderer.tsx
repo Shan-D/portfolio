@@ -21,11 +21,11 @@ const layerToneClasses: Record<
   CaseStudyData["architecture"]["layers"][number]["tone"],
   string
 > = {
-  blue: "border-[#4F8BFF]/40 bg-[#4F8BFF]/10 text-[#7AA7FF]",
-  violet: "border-[#A78BFA]/40 bg-[#7C5CFF]/12 text-[#A78BFA]",
+  blue: "border-[#DCE4EE]/40 bg-[#DCE4EE]/10 text-[#DCE4EE]",
+  violet: "border-[#C8D3E0]/40 bg-[#8E9BAE]/12 text-[#C8D3E0]",
   emerald: "border-[#34D399]/40 bg-[#34D399]/10 text-[#34D399]",
   amber: "border-[#FBBF24]/40 bg-[#FBBF24]/10 text-[#FBBF24]",
-  neutral: "border-[rgba(242,244,248,0.18)] bg-[#1C2230] text-[#F2F4F8]",
+  neutral: "border-[rgba(220,228,238,0.18)] bg-[#1A1A1F] text-[#F2F4F8]",
 };
 
 interface CaseStudyRendererProps {
@@ -48,9 +48,9 @@ export function CaseStudyRenderer({
   return (
     <div className="space-y-16 sm:space-y-20">
       <section id="overview" data-reveal-block className="scroll-mt-24">
-        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">01</span>
-          <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
+        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+          <span className="text-[#DCE4EE]">01</span>
+          <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
           <span>PROJECT OVERVIEW</span>
         </div>
         <h2 className="font-display text-2xl font-semibold leading-snug text-[#F2F4F8] sm:text-3xl">
@@ -60,7 +60,7 @@ export function CaseStudyRenderer({
           {caseStudy.overview.paragraphs.map((paragraph) => (
             <p
               key={paragraph}
-              className="max-w-[68ch] text-base leading-relaxed text-[#A0A8B8]"
+              className="max-w-[68ch] text-base leading-relaxed text-[#A4ACB8]"
             >
               {paragraph}
             </p>
@@ -78,9 +78,9 @@ export function CaseStudyRenderer({
           {caseStudy.overview.scopeMetadata.map((item) => (
             <div
               key={item.label}
-              className="rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4"
+              className="rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#131316] p-4"
             >
-              <dt className="font-mono text-xs text-[#8D97AB]">{item.label}</dt>
+              <dt className="font-mono text-xs text-[#8E9BAE]">{item.label}</dt>
               <dd className="mt-1.5 font-display text-sm font-medium text-[#F2F4F8] sm:text-base">
                 {item.value}
               </dd>
@@ -89,8 +89,8 @@ export function CaseStudyRenderer({
         </dl>
 
         {caseStudy.disclaimer ? (
-          <div className="mt-6 flex items-start gap-3 rounded-xl border border-[rgba(242,244,248,0.12)] bg-[#0E1118] p-4 text-sm leading-relaxed text-[#A0A8B8]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#0C0C0E] p-4 text-sm leading-relaxed text-[#A4ACB8]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#DCE4EE]" aria-hidden="true" />
             <span>{caseStudy.disclaimer}</span>
           </div>
         ) : null}
@@ -99,11 +99,11 @@ export function CaseStudyRenderer({
       <section
         id="objectives"
         data-reveal-block
-        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+        className="scroll-mt-24 border-t border-[rgba(220,228,238,0.09)] pt-14"
       >
-        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">02</span>
-          <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
+        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+          <span className="text-[#DCE4EE]">02</span>
+          <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
           <span>OBJECTIVES</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
@@ -124,7 +124,7 @@ export function CaseStudyRenderer({
               <li
                 key={objective}
                 className={cn(
-                  "flex items-start gap-3 rounded-xl border border-[rgba(242,244,248,0.09)] bg-[#0E1118] p-4 text-sm leading-relaxed text-[#A0A8B8] sm:text-base",
+                  "flex items-start gap-3 rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-4 text-sm leading-relaxed text-[#A4ACB8] sm:text-base",
                   isOddTail && "md:col-span-2"
                 )}
               >
@@ -142,17 +142,17 @@ export function CaseStudyRenderer({
       <section
         id="architecture"
         data-reveal-block
-        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+        className="scroll-mt-24 border-t border-[rgba(220,228,238,0.09)] pt-14"
       >
-        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">03</span>
-          <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
+        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+          <span className="text-[#DCE4EE]">03</span>
+          <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
           <span>SYSTEM ARCHITECTURE</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
           {caseStudy.architecture.heading}
         </h2>
-        <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#A0A8B8]">
+        <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#A4ACB8]">
           {caseStudy.architecture.summary}
         </p>
 
@@ -165,7 +165,7 @@ export function CaseStudyRenderer({
           {caseStudy.architecture.layers.map((layer) => (
             <div
               key={layer.id}
-              className="flex flex-col justify-between rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5"
+              className="flex flex-col justify-between rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -181,13 +181,13 @@ export function CaseStudyRenderer({
                 <p className="mt-3 font-mono text-xs font-medium text-[#F2F4F8]">
                   {layer.technology}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8]">
+                <p className="mt-2 text-sm leading-relaxed text-[#A4ACB8]">
                   {layer.responsibility}
                 </p>
               </div>
               {layer.connectsTo ? (
-                <p className="mt-4 flex items-start gap-2 border-t border-[rgba(242,244,248,0.08)] pt-3 font-mono text-xs text-[#8D97AB]">
-                  <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+                <p className="mt-4 flex items-start gap-2 border-t border-[rgba(220,228,238,0.09)] pt-3 font-mono text-xs text-[#8E9BAE]">
+                  <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DCE4EE]" aria-hidden="true" />
                   <span>{layer.connectsTo}</span>
                 </p>
               ) : null}
@@ -195,15 +195,15 @@ export function CaseStudyRenderer({
           ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-[rgba(242,244,248,0.1)] bg-[#0E1118] p-5 sm:p-6">
-          <div className="flex items-center gap-2 font-mono text-xs text-[#7AA7FF]">
+        <div className="mt-6 rounded-2xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-5 sm:p-6">
+          <div className="flex items-center gap-2 font-mono text-xs text-[#DCE4EE]">
             <GitBranch className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{caseStudy.architecture.flowTitle}</span>
           </div>
           <ol className="mt-4 space-y-3">
             {caseStudy.architecture.dataFlowSteps.map((step, index) => (
-              <li key={step} className="flex items-start gap-3 text-sm text-[#A0A8B8]">
-                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#4F8BFF]/35 bg-[#4F8BFF]/10 font-mono text-xs text-[#7AA7FF]">
+              <li key={step} className="flex items-start gap-3 text-sm text-[#A4ACB8]">
+                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#DCE4EE]/35 bg-[#DCE4EE]/10 font-mono text-xs text-[#DCE4EE]">
                   {index + 1}
                 </span>
                 <span className="leading-relaxed">{step}</span>
@@ -213,24 +213,24 @@ export function CaseStudyRenderer({
         </div>
 
         {caseStudy.relationalSchema ? (
-          <div className="mt-6 rounded-2xl border border-[rgba(242,244,248,0.1)] bg-[#0E1118] p-5 sm:p-6">
+          <div className="mt-6 rounded-2xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#7AA7FF]">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#DCE4EE]">
                 <Database className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{caseStudy.relationalSchema.title}</span>
               </div>
-              <span className="font-mono text-[11px] text-[#8D97AB]">
+              <span className="font-mono text-[11px] text-[#8E9BAE]">
                 CONCEPT SCHEMA
               </span>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8]">
+            <p className="mt-2 text-sm leading-relaxed text-[#A4ACB8]">
               {caseStudy.relationalSchema.subtitle}
             </p>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {caseStudy.relationalSchema.entities.map((item) => (
                 <div
                   key={item.entity}
-                  className="flex flex-col justify-between rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4"
+                  className="flex flex-col justify-between rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#131316] p-4"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -243,19 +243,19 @@ export function CaseStudyRenderer({
                         {item.entity}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs text-[#A0A8B8]">{item.role}</p>
+                    <p className="mt-2 text-xs text-[#A4ACB8]">{item.role}</p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {item.keyFields.map((field) => (
                         <span
                           key={field}
-                          className="rounded border border-[rgba(242,244,248,0.1)] bg-[#07080C] px-2 py-0.5 font-mono text-[11px] text-[#F2F4F8]"
+                          className="rounded border border-[rgba(220,228,238,0.09)] bg-[#050506] px-2 py-0.5 font-mono text-[11px] text-[#F2F4F8]"
                         >
                           {field}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <p className="mt-3 border-t border-[rgba(242,244,248,0.08)] pt-2.5 font-mono text-[11px] text-[#8D97AB]">
+                  <p className="mt-3 border-t border-[rgba(220,228,238,0.09)] pt-2.5 font-mono text-[11px] text-[#8E9BAE]">
                     {item.linksTo}
                   </p>
                 </div>
@@ -265,17 +265,17 @@ export function CaseStudyRenderer({
         ) : null}
 
         {caseStudy.calculationBlueprint ? (
-          <div className="mt-6 rounded-2xl border border-[rgba(242,244,248,0.1)] bg-[#0E1118] p-5 sm:p-6">
+          <div className="mt-6 rounded-2xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#7AA7FF]">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#DCE4EE]">
                 <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{caseStudy.calculationBlueprint.title}</span>
               </div>
-              <span className="font-mono text-[11px] text-[#8D97AB]">
+              <span className="font-mono text-[11px] text-[#8E9BAE]">
                 CONCEPT BLUEPRINT
               </span>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8]">
+            <p className="mt-2 text-sm leading-relaxed text-[#A4ACB8]">
               {caseStudy.calculationBlueprint.subtitle}
             </p>
 
@@ -283,7 +283,7 @@ export function CaseStudyRenderer({
               {caseStudy.calculationBlueprint.modes.map((item) => (
                 <div
                   key={item.mode}
-                  className="rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4"
+                  className="rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#131316] p-4"
                 >
                   <span
                     className={cn(
@@ -293,31 +293,31 @@ export function CaseStudyRenderer({
                   >
                     {item.mode}
                   </span>
-                  <p className="mt-3 rounded-lg border border-[rgba(242,244,248,0.08)] bg-[#07080C] px-3 py-2 font-mono text-xs text-[#F2F4F8]">
+                  <p className="mt-3 rounded-lg border border-[rgba(220,228,238,0.09)] bg-[#050506] px-3 py-2 font-mono text-xs text-[#F2F4F8]">
                     {item.formula}
                   </p>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#A0A8B8]">
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#A4ACB8]">
                     {item.precisionNote}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4">
+            <div className="mt-4 rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#131316] p-4">
               <div className="flex items-center gap-2 font-mono text-xs text-[#F2F4F8]">
-                <FileText className="h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+                <FileText className="h-3.5 w-3.5 shrink-0 text-[#DCE4EE]" aria-hidden="true" />
                 <span>Standard A4 Document Layout Zones (Concept)</span>
               </div>
               <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {caseStudy.calculationBlueprint.a4Zones.map((zone) => (
                   <div
                     key={zone.zone}
-                    className="rounded-lg border border-[rgba(242,244,248,0.08)] bg-[#0E1118] p-3"
+                    className="rounded-lg border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-3"
                   >
-                    <p className="font-mono text-[11px] font-medium text-[#7AA7FF]">
+                    <p className="font-mono text-[11px] font-medium text-[#DCE4EE]">
                       {zone.zone}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A0A8B8]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#A4ACB8]">
                       {zone.content}
                     </p>
                   </div>
@@ -328,24 +328,24 @@ export function CaseStudyRenderer({
         ) : null}
 
         {caseStudy.simulationBlueprint ? (
-          <div className="mt-6 rounded-2xl border border-[rgba(242,244,248,0.1)] bg-[#0E1118] p-5 sm:p-6">
+          <div className="mt-6 rounded-2xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#7AA7FF]">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#DCE4EE]">
                 <Activity className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{caseStudy.simulationBlueprint.title}</span>
               </div>
-              <span className="font-mono text-[11px] text-[#8D97AB]">
+              <span className="font-mono text-[11px] text-[#8E9BAE]">
                 CONCEPT ARCHITECTURE
               </span>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8]">
+            <p className="mt-2 text-sm leading-relaxed text-[#A4ACB8]">
               {caseStudy.simulationBlueprint.subtitle}
             </p>
             <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
               {caseStudy.simulationBlueprint.streams.map((stream) => (
                 <div
                   key={stream.id}
-                  className="flex flex-col justify-between rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4"
+                  className="flex flex-col justify-between rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#131316] p-4"
                 >
                   <div>
                     <span
@@ -359,15 +359,15 @@ export function CaseStudyRenderer({
                     <p className="mt-2.5 font-display text-base font-medium text-[#F2F4F8]">
                       {stream.label}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#A0A8B8]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#A4ACB8]">
                       {stream.description}
                     </p>
                   </div>
-                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[rgba(242,244,248,0.08)] pt-3">
+                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[rgba(220,228,238,0.09)] pt-3">
                     {stream.inputsOutputs.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded border border-[rgba(242,244,248,0.1)] bg-[#07080C] px-2 py-0.5 font-mono text-[11px] text-[#F2F4F8]"
+                        className="rounded border border-[rgba(220,228,238,0.09)] bg-[#050506] px-2 py-0.5 font-mono text-[11px] text-[#F2F4F8]"
                       >
                         {tag}
                       </span>
@@ -383,17 +383,17 @@ export function CaseStudyRenderer({
       <section
         id="technology-stack"
         data-reveal-block
-        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+        className="scroll-mt-24 border-t border-[rgba(220,228,238,0.09)] pt-14"
       >
-        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">04</span>
-          <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
+        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+          <span className="text-[#DCE4EE]">04</span>
+          <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
           <span>TECHNOLOGY STACK</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
           Stack Selection &amp; Responsibilities
         </h2>
-        <div className="mt-6 divide-y divide-[rgba(242,244,248,0.08)] rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924]">
+        <div className="mt-6 divide-y divide-[rgba(220,228,238,0.09)] rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316]">
           {caseStudy.technologyStack.map((tech) => (
             <div
               key={tech.name}
@@ -403,11 +403,11 @@ export function CaseStudyRenderer({
                 <p className="font-mono text-sm font-semibold text-[#F2F4F8]">
                   {tech.name}
                 </p>
-                <p className="mt-1 font-mono text-xs text-[#7AA7FF]">
+                <p className="mt-1 font-mono text-xs text-[#DCE4EE]">
                   {tech.category}
                 </p>
               </div>
-              <p className="text-sm leading-relaxed text-[#A0A8B8] sm:col-span-8">
+              <p className="text-sm leading-relaxed text-[#A4ACB8] sm:col-span-8">
                 {tech.role}
               </p>
             </div>
@@ -418,35 +418,35 @@ export function CaseStudyRenderer({
       <section
         id="implementation"
         data-reveal-block
-        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+        className="scroll-mt-24 border-t border-[rgba(220,228,238,0.09)] pt-14"
       >
-        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">05</span>
-          <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
+        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+          <span className="text-[#DCE4EE]">05</span>
+          <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
           <span>CORE IMPLEMENTATION</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
           {caseStudy.coreImplementation.heading}
         </h2>
         {isUtility ? (
-          <div className="mt-6 divide-y divide-[rgba(242,244,248,0.08)] rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924]">
+          <div className="mt-6 divide-y divide-[rgba(220,228,238,0.09)] rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316]">
             {caseStudy.coreImplementation.areas.map((area, index) => (
               <article
                 key={area.id}
                 className="grid grid-cols-1 gap-4 p-5 sm:p-6 lg:grid-cols-12 lg:gap-8"
               >
                 <div className="lg:col-span-5">
-                  <span className="font-mono text-xs text-[#7AA7FF]">
+                  <span className="font-mono text-xs text-[#DCE4EE]">
                     {String(index + 1).padStart(2, "0")} · MODULE
                   </span>
                   <h3 className="mt-1.5 font-display text-lg font-semibold text-[#F2F4F8]">
                     {area.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#A4ACB8]">
                     {area.summary}
                   </p>
                 </div>
-                <ul className="space-y-2.5 text-sm text-[#A0A8B8] lg:col-span-7">
+                <ul className="space-y-2.5 text-sm text-[#A4ACB8] lg:col-span-7">
                   {area.details.map((detail) => (
                     <li key={detail} className="flex items-start gap-2.5">
                       <span
@@ -470,7 +470,7 @@ export function CaseStudyRenderer({
             {caseStudy.coreImplementation.areas.map((area) => (
               <article
                 key={area.id}
-                className="flex flex-col rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
+                className="flex flex-col rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-6"
               >
                 {area.stateBadge ? (
                   <span
@@ -485,15 +485,15 @@ export function CaseStudyRenderer({
                 <h3 className="font-display text-lg font-semibold text-[#F2F4F8]">
                   {area.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A0A8B8] sm:text-base">
+                <p className="mt-2 text-sm leading-relaxed text-[#A4ACB8] sm:text-base">
                   {area.summary}
                 </p>
-                <ul className="mt-4 space-y-2 border-t border-[rgba(242,244,248,0.08)] pt-4 text-sm text-[#A0A8B8]">
+                <ul className="mt-4 space-y-2 border-t border-[rgba(220,228,238,0.09)] pt-4 text-sm text-[#A4ACB8]">
                   {area.details.map((detail) => (
                     <li key={detail} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4F8BFF]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DCE4EE]"
                       />
                       <span className="leading-relaxed">{detail}</span>
                     </li>
@@ -508,11 +508,11 @@ export function CaseStudyRenderer({
       <section
         id="decisions"
         data-reveal-block
-        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+        className="scroll-mt-24 border-t border-[rgba(220,228,238,0.09)] pt-14"
       >
-        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">06</span>
-          <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
+        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+          <span className="text-[#DCE4EE]">06</span>
+          <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
           <span>CHALLENGES &amp; DECISIONS</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
@@ -522,23 +522,23 @@ export function CaseStudyRenderer({
           {caseStudy.challengesAndDecisions.items.map((entry) => (
             <div
               key={entry.challenge}
-              className="rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5 sm:p-6"
+              className="rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-6"
             >
               <p className="font-mono text-xs text-[#FBBF24]">CHALLENGE</p>
               <p className="mt-1.5 font-display text-base font-medium text-[#F2F4F8]">
                 {entry.challenge}
               </p>
 
-              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[rgba(242,244,248,0.08)] pt-4 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[rgba(220,228,238,0.09)] pt-4 sm:grid-cols-2">
                 <div>
-                  <p className="font-mono text-xs text-[#7AA7FF]">DECISION</p>
-                  <p className="mt-1 text-sm leading-relaxed text-[#A0A8B8]">
+                  <p className="font-mono text-xs text-[#DCE4EE]">DECISION</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#A4ACB8]">
                     {entry.decision}
                   </p>
                 </div>
                 <div>
                   <p className="font-mono text-xs text-[#34D399]">RATIONALE</p>
-                  <p className="mt-1 text-sm leading-relaxed text-[#A0A8B8]">
+                  <p className="mt-1 text-sm leading-relaxed text-[#A4ACB8]">
                     {entry.rationale}
                   </p>
                 </div>
@@ -552,11 +552,11 @@ export function CaseStudyRenderer({
         <section
           id="maturity"
           data-reveal-block
-          className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+          className="scroll-mt-24 border-t border-[rgba(220,228,238,0.09)] pt-14"
         >
-          <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-            <span className="text-[#7AA7FF]">07</span>
-            <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
+          <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+            <span className="text-[#DCE4EE]">07</span>
+            <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
             <span>{maturity.eyebrow}</span>
           </div>
           <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
@@ -565,27 +565,27 @@ export function CaseStudyRenderer({
           <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
             <div
               className={cn(
-                "rounded-2xl border bg-[#151924] p-5 sm:p-6",
-                isAnalytical ? "border-[#A78BFA]/30" : "border-[#34D399]/25"
+                "rounded-2xl border bg-[#131316] p-5 sm:p-6",
+                isAnalytical ? "border-[#C8D3E0]/30" : "border-[#34D399]/25"
               )}
             >
               <div
                 className={cn(
                   "flex items-center gap-2 font-mono text-xs font-medium",
-                  isAnalytical ? "text-[#A78BFA]" : "text-[#34D399]"
+                  isAnalytical ? "text-[#C8D3E0]" : "text-[#34D399]"
                 )}
               >
                 <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{maturity.implementedTitle}</span>
               </div>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#A0A8B8]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#A4ACB8]">
                 {maturity.implemented.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
                       className={cn(
                         "mt-2 h-1.5 w-1.5 shrink-0 rounded-full",
-                        isAnalytical ? "bg-[#A78BFA]" : "bg-[#34D399]"
+                        isAnalytical ? "bg-[#C8D3E0]" : "bg-[#34D399]"
                       )}
                     />
                     <span className="leading-relaxed">{item}</span>
@@ -596,10 +596,10 @@ export function CaseStudyRenderer({
 
             <div
               className={cn(
-                "rounded-2xl border bg-[#0E1118] p-5 sm:p-6",
+                "rounded-2xl border bg-[#0C0C0E] p-5 sm:p-6",
                 maturity.futureTone === "amber"
                   ? "border-[#FBBF24]/30"
-                  : "border-[rgba(242,244,248,0.12)]"
+                  : "border-[rgba(220,228,238,0.12)]"
               )}
             >
               <div
@@ -607,13 +607,13 @@ export function CaseStudyRenderer({
                   "flex items-center gap-2 font-mono text-xs font-medium",
                   maturity.futureTone === "amber"
                     ? "text-[#FBBF24]"
-                    : "text-[#7AA7FF]"
+                    : "text-[#DCE4EE]"
                 )}
               >
                 <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{maturity.futureTitle}</span>
               </div>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#A0A8B8]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#A4ACB8]">
                 {maturity.futureImprovements.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
@@ -622,7 +622,7 @@ export function CaseStudyRenderer({
                         "mt-2 h-1.5 w-1.5 shrink-0 rounded-full",
                         maturity.futureTone === "amber"
                           ? "bg-[#FBBF24]"
-                          : "bg-[#7AA7FF]"
+                          : "bg-[#DCE4EE]"
                       )}
                     />
                     <span className="leading-relaxed">{item}</span>
@@ -637,17 +637,17 @@ export function CaseStudyRenderer({
       <section
         id="visuals"
         data-reveal-block
-        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+        className="scroll-mt-24 border-t border-[rgba(220,228,238,0.09)] pt-14"
       >
-        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">{visualsNum}</span>
-          <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
+        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+          <span className="text-[#DCE4EE]">{visualsNum}</span>
+          <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
           <span>CONCEPT VISUALS &amp; SCREENSHOTS</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
           System Topology &amp; Visual Documentation
         </h2>
-        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#A0A8B8] sm:text-base">
+        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#A4ACB8] sm:text-base">
           {caseStudy.visualsNote}
         </p>
 
@@ -662,10 +662,10 @@ export function CaseStudyRenderer({
           />
         </div>
 
-        <div className="mt-6 rounded-2xl border border-[rgba(242,244,248,0.1)] bg-[#0E1118] p-5 architectural-grid-bg sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#8D97AB]">
+        <div className="mt-6 rounded-2xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-5 architectural-grid-bg sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#8E9BAE]">
             <span className="inline-flex items-center gap-2">
-              <Layers className="h-3.5 w-3.5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+              <Layers className="h-3.5 w-3.5 shrink-0 text-[#DCE4EE]" aria-hidden="true" />
               <span>{caseStudy.workflowSchematic.label}</span>
             </span>
             <span className="shrink-0 whitespace-nowrap">
@@ -676,13 +676,13 @@ export function CaseStudyRenderer({
             {caseStudy.workflowSchematic.stages.map((stage) => (
               <div
                 key={stage.step}
-                className="rounded-xl border border-[rgba(242,244,248,0.1)] bg-[#151924] p-4"
+                className="rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#131316] p-4"
               >
-                <span className="font-mono text-xs text-[#7AA7FF]">{stage.step}</span>
+                <span className="font-mono text-xs text-[#DCE4EE]">{stage.step}</span>
                 <p className="mt-1 font-display text-sm font-medium text-[#F2F4F8]">
                   {stage.title}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#A0A8B8]">
+                <p className="mt-1 text-xs leading-relaxed text-[#A4ACB8]">
                   {stage.desc}
                 </p>
               </div>
@@ -694,11 +694,11 @@ export function CaseStudyRenderer({
       <section
         id="links"
         data-reveal-block
-        className="scroll-mt-24 border-t border-[rgba(242,244,248,0.08)] pt-14"
+        className="scroll-mt-24 border-t border-[rgba(220,228,238,0.09)] pt-14"
       >
-        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8D97AB]">
-          <span className="text-[#7AA7FF]">{linksNum}</span>
-          <span aria-hidden="true" className="h-px w-6 bg-[rgba(242,244,248,0.18)]" />
+        <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+          <span className="text-[#DCE4EE]">{linksNum}</span>
+          <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
           <span>TECHNOLOGIES &amp; LINKS</span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
@@ -710,19 +710,19 @@ export function CaseStudyRenderer({
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-[rgba(242,244,248,0.12)] bg-[#151924] p-5">
-          <FolderGit2 className="h-5 w-5 shrink-0 text-[#7AA7FF]" aria-hidden="true" />
+        <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5">
+          <FolderGit2 className="h-5 w-5 shrink-0 text-[#DCE4EE]" aria-hidden="true" />
           {project.links.repositoryUrl ? (
             <a
               href={project.links.repositoryUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="font-mono text-sm text-[#F2F4F8] underline decoration-[#4F8BFF]/50 underline-offset-4 hover:text-[#7AA7FF]"
+              className="font-mono text-sm text-[#F2F4F8] underline decoration-[#DCE4EE]/50 underline-offset-4 hover:text-[#DCE4EE]"
             >
               {project.links.repositoryUrl}
             </a>
           ) : (
-            <p className="font-mono text-xs text-[#A0A8B8] sm:text-sm">
+            <p className="font-mono text-xs text-[#A4ACB8] sm:text-sm">
               {project.links.repositoryStatusNote}
             </p>
           )}

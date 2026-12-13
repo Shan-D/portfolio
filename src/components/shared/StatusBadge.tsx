@@ -12,13 +12,13 @@ const badgeStyles: Record<
   },
   completed: {
     container:
-      "text-[#7AA7FF] bg-[#4F8BFF]/12 border-[#4F8BFF]/30",
-    dot: "bg-[#7AA7FF]",
+      "text-[#DCE4EE] bg-[#DCE4EE]/12 border-[#DCE4EE]/30",
+    dot: "bg-[#DCE4EE]",
   },
   "backend-completed": {
     container:
-      "text-[#A78BFA] bg-[#7C5CFF]/15 border-[#A78BFA]/35",
-    dot: "bg-[#A78BFA]",
+      "text-[#C8D3E0] bg-[#8E9BAE]/15 border-[#C8D3E0]/35",
+    dot: "bg-[#C8D3E0]",
   },
   "frontend-in-progress": {
     container:

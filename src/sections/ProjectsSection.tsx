@@ -50,6 +50,22 @@ function ProjectActionMeta({ project }: { project: Project }) {
   );
 }
 
+const domainCategoryLabels: Record<Project["projectNumber"], string> = {
+  "01": "Desktop & API",
+  "02": "Full-Stack Ledger",
+  "03": "Quantitative AI",
+  "04": "Offline PWA",
+};
+
+function ProjectDomainPill({ project }: { project: Project }) {
+  const label = domainCategoryLabels[project.projectNumber];
+  return (
+    <span className="inline-flex items-center rounded-full border border-[rgba(220,228,238,0.14)] bg-[#0C0C0E] px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide text-[#DCE4EE]">
+      {label}
+    </span>
+  );
+}
+
 function ProjectCategoryHeader({ project }: { project: Project }) {
   return (
     <p className="font-mono text-xs leading-relaxed text-[#8E9BAE]">
@@ -80,7 +96,11 @@ function FlagshipProjectCard({ project }: { project: Project }) {
             </div>
           </div>
 
-          <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#F2F4F8] sm:text-3xl">
+          <div className="mt-4">
+            <ProjectDomainPill project={project} />
+          </div>
+
+          <h3 className="mt-2.5 font-display text-2xl font-semibold tracking-tight text-[#F2F4F8] sm:text-3xl">
             {project.name}
           </h3>
 
@@ -150,7 +170,11 @@ function CompactEditorialProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#F2F4F8]">
+      <div className="mt-4">
+        <ProjectDomainPill project={project} />
+      </div>
+
+      <h3 className="mt-2.5 font-display text-2xl font-semibold tracking-tight text-[#F2F4F8]">
         {project.name}
       </h3>
 
@@ -216,6 +240,9 @@ function UtilitySpotlightCard({ project }: { project: Project }) {
 
       <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
+          <div className="mb-2.5">
+            <ProjectDomainPill project={project} />
+          </div>
           <h3 className="font-display text-2xl font-semibold tracking-tight text-[#F2F4F8] sm:text-3xl">
             {project.name}
           </h3>

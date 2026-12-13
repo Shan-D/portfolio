@@ -8,9 +8,9 @@ export function setupSectionScrollAnimations(container: HTMLElement): () => void
     headers.forEach((header) => {
       gsap.from(header, {
         opacity: 0,
-        y: 22,
-        duration: 0.6,
-        ease: "power3.out",
+        y: 24,
+        duration: 0.65,
+        ease: "expo.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: header,
@@ -24,8 +24,8 @@ export function setupSectionScrollAnimations(container: HTMLElement): () => void
     cards.forEach((card) => {
       gsap.from(card, {
         opacity: 0,
-        y: 26,
-        duration: 0.65,
+        y: 28,
+        duration: 0.7,
         ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {

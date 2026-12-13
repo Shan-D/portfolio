@@ -95,16 +95,21 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
   /* Centralized Custom Cursor (dot + trailing ring + contextual pill) */
   .custom-cursor {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 70;
+    z-index: 9999;
     pointer-events: none;
     user-select: none;
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.18s ease;
   }
 
   .custom-cursor[data-active="true"] {

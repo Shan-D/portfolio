@@ -4,46 +4,46 @@ export function setupHeroAnimations(container: HTMLElement): () => void {
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
 
     tl.from("[data-hero-descriptor]", {
       opacity: 0,
-      y: 14,
-      duration: 0.45,
+      y: 16,
+      duration: 0.5,
       clearProps: "transform,opacity",
     })
       .from(
         "[data-hero-headline-line]",
         {
           opacity: 0,
-          y: 22,
-          stagger: 0.08,
-          duration: 0.6,
+          y: 26,
+          stagger: 0.06,
+          duration: 0.65,
           clearProps: "transform,opacity",
         },
-        0.12
+        0.08
       )
       .from(
         "[data-hero-supporting]",
         {
           opacity: 0,
-          y: 16,
-          duration: 0.5,
-          ease: "power2.out",
+          y: 18,
+          duration: 0.55,
+          ease: "power3.out",
           clearProps: "transform,opacity",
         },
-        0.32
+        0.24
       )
       .from(
         "[data-hero-actions]",
         {
           opacity: 0,
-          y: 14,
-          duration: 0.45,
-          ease: "power2.out",
+          y: 16,
+          duration: 0.5,
+          ease: "power3.out",
           clearProps: "transform,opacity",
         },
-        0.42
+        0.34
       )
       .from(
         "[data-hero-visual]",
@@ -51,10 +51,10 @@ export function setupHeroAnimations(container: HTMLElement): () => void {
           opacity: 0,
           scale: 0.96,
           duration: 0.75,
-          ease: "power2.out",
+          ease: "power3.out",
           clearProps: "transform,opacity",
         },
-        0.25
+        0.18
       );
   });
 

@@ -37,10 +37,11 @@ export function setupCustomCursor(refs: CustomCursorRefs): () => void {
     let glowEl: HTMLElement | null = null;
     let magneticEl: HTMLElement | null = null;
 
-    const dotX = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power2.out" });
-    const dotY = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power2.out" });
-    const ringX = gsap.quickTo(ring, "x", { duration: 0.28, ease: "power3.out" });
-    const ringY = gsap.quickTo(ring, "y", { duration: 0.28, ease: "power3.out" });
+    const dotX = gsap.quickTo(dot, "x", { duration: 0.02, ease: "power1.out" });
+    const dotY = gsap.quickTo(dot, "y", { duration: 0.02, ease: "power1.out" });
+    const ringX = gsap.quickTo(ring, "x", { duration: 0.24, ease: "power3.out" });
+    const ringY = gsap.quickTo(ring, "y", { duration: 0.24, ease: "power3.out" });
+    const docRoot = document.documentElement;
 
     const setCursorState = (next: CursorState) => {
       if (activeState === next) return;
@@ -94,11 +95,13 @@ export function setupCustomCursor(refs: CustomCursorRefs): () => void {
     const handleMove = (event: PointerEvent) => {
       if (document.hidden) return;
       if (event.pointerType === "touch") {
+        docRoot.classList.remove("has-custom-cursor");
         handleLeave();
         return;
       }
       if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
 
+      docRoot.classList.add("has-custom-cursor");
       const targetX = event.clientX;
       const targetY = event.clientY;
 
@@ -173,6 +176,7 @@ export function setupCustomCursor(refs: CustomCursorRefs): () => void {
       }
     };
 
+    docRoot.classList.add("has-custom-cursor");
     root.setAttribute("data-state", "default");
     window.addEventListener("pointermove", handleMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", handleLeave, {
@@ -198,6 +202,7 @@ export function setupCustomCursor(refs: CustomCursorRefs): () => void {
       }
 
       clearGlow();
+      docRoot.classList.remove("has-custom-cursor");
       root.removeAttribute("data-active");
       root.removeAttribute("data-state");
     };

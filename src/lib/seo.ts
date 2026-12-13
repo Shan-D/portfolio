@@ -8,8 +8,19 @@ function setMetaTag(selector: string, attribute: "name" | "property", key: strin
   meta.content = content;
 }
 
+function setCanonicalLink(href: string): void {
+  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "canonical";
+    document.head.appendChild(link);
+  }
+  link.href = href;
+}
+
 export interface DocumentMetaOptions {
   robots?: string;
+  canonicalUrl?: string;
 }
 
 export function applyDocumentMeta(
@@ -26,6 +37,10 @@ export function applyDocumentMeta(
     setMetaTag('meta[name="description"]', "name", "description", description);
     setMetaTag('meta[property="og:description"]', "property", "og:description", description);
     setMetaTag('meta[name="twitter:description"]', "name", "twitter:description", description);
+  }
+
+  if (options?.canonicalUrl) {
+    setCanonicalLink(options.canonicalUrl);
   }
 
   setMetaTag(

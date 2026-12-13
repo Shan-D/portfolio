@@ -8,11 +8,11 @@ import { Container } from "./Container";
 import { ScrollProgress } from "./ScrollProgress";
 
 const navItems = [
-  { id: "home", label: "Home", href: "#home" },
-  { id: "projects", label: "Projects", href: "#projects" },
-  { id: "about", label: "About", href: "#about" },
-  { id: "skills", label: "Skills", href: "#skills" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "home", label: "Home", href: "#home", route: undefined },
+  { id: "projects", label: "Projects", href: "#projects", route: undefined },
+  { id: "about", label: "About", href: "#about", route: "/about" },
+  { id: "skills", label: "Skills", href: "#skills", route: undefined },
+  { id: "contact", label: "Contact", href: "#contact", route: undefined },
 ] as const;
 
 const sectionIds = navItems.map((item) => item.id);
@@ -21,6 +21,7 @@ export function Navbar() {
   const { pathname, hash } = useLocation();
   const routeKey = `${pathname}${hash}`;
   const isHome = pathname === "/";
+  const isAbout = pathname === "/about";
   const isCaseStudy = pathname.startsWith("/projects/");
   const activeId = useScrollSpy(sectionIds);
   const [drawerState, setDrawerState] = useState<{ routeKey: string; open: boolean }>({
@@ -76,6 +77,7 @@ export function Navbar() {
   }, [menuOpen, routeKey]);
 
   const isNavItemActive = (id: string) => {
+    if (isAbout) return id === "about";
     if (isCaseStudy) return id === "projects";
     return isHome && activeId === id;
   };
@@ -114,7 +116,15 @@ export function Navbar() {
 
                 return (
                   <li key={item.id}>
-                    {isHome ? (
+                    {item.route ? (
+                      <Link
+                        to={item.route}
+                        aria-current={isActive ? "page" : undefined}
+                        className={linkClass}
+                      >
+                        {item.label}
+                      </Link>
+                    ) : isHome ? (
                       <a
                         href={item.href}
                         aria-current={isActive ? "location" : undefined}
@@ -177,7 +187,23 @@ export function Navbar() {
 
                 return (
                   <li key={item.id}>
-                    {isHome ? (
+                    {item.route ? (
+                      <Link
+                        to={item.route}
+                        aria-current={isActive ? "page" : undefined}
+                        onClick={() => setMenuOpen(false)}
+                        className={mobileClass}
+                      >
+                        <span>{item.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "h-1.5 w-1.5 rounded-full",
+                            isActive ? "bg-[#DCE4EE]" : "bg-transparent"
+                          )}
+                        />
+                      </Link>
+                    ) : isHome ? (
                       <a
                         href={item.href}
                         aria-current={isActive ? "location" : undefined}

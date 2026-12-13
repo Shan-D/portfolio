@@ -45,12 +45,15 @@ function extractProjectMeta(fileName) {
   };
 }
 
-function replaceMetaTags(html, { title, description, robots = "index, follow" }) {
+function replaceMetaTags(
+  html,
+  { title, description, robots = "index, follow", canonicalUrl }
+) {
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(description);
   const safeRobots = escapeHtml(robots);
 
-  return html
+  let updated = html
     .replace(/<title>[^<]*<\/title>/, () => `<title>${safeTitle}</title>`)
     .replace(
       /(<meta\s+name="description"\s+content=")[^"]*(")/,
@@ -76,6 +79,23 @@ function replaceMetaTags(html, { title, description, robots = "index, follow" })
       /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/,
       (_, p1, p2) => `${p1}${safeDesc}${p2}`
     );
+
+  if (canonicalUrl) {
+    const safeCanonical = escapeHtml(canonicalUrl);
+    if (/<link\s+rel="canonical"/.test(updated)) {
+      updated = updated.replace(
+        /(<link\s+rel="canonical"\s+href=")[^"]*(")/,
+        (_, p1, p2) => `${p1}${safeCanonical}${p2}`
+      );
+    } else {
+      updated = updated.replace(
+        "</head>",
+        `    <link rel="canonical" href="${safeCanonical}" />\n  </head>`
+      );
+    }
+  }
+
+  return updated;
 }
 
 function resolveSiteOrigin() {
@@ -83,7 +103,7 @@ function resolveSiteOrigin() {
     process.env.SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://portfolio-livid-five-j1tkd35p8q.vercel.app");
+      : "https://shandev.tech");
 
   const parsed = new URL(rawSiteUrl);
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
@@ -110,6 +130,18 @@ for (const project of projectsMeta) {
   fs.writeFileSync(path.join(routeDir, "index.html"), routeHtml, "utf8");
 }
 
+const siteOrigin = resolveSiteOrigin();
+
+const aboutDir = path.join(distDir, "about");
+fs.mkdirSync(aboutDir, { recursive: true });
+const aboutHtml = replaceMetaTags(baseHtml, {
+  title: "About — Shanaka Dilsara | Software Engineer",
+  description:
+    "Full-stack systems engineer and security-focused builder working across .NET 10, TypeScript/React, Python/FastAPI, and PostgreSQL.",
+  canonicalUrl: `${siteOrigin}/about`,
+});
+fs.writeFileSync(path.join(aboutDir, "index.html"), aboutHtml, "utf8");
+
 const notFoundHtml = replaceMetaTags(baseHtml, {
   title: "Page Not Found — Shanaka Dilsara",
   description:
@@ -118,9 +150,9 @@ const notFoundHtml = replaceMetaTags(baseHtml, {
 });
 fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
 
-const siteOrigin = resolveSiteOrigin();
 const urls = [
   `${siteOrigin}/`,
+  `${siteOrigin}/about`,
   ...projectsMeta.map((project) => `${siteOrigin}/projects/${project.slug}`),
 ];
 

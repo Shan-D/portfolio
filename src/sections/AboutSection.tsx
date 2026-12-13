@@ -1,4 +1,5 @@
-import { Cpu, Lock, Wrench } from "lucide-react";
+import { ArrowRight, Cpu, Lock, Wrench } from "lucide-react";
+import { Link } from "react-router";
 import { profileData } from "../data/profile";
 import { Container } from "../components/layout/Container";
 import { SectionHeader } from "../components/shared/SectionHeader";
@@ -30,6 +31,16 @@ export function AboutSection() {
               design—continuously exploring cybersecurity principles and modern
               systems tooling.
             </p>
+            <div className="mt-7">
+              <Link
+                to="/about"
+                data-cursor="magnetic"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(220,228,238,0.16)] bg-[#131316] px-4 py-2.5 text-sm font-medium text-[#F2F4F8] transition-colors duration-200 hover:border-[rgba(220,228,238,0.3)] hover:bg-[#1A1A1F]"
+              >
+                <span>Read Full Engineering Profile</span>
+                <ArrowRight className="h-4 w-4 text-[#DCE4EE]" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="space-y-4 lg:col-span-6">

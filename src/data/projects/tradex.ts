@@ -6,61 +6,107 @@ export const tradexProject: Project = {
   name: "TradeX",
   category: "Web Application / Financial Analytics and Simulation",
   shortDescription:
-    "An interactive financial analytics dashboard combining real-time market charting, probabilistic income modelling and live incident feeds.",
+    "An institutional-grade quantitative market analysis terminal combining real-time Binance WebSocket charting, probabilistic Monte Carlo modeling, and a multi-tiered Gemini AI risk-incident pipeline.",
   homeLayout: "architectural-panel",
   status: {
-    summaryLabel: "Backend Complete · Frontend In Progress",
+    summaryLabel: "Backend Complete · Core Terminal Live (~85% Overall)",
     badges: [
       { key: "backend-completed", label: "Backend Completed" },
       { key: "frontend-in-progress", label: "Frontend In Progress" },
     ],
     parts: [
       {
-        area: "Simulation Engine & API",
+        area: "Python FastAPI + .NET 10 Quantitative Core",
         state: "completed",
-        summary: "Async FastAPI service, Monte Carlo engine, and feed pipelines complete.",
+        summary:
+          "~95% complete — live Binance WebSockets, 1,000-path Monte Carlo, 3-tier Gemini AI pipeline, ccxt paper execution, and 75 passing tests.",
       },
       {
-        area: "Interactive Dashboard UI",
+        area: "React 19 + Lightweight Charts Terminal",
         state: "in-progress",
-        summary: "React + Lightweight Charts views currently in development.",
+        summary:
+          "~75% complete — live terminal, AI Outcome & Monte Carlo fan charts live; backtest UI, order ticket & mobile polish remaining.",
       },
     ],
   },
   technologies: [
-    "React",
-    "FastAPI",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "TradingView Lightweight Charts v5",
+    "Recharts",
     "Python",
-    "TradingView Lightweight Charts",
+    "FastAPI",
+    "Google GenAI",
+    "WebSockets",
+    "ccxt",
+    ".NET 10",
+    "Parquet.Net",
   ],
   keyContributions: [
-    "Completed Python & FastAPI Monte Carlo simulation endpoints",
-    "Live news and incident feed ingestion service",
-    "In-progress React dashboard with TradingView Lightweight Charts",
+    "Real-time Binance WebSocket (200-bar ring buffer) + ccxt paper execution with drawdown & macro kill-switches",
+    "1,000-path Monte Carlo compounding engine + 2-input Gemini AI Outcome Forecaster",
+    "Parallel Clean Architecture .NET 10 quantitative core (8 zero-lookahead indicators, 75 passing tests)",
   ],
   disclaimer:
-    "Exploratory simulation and visualization tool only—no investment advice or guaranteed forecasts.",
+    "Built strictly for quantitative research, probability modeling, and paper-trading simulation—not live financial or investment advice.",
+  screenshot: {
+    src: "/images/projects/tradex/tradex-dashboard-1440.png",
+    alt: "TradeX 1440x900 dark-mode quantitative market terminal showing live BTC/USDT TradingView Lightweight Charts candlesticks, AI Outcome Calculator, and Open Positions ledger",
+    width: 1440,
+    height: 900,
+    caption:
+      "Primary 1440x900 Terminal — Live BTC/USDT TradingView Lightweight Charts v5 candlesticks, portfolio telemetry, Open Positions ledger, and 2-Input AI Outcome Calculator.",
+  },
+  screenshots: [
+    {
+      src: "/images/projects/tradex/tradex-dashboard-1440.png",
+      alt: "TradeX 1440x900 dark-mode quantitative market terminal showing live BTC/USDT TradingView Lightweight Charts candlesticks, AI Outcome Calculator, and Open Positions ledger",
+      width: 1440,
+      height: 900,
+      caption:
+        "Primary Terminal & AI Outcome Calculator (1440x900) — Live Binance WebSocket feed (`BTC/USDT`), portfolio guardrails, and 30-day balance trajectory fan chart.",
+    },
+    {
+      src: "/images/projects/tradex/tradex-simulation-1440.png",
+      alt: "TradeX 1440x900 1,000-Path Monte Carlo Simulator view showing projected net income, probability of ruin, 5th/50th/95th Recharts percentile fan chart, and Gemini AI Incident Pipeline",
+      width: 1440,
+      height: 900,
+      caption:
+        "1,000-Path Monte Carlo Simulator & Incident Feed (1440x900) — 5th/50th/95th percentile Recharts fan chart, DCA sliders, and Tier 3 Gemini AI macro alert.",
+    },
+    {
+      src: "/images/projects/tradex/tradex-mobile-390.png",
+      alt: "TradeX 390x844 mobile responsive terminal showing symbol selector, equity/daily P&L telemetry, AI Guard badge, and resized TradingView candlestick chart",
+      width: 390,
+      height: 844,
+      caption:
+        "Mobile Responsive Terminal (390x844) — Stacked header telemetry, `AI GUARD: ACTIVE`, auto-trader controls, and auto-resized TradingView candlestick + volume chart.",
+    },
+  ],
   conceptVisual: {
-    badgeLabel: "Concept Visual — WIP Preview Pending",
-    title: "Async Simulation Backend ↔ Charting UI",
-    subtitle: "Separating completed Python/FastAPI backend from active React frontend build.",
+    badgeLabel: "System Architecture — Live Terminal Captures Below",
+    title: "FastAPI + .NET 10 Core ↔ React 19 Terminal",
+    subtitle:
+      "Separating deterministic market data processing from AI-assisted risk analysis and interactive visualization.",
     nodes: [
       {
         id: "engine",
-        label: "FastAPI + Python Engine [Complete]",
-        shortLabel: "FastAPI Engine [Complete]",
-        detail: "Monte Carlo modelling & incident feeds",
+        label: "FastAPI + .NET 10 Core [~95% Complete]",
+        shortLabel: "FastAPI + .NET 10 [~95%]",
+        detail: "Binance WebSocket, Monte Carlo, 3-tier Gemini AI & ccxt",
         tone: "violet",
       },
       {
         id: "frontend",
-        label: "React + Lightweight Charts [In Progress]",
-        shortLabel: "React Chart UI [In Progress]",
-        detail: "Interactive market & projection views",
+        label: "React 19 + Lightweight Charts v5 [~75% Complete]",
+        shortLabel: "React Terminal [~75%]",
+        detail: "Live candlesticks, AI Outcome & Monte Carlo fan charts",
         tone: "amber",
       },
     ],
-    footerNote: "Concept schematic shown while frontend interface is in progress.",
+    footerNote:
+      "~85% overall completion — real terminal screenshots captured against running FastAPI + React build.",
   },
   links: {
     repositoryUrl: undefined,
@@ -73,159 +119,178 @@ export const tradexProject: Project = {
     presentationVariant: "analytical-simulation",
     overview: {
       headline:
-        "Analytical simulation engine and market-charting workspace with a completed Python/FastAPI backend and an actively developing React interface.",
+        "Full-stack quantitative market analysis terminal and automated paper-trading platform (~85% complete: ~95% backend & .NET core, ~75% React terminal).",
       paragraphs: [
-        "TradeX is an analytical dashboard project designed to bring together market time-series charting, probabilistic income and deposit outcome modelling, and live news and incident feeds inside one coherent interface.",
-        "The asynchronous Python and FastAPI backend—covering Monte Carlo simulation execution, projection modeling, and feed aggregation—is complete. The React frontend and TradingView Lightweight Charts analytical views remain in active development, so TradeX is explicitly presented as Backend Complete · Frontend In Progress rather than a finished product.",
+        "TradeX is a full-stack quantitative market analysis and automated paper-trading platform engineered to separate deterministic market data processing from AI-assisted risk analysis and interactive visualization. Its Python/FastAPI backend ingests live 1-minute OHLCV streams from Binance public WebSockets into a 200-bar in-memory ring buffer, runs 1,000-iteration Monte Carlo compounding simulations and structured Gemini AI regime forecasts, and enforces automated risk guardrails (drawdown circuit breakers and macro kill-switches) over a ccxt Binance Spot Testnet paper-execution ledger.",
+        "Alongside the Python service, a Clean Architecture .NET 10 core library provides zero-lookahead technical indicators, dual-mode vectorized/event-driven backtesting, and local Parquet time-series storage. The React 19 and TypeScript frontend presents live TradingView Lightweight Charts v5 candlesticks, interactive percentile fan charts, and real-time AI news incident telemetry in a dark-mode analytical interface designed strictly for research and paper-trading simulation.",
       ],
       scopeMetadata: [
-        { label: "Application Type", value: "Financial Analytics & Simulation" },
-        { label: "Current Status", value: "Backend Complete · Frontend In Progress" },
-        { label: "Completed Backend", value: "Python · Asynchronous FastAPI" },
-        { label: "WIP Frontend", value: "React · TradingView Lightweight Charts" },
+        { label: "Overall Completion", value: "~85% (Backend ~95% · UI ~75%)" },
+        { label: "Status", value: "Backend Complete · Core Terminal Live" },
+        { label: "Backend & Core", value: "Python FastAPI · .NET 10 · Parquet" },
+        { label: "Automated Tests", value: "75 Passing (19 pytest · 56 xUnit)" },
       ],
     },
     disclaimer:
-      "Non-Advisory Disclosure: All probabilistic projections, deposit outcome ranges, and Monte Carlo simulations in TradeX are exploratory analytical modeling tools. They do not constitute investment advice, financial recommendations, or guaranteed financial returns.",
+      "Non-Advisory Disclosure: TradeX is built strictly for quantitative research, probability modeling, and paper-trading simulation—not live financial or investment advice. All Monte Carlo fan charts, AI regime forecasts, and testnet executions are exploratory analytical tools.",
     objectives: [
-      "Execute probabilistic income and deposit outcome modelling via asynchronous Python and FastAPI simulation endpoints.",
-      "Integrate responsive time-series market charting using TradingView Lightweight Charts.",
-      "Surface live news and incident feeds alongside analytical charts so qualitative events can be viewed in context.",
-      "Maintain a strict architectural separation between completed backend computation and the evolving React frontend.",
+      "Separate deterministic market data ingestion and zero-lookahead indicator computation from AI-assisted risk analysis and interactive visualization.",
+      "Stream real-time 1-minute Binance public WebSocket OHLCV bars into a 200-bar ring buffer with closed-candle (`k.x == true`) indicator evaluation.",
+      "Combine 1,000-path Monte Carlo compounding projections with a 2-input Gemini AI Outcome Forecaster and a 3-tier macro incident pipeline.",
+      "Enforce strict paper-trading safety guardrails via drawdown circuit breakers, AI macro kill-switches, and `ccxt` Binance Spot Testnet sandbox execution.",
     ],
     architecture: {
-      heading: "Completed Simulation Backend & In-Progress Charting Surface",
+      heading: "FastAPI Simulation Engine, .NET 10 Core & React 19 Terminal",
       summary:
-        "TradeX decouples compute-heavy simulation logic and feed ingestion inside FastAPI from the browser visualization layer, allowing the analytical frontend to iterate independently against stable backend endpoints.",
-      flowTitle: "MONTE CARLO & INCIDENT FEED DATA PIPELINE",
+        "TradeX pairs an asynchronous Python/FastAPI runtime (real-time WebSockets, Monte Carlo, Gemini AI incident triage, and ccxt testnet execution) with a parallel Clean Architecture / DDD `.NET 10` quantitative library and a 12-column React 19 + TradingView Lightweight Charts v5 terminal.",
+      flowTitle: "REAL-TIME INGESTION, SIMULATION & RISK PIPELINE",
       layers: [
         {
           id: "backend-engine",
-          layer: "01 · Backend Simulation & API [Complete]",
-          technology: "Python · Asynchronous FastAPI",
+          layer: "01 · Python FastAPI Service [~95% Complete]",
+          technology: "FastAPI · WebSockets · Google GenAI · ccxt",
           responsibility:
-            "Runs Monte Carlo simulation iterations, computes probabilistic deposit outcome distributions, and exposes async REST endpoints alongside live news and incident feed aggregation.",
-          connectsTo: "Serves JSON projection arrays & normalized feed events to React",
+            "Ingests live Binance 1-minute OHLCV streams (`wss://stream.binance.com:9443`) into a 200-bar ring buffer, executes 1,000-path Monte Carlo & 2-input AI Outcome forecasts, runs the 3-tier Gemini RSS/yfinance incident pipeline, and enforces drawdown/kill-switch guardrails over Binance Spot Testnet.",
+          connectsTo: "Serves REST & live stream telemetry to the React 19 terminal",
           tone: "violet",
         },
         {
-          id: "frontend-surface",
-          layer: "02 · Analytical Dashboard UI [In Progress]",
-          technology: "React · TradingView Lightweight Charts",
+          id: "dotnet-core",
+          layer: "02 · .NET 10 Quantitative Core [Complete]",
+          technology: ".NET 10 · Clean Architecture / DDD · Parquet.Net 6.1.0",
           responsibility:
-            "Renders interactive market price series, simulation parameter controls, probability distribution overlays, and contextual incident timelines (currently under active build).",
-          connectsTo: "Consumes completed FastAPI endpoints as frontend views mature",
+            "Implements 8 zero-lookahead closed-bar indicators (SMA, EMA, RSI, MACD, ATR, Supertrend, Bollinger Bands, VWAP), dual-mode vectorized & event-driven backtesters with slippage/fee modeling, and local Parquet storage verified by 56 xUnit tests.",
+          connectsTo: "Provides deterministic quantitative research & backtesting core",
+          tone: "emerald",
+        },
+        {
+          id: "frontend-surface",
+          layer: "03 · React 19 Analytical Terminal [~75% Complete]",
+          technology: "React 19 · TypeScript · Lightweight Charts v5 · Recharts",
+          responsibility:
+            "Renders the 12-column dark terminal with live candlesticks & volume histogram, symbol switcher (`BTC/USDT`, `ETH/USDT`, `SOL/USDT`), dual-mode AI Outcome / Monte Carlo fan chart panel, live Gemini incident feed, and Open Positions ledger.",
+          connectsTo: "Backtesting Workbench UI, manual order ticket & 390px polish remain (~25% UI)",
           tone: "amber",
         },
       ],
       dataFlowSteps: [
-        "Analytical client submits simulation parameters (horizon, recurring deposit assumptions, and variance inputs) to FastAPI.",
-        "Asynchronous Python simulation engine executes Monte Carlo trials and aggregates distribution percentiles.",
-        "Backend feed layer normalizes incoming live news and incident items for time-aligned analytical display.",
-        "React interface (in progress) renders market series via TradingView Lightweight Charts alongside simulation bands and incident markers.",
+        "Binance WebSocket (`wss://stream.binance.com:9443`) streams live 1-minute OHLCV ticks into FastAPI's 200-bar ring buffer; closed candles (`k.x == true`) trigger indicator snapshots (EMA 20/50, RSI 14, ATR %, Bollinger %B).",
+        "Monte Carlo (`services/income_calculator.py`) runs 1,000 compounding paths with monthly DCA to compute Expected Value, 5th/50th/95th percentile curves, and probability of ruin.",
+        "3-tier Gemini pipeline (`gemini-3.5-flash-lite` triage → `gemini-3.8-flash` JSON extraction → `gemini-4-argon` / `gemini-3.1-pro` macro kill-switch) evaluates RSS (`feedparser`) and `yfinance` feeds with deterministic offline fallback.",
+        "React 19 terminal hydrates 200 bars into TradingView Lightweight Charts v5, overlays Recharts percentile fan charts, and exposes `Start Auto-Trader` + two-step `EMERGENCY STOP` guardrails.",
       ],
     },
     simulationBlueprint: {
       title: "ANALYTICAL ENGINE & FEED INTEGRATION ARCHITECTURE",
       subtitle:
-        "Conceptual data streams connecting backend probabilistic computation, market charting, and live incident context (no live trading claims or fabricated backtests).",
+        "Three coordinated computation streams verified against the running FastAPI backend (:8000) and React 19 frontend (:5173).",
       streams: [
         {
           id: "monte-carlo",
-          label: "Monte Carlo & Deposit Modelling",
-          stateLabel: "Backend Complete",
+          label: "1,000-Path Monte Carlo & AI Forecaster",
+          stateLabel: "Backend Complete (~95%)",
           tone: "violet",
           description:
-            "Models probabilistic income and deposit accumulation scenarios across repeated stochastic iterations rather than relying on single-line deterministic assumptions.",
-          inputsOutputs: ["Input parameters", "Stochastic runs", "Percentile bands"],
+            "Simulates 1,000 stochastic compounding paths with DCA contributions (`income_calculator.py`) alongside the 2-input AI Outcome Forecaster (`ai_forecaster.py`) using closed-bar technical regimes and Pydantic schema outputs.",
+          inputsOutputs: ["Deposit + Horizon", "1,000 Stochastic Paths", "5th/50th/95th Fan"],
         },
         {
           id: "charting",
-          label: "Market Charting Surface",
-          stateLabel: "Frontend In Progress",
+          label: "TradingView v5 & Recharts Terminal",
+          stateLabel: "Core Terminal Live (~75%)",
           tone: "amber",
           description:
-            "Canvas-accelerated time-series visualization powered by TradingView Lightweight Charts for smooth pan/zoom market inspection.",
-          inputsOutputs: ["OHLC / line series", "Chart overlays", "Viewport sync"],
+            "12-column dark interface pairing sub-second TradingView Lightweight Charts v5 candlesticks + volume histogram with Recharts percentile fan charts, symbol switcher, and Open Positions ledger.",
+          inputsOutputs: ["200-Bar Ring Buffer", "Live OHLCV Crosshair", "Fan Chart Panel"],
         },
         {
           id: "incident-feed",
-          label: "Live News & Incident Feeds",
-          stateLabel: "Backend Complete · UI Integrating",
+          label: "3-Tier Gemini Incident & Risk Pipeline",
+          stateLabel: "Backend Complete · Live Polling",
           tone: "blue",
           description:
-            "Aggregates external market news and incident updates into structured API payloads so qualitative events appear beside quantitative charts.",
-          inputsOutputs: ["Feed polling", "Normalized items", "Contextual panel"],
+            "Routes RSS & `yfinance` feeds through noise triage (`3.5-flash-lite`), structured JSON extraction (`3.8-flash`), and macro kill-switch alerts (`4-argon` / `3.1-pro`) with Discord webhook & drawdown circuit breakers.",
+          inputsOutputs: ["RSS + yfinance", "3-Tier Gemini Triage", "Kill-Switch Veto"],
         },
       ],
     },
     technologyStack: [
       {
-        name: "Python",
-        category: "Simulation & Numerical Core",
-        role: "Implements Monte Carlo simulation runs, probabilistic income models, and deposit outcome calculations.",
+        name: "React 19 & TypeScript",
+        category: "Frontend Terminal (~75%)",
+        role: "Drives the 12-column responsive terminal, dual-mode AI Outcome / Monte Carlo panel, and live telemetry controls.",
       },
       {
-        name: "FastAPI",
-        category: "Asynchronous Backend API",
-        role: "Provides async REST endpoints, typed schema validation, simulation orchestration, and live incident feed delivery.",
+        name: "TradingView Lightweight Charts v5 & Recharts",
+        category: "Market & Distribution Visualization",
+        role: "Renders sub-second WebSocket candlestick + volume charts alongside 50-point percentile fan charts.",
       },
       {
-        name: "React",
-        category: "Frontend Dashboard (In Progress)",
-        role: "Powers interactive parameter controls, analytical view layouts, and live feed integration currently under active development.",
+        name: "Python & FastAPI",
+        category: "Backend API & Simulation (~95%)",
+        role: "Exposes REST & WebSocket stream endpoints, 1,000-path Monte Carlo compounding, and ccxt testnet paper execution.",
       },
       {
-        name: "TradingView Lightweight Charts",
-        category: "Market Visualization Library",
-        role: "Renders responsive financial time-series charts with low rendering overhead inside the analytical dashboard.",
+        name: "Google GenAI (3-Tier Gemini Pipeline)",
+        category: "AI Risk & Regime Telemetry",
+        role: "Combines `gemini-3.5-flash-lite`, `gemini-3.8-flash`, and `gemini-4-argon` / `3.1-pro` with structured Pydantic output and offline fallbacks.",
+      },
+      {
+        name: "WebSockets & ccxt",
+        category: "Live Feed & Paper Execution",
+        role: "Maintains a 200-bar Binance public stream ring buffer and enforces drawdown + kill-switch guards on Binance Spot Testnet.",
+      },
+      {
+        name: ".NET 10 & Parquet.Net",
+        category: "Clean Architecture Quantitative Core",
+        role: "Implements 8 zero-lookahead indicators, dual-mode vectorized/event-driven backtesters, and Parquet time-series storage (56 xUnit tests).",
       },
     ],
     coreImplementation: {
-      heading: "Backend Simulation Engine & In-Progress Frontend Boundary",
+      heading: "Implemented Core Systems & Remaining ~15% Roadmap",
       areas: [
         {
           id: "async-fastapi",
-          title: "Asynchronous Python & FastAPI Backend",
-          stateBadge: { label: "Backend Completed", tone: "violet" },
+          title: "FastAPI REST API, WebSocket Ring Buffer & ccxt Ledger",
+          stateBadge: { label: "Backend Completed (~95%)", tone: "violet" },
           summary:
-            "Completed non-blocking API layer exposing simulation, projection, and feed endpoints.",
+            "CORS-enabled endpoints (`api/app.py`, `api/routes.py`) covering stream control, 200-bar history, portfolio telemetry, and testnet paper execution.",
           details: [
-            "Structures simulation requests with validated input schemas so invalid parameter ranges are caught cleanly before computation.",
-            "Separates numerical modeling functions from HTTP routing so simulation logic stays modular and testable.",
+            "Ingests `wss://stream.binance.com:9443` ticks into a 200-bar ring buffer with closed-candle (`k.x == true`) indicator updates.",
+            "Enforces daily drawdown circuit breakers, position-sizing caps, two-step `EMERGENCY STOP`, and Discord webhook alerts.",
           ],
         },
         {
           id: "monte-carlo-modelling",
-          title: "Monte Carlo & Deposit Outcome Modelling",
-          stateBadge: { label: "Backend Completed", tone: "violet" },
+          title: "1,000-Path Monte Carlo & 2-Input AI Outcome Forecaster",
+          stateBadge: { label: "Backend Completed (~95%)", tone: "violet" },
           summary:
-            "Probabilistic income and deposit modeling exploring outcome distributions rather than fixed forecasts.",
+            "Probabilistic compounding engine (`income_calculator.py`) paired with closed-bar technical regime forecasting (`ai_forecaster.py`).",
           details: [
-            "Executes randomized simulation paths to illustrate variance and percentile spreads over configured horizons.",
-            "Outputs structured distribution summaries designed for clear analytical visualization without implying guaranteed returns.",
+            "Computes monthly DCA compounding, theoretical EV, 5th/50th/95th equity percentiles, and probability of ruin.",
+            "Combines EMA 20/50, RSI 14, ATR %, and Bollinger Band %B with structured `PatternForecastSchema` output and deterministic offline fallback.",
           ],
         },
         {
-          id: "incident-feeds",
-          title: "Live News & Incident Feed Integration",
-          stateBadge: { label: "Backend Completed", tone: "violet" },
+          id: "dotnet-quant-core",
+          title: ".NET 10 Clean Architecture Core & 75 Automated Tests",
+          stateBadge: { label: "Verified (75 Tests Passing)", tone: "emerald" },
           summary:
-            "Aggregates live news and operational incident signals into structured payloads for analytical review.",
+            "DDD quantitative engine (`src/TradeX.*`) with 8 zero-lookahead indicators, dual-mode backtesting, and Parquet storage (`Parquet.Net 6.1.0`).",
           details: [
-            "Normalizes disparate feed items into consistent timestamps and categories for side-by-side chart inspection.",
-            "Designed to pair market price movements with real-time incident context.",
+            "Implements SMA, EMA, RSI, MACD, ATR, Supertrend, Bollinger Bands, and VWAP alongside vectorized and event-driven backtesters.",
+            "Verified across 19 Python `pytest` tests (`tests_py/`) and 56 `.NET` xUnit tests (`tests/TradeX.Tests/`).",
           ],
         },
         {
           id: "lightweight-charts",
-          title: "TradingView Lightweight Charts & React UI",
-          stateBadge: { label: "Frontend In Progress", tone: "amber" },
+          title: "React 19 Terminal & Remaining ~25% UI Polish",
+          stateBadge: { label: "Core Live (~75%) · Polish Remaining", tone: "amber" },
           summary:
-            "Interactive charting surface and dashboard composition currently in active development.",
+            "Live TradingView v5 candlestick terminal, fan charts, and incident feed are operational; backtest UI, order ticket, and 390px polish remain.",
           details: [
-            "Integrates TradingView Lightweight Charts for responsive time-series rendering alongside simulation parameter controls.",
-            "Ongoing work focuses on completing chart-to-simulation synchronization, incident feed panels, and responsive dashboard polish.",
+            "Top telemetry bar, live BTC/ETH/SOL switcher, AI Outcome / Monte Carlo toggle, and Open Positions ledger are live.",
+            "Remaining work (~15% overall): Backtesting Workbench UI, manual paper order ticket modal, `390px` badge/table polish, and persistent SQLite/Parquet ledger.",
           ],
         },
       ],
@@ -235,76 +300,79 @@ export const tradexProject: Project = {
       items: [
         {
           challenge:
-            "Communicating probabilistic financial modeling clearly without misleading users into treating outputs as predictions.",
+            "Preventing lookahead bias when streaming sub-second WebSocket ticks alongside technical indicator calculations.",
           decision:
-            "Present Monte Carlo simulation results as spread distributions across assumptions paired with explicit non-advisory context.",
+            "Evaluate indicators (EMA 20/50, RSI 14, ATR %, Bollinger %B) strictly on closed candles (`k.x == true`) while letting the UI render live intra-bar ticks.",
           rationale:
-            "Keeps the tool intellectually honest as exploratory analytics rather than predictive financial advice.",
+            "Guarantees indicator signals and AI regime inputs match historical backtest semantics with zero future-bar leakage.",
         },
         {
           challenge:
-            "Keeping the browser UI responsive while running multi-iteration simulations and rendering dense market charts.",
+            "Preventing LLM latency or rate limits from stalling market data ingestion or blocking emergency safety controls.",
           decision:
-            "Offload Monte Carlo computation to asynchronous Python/FastAPI endpoints and pair with canvas-based TradingView Lightweight Charts.",
+            "Route feeds through a 3-tier Gemini cascade (`flash-lite` → `flash` → `argon`/`pro`) with deterministic offline heuristic fallbacks and independent drawdown circuit breakers.",
           rationale:
-            "Prevents heavy numerical loops from stalling main-thread chart pan/zoom interactions.",
+            "Keeps risk guardrails deterministic and operational even if external AI endpoints are throttled or offline.",
         },
         {
           challenge:
-            "Iterating on complex analytical UI views while the underlying computation contract stabilizes.",
+            "Communicating probabilistic financial modeling honestly while surfacing a partially finished frontend alongside a mature backend.",
           decision:
-            "Finalize and verify the FastAPI simulation and feed contracts first while keeping the React frontend modular and clearly scoped as in-progress.",
+            "Present percentile fan spreads with explicit non-advisory disclosure and track completion transparently (~85% overall: ~95% backend, ~75% frontend).",
           rationale:
-            "Allows visual layout and chart interactions to evolve cleanly without breaking backend modeling integrity.",
+            "Accurately showcases completed engineering work and real terminal captures without overstating unfinished UI modules.",
         },
       ],
     },
     scopeMaturity: {
-      tocLabel: "Backend vs. Frontend",
-      eyebrow: "DEVELOPMENT BOUNDARY",
-      heading: "Completed Backend vs. In-Progress Frontend Boundary",
-      implementedTitle: "BACKEND COMPLETED · PYTHON & FASTAPI",
-      futureTitle: "FRONTEND IN PROGRESS · REACT & LIGHTWEIGHT CHARTS",
+      tocLabel: "Completion (~85%)",
+      eyebrow: "DEVELOPMENT BREAKDOWN (~85% OVERALL)",
+      heading: "Completed Systems (~95% Backend / ~75% UI) vs. Remaining ~15%",
+      implementedTitle: "COMPLETED HIGHLIGHTS (~85% OVERALL)",
+      futureTitle: "REMAINING ROADMAP (~15%)",
       futureTone: "amber",
       implemented: [
-        "Asynchronous FastAPI service endpoints and typed request/response schemas",
-        "Python Monte Carlo simulation engine for probabilistic income & deposit modelling",
-        "Live news and incident feed ingestion and normalization pipelines",
-        "Clean REST API boundary ready for dashboard consumption",
+        "FastAPI REST API (`api/app.py`, `api/routes.py`) for live streams, bars, portfolio guardrails, paper execution, Gemini news, Monte Carlo & AI Forecaster",
+        "1,000-path Monte Carlo compounding engine (`services/income_calculator.py`) + 2-input AI Outcome Forecaster (`services/ai_forecaster.py`)",
+        "3-tier Google Gemini incident pipeline (`3.5-flash-lite` → `3.8-flash` → `4-argon` / `3.1-pro`) over RSS & `yfinance`",
+        "Binance WebSocket 200-bar ring buffer + `ccxt` Binance Spot Testnet paper trader with drawdown circuit breakers & Discord alerts",
+        "Clean Architecture .NET 10 core (`src/TradeX.*`) with 8 zero-lookahead indicators, dual-mode backtesters & Parquet storage (75 tests passing: 19 pytest + 56 xUnit)",
+        "Responsive 12-column React 19 + TradingView Lightweight Charts v5 terminal with fan charts, incident feed & positions ledger",
       ],
       futureImprovements: [
-        "Finalizing React dashboard views and simulation parameter controls",
-        "Completing TradingView Lightweight Charts layout & distribution overlays",
-        "Connecting live incident feed panels cleanly across desktop and mobile viewports",
+        "Backtesting Workbench UI wired to the dual-mode backtester for strategy configuration, equity curves, and Sharpe/Sortino metrics",
+        "Client-side manual paper order ticket modal (`POST /api/v1/trader/execute`)",
+        "Mobile layout polish at `390px` (preventing `PRO v2.0` badge wrapping, tightening symbol switcher spacing, and converting open positions to mobile cards)",
+        "Persistent SQLite/Parquet session ledger & multi-symbol backend WebSocket tracking across server restarts",
       ],
     },
     workflowSchematic: {
-      label: "Concept Simulation & Charting Schematic — WIP Frontend Preview Pending",
-      tag: "SIMULATION FLOW",
+      label: "End-to-End Quantitative & Risk Pipeline",
+      tag: "TERMINAL FLOW",
       stages: [
         {
           step: "01",
-          title: "Model Inputs",
-          desc: "Deposit, income & horizon assumptions validated by FastAPI",
+          title: "Binance Stream",
+          desc: "200-bar 1m OHLCV ring buffer with closed-candle (`k.x == true`) checks",
         },
         {
           step: "02",
-          title: "Monte Carlo Run",
-          desc: "Async Python engine computes probabilistic outcome spreads",
+          title: "Monte Carlo + AI",
+          desc: "1,000-path compounding & 2-input Gemini regime forecast",
         },
         {
           step: "03",
-          title: "Feed Aggregation",
-          desc: "Live news & incident feeds normalized for analytical context",
+          title: "3-Tier Incident Guard",
+          desc: "RSS & yfinance triage with drawdown & macro kill-switch vetoes",
         },
         {
           step: "04",
-          title: "Chart UI [WIP]",
-          desc: "React + Lightweight Charts surface actively under development",
+          title: "React 19 Terminal",
+          desc: "TradingView v5 candlesticks, fan charts & testnet positions",
         },
       ],
     },
     visualsNote:
-      "TradeX's backend simulation and feed services are complete while the React frontend remains in progress, and genuine dashboard screenshots have not yet been supplied. The concept diagrams below represent the implemented backend architecture and in-progress UI boundary without fabricating trading metrics or finished screenshots.",
+      "All three captures below were taken directly from the running TradeX terminal (:5173) connected to the FastAPI backend (:8000) and live Binance public WebSocket stream, illustrating the primary 1440×900 dashboard, 1,000-path Monte Carlo simulator, and 390×844 mobile layout.",
   },
 };

@@ -204,6 +204,7 @@ export interface Project {
   keyContributions: string[];
   disclaimer?: string;
   screenshot?: MediaAsset;
+  screenshots?: MediaAsset[];
   conceptVisual: ProjectConceptVisual;
   links: ProjectLinks;
   caseStudy?: CaseStudyData;

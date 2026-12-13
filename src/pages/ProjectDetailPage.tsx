@@ -34,16 +34,23 @@ export function ProjectDetailPage() {
       { id: "implementation", number: "05", label: "Core Implementation" },
       { id: "decisions", number: "06", label: "Challenges & Decisions" },
     ];
+    const hasRealScreenshots = Boolean(
+      project.screenshot || (project.screenshots && project.screenshots.length > 0)
+    );
+    const visualsTocLabel = hasRealScreenshots
+      ? "Terminal Screenshots"
+      : "Concept Visuals";
+
     if (project.caseStudy.scopeMaturity) {
       list.push({
         id: "maturity",
         number: "07",
         label: project.caseStudy.scopeMaturity.tocLabel,
       });
-      list.push({ id: "visuals", number: "08", label: "Concept Visuals" });
+      list.push({ id: "visuals", number: "08", label: visualsTocLabel });
       list.push({ id: "links", number: "09", label: "Stack & Links" });
     } else {
-      list.push({ id: "visuals", number: "07", label: "Concept Visuals" });
+      list.push({ id: "visuals", number: "07", label: visualsTocLabel });
       list.push({ id: "links", number: "08", label: "Stack & Links" });
     }
     return list;

@@ -642,25 +642,72 @@ export function CaseStudyRenderer({
         <div className="mb-5 flex items-center gap-3 font-mono text-xs text-[#8E9BAE]">
           <span className="text-[#DCE4EE]">{visualsNum}</span>
           <span aria-hidden="true" className="h-px w-6 bg-[rgba(220,228,238,0.18)]" />
-          <span>CONCEPT VISUALS &amp; SCREENSHOTS</span>
+          <span>
+            {project.screenshots && project.screenshots.length > 0
+              ? "APPLICATION SCREENSHOTS"
+              : "CONCEPT VISUALS & SCREENSHOTS"}
+          </span>
         </div>
         <h2 className="font-display text-2xl font-semibold text-[#F2F4F8]">
-          System Topology &amp; Visual Documentation
+          {project.screenshots && project.screenshots.length > 0
+            ? "Captured Terminal & Simulation Interfaces"
+            : "System Topology & Visual Documentation"}
         </h2>
         <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#A4ACB8] sm:text-base">
           {caseStudy.visualsNote}
         </p>
 
-        <div className="mt-6">
-          <ConceptVisualFrame
-            projectName={project.name}
-            projectNumber={project.projectNumber}
-            screenshot={project.screenshot}
-            conceptVisual={project.conceptVisual}
-            layout={isLogistics || isUtility || isAnalytical ? "horizontal" : "vertical"}
-            variant="detailed"
-          />
-        </div>
+        {project.screenshots && project.screenshots.length > 0 ? (
+          <div className="mt-6 space-y-6">
+            {project.screenshots.map((shot) => {
+              const isMobileShot = shot.width < 600;
+              return (
+                <figure
+                  key={shot.src}
+                  className="card-hover-zoom overflow-hidden rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#0C0C0E]"
+                >
+                  <div
+                    className={
+                      isMobileShot
+                        ? "flex justify-center bg-[#050506] p-6"
+                        : "bg-[#050506]"
+                    }
+                  >
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      loading="lazy"
+                      decoding="async"
+                      className={
+                        isMobileShot
+                          ? "h-auto w-full max-w-[360px] rounded-xl border border-[rgba(220,228,238,0.12)] object-contain"
+                          : "h-auto w-full object-cover"
+                      }
+                    />
+                  </div>
+                  {shot.caption ? (
+                    <figcaption className="border-t border-[rgba(220,228,238,0.09)] bg-[#131316] px-4 py-3 font-mono text-xs leading-relaxed text-[#8E9BAE] sm:px-5">
+                      {shot.caption}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="mt-6">
+            <ConceptVisualFrame
+              projectName={project.name}
+              projectNumber={project.projectNumber}
+              screenshot={project.screenshot}
+              conceptVisual={project.conceptVisual}
+              layout={isLogistics || isUtility || isAnalytical ? "horizontal" : "vertical"}
+              variant="detailed"
+            />
+          </div>
+        )}
 
         <div className="mt-6 rounded-2xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-5 architectural-grid-bg sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#8E9BAE]">

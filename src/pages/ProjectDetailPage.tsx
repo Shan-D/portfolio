@@ -308,7 +308,7 @@ export function ProjectDetailPage() {
                         <Link
                           key={item.slug}
                           to={`/projects/${item.slug}`}
-                          className="surface-glow group rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-4 transition-colors hover:border-[#DCE4EE]/45"
+                          className="surface-glow card-hover-zoom group rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-4"
                         >
                           <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#DCE4EE]">
                             <span>{item.projectNumber}</span>

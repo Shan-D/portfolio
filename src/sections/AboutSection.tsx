@@ -39,7 +39,7 @@ export function AboutSection() {
                 <div
                   key={pillar.title}
                   data-reveal-block
-                  className="surface-glow rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-6"
+                  className="surface-glow card-hover-zoom rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-6"
                 >
                   <div className="flex items-start gap-4">
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#1A1A1F] text-[#DCE4EE]">

@@ -162,7 +162,7 @@ export function SkillsSection() {
               {activeCategory.items.map((item) => (
                 <li
                   key={item.name}
-                  className="flex flex-col justify-between gap-3 rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-4"
+                  className="card-hover-zoom flex flex-col justify-between gap-3 rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-4"
                 >
                   <span className="font-mono text-sm font-medium text-[#F2F4F8]">
                     {item.name}

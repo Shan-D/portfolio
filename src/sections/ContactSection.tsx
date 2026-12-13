@@ -37,7 +37,7 @@ export function ContactSection() {
                   href={slot.href}
                   target={slot.id === "email" ? undefined : "_blank"}
                   rel={slot.id === "email" ? undefined : "noreferrer noopener"}
-                  className="group flex min-h-[104px] items-center justify-between gap-4 rounded-2xl border border-[rgba(220,228,238,0.14)] bg-[#131316] p-5 transition-colors hover:border-[#DCE4EE]/45 hover:bg-[#1A1A1F] sm:p-6"
+                  className="surface-glow card-hover-zoom group flex min-h-[104px] items-center justify-between gap-4 rounded-2xl border border-[rgba(220,228,238,0.14)] bg-[#131316] p-5 hover:bg-[#1A1A1F] sm:p-6"
                 >
                   <div className="flex min-w-0 items-start gap-4">
                     <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DCE4EE]/30 bg-[#DCE4EE]/10 text-[#DCE4EE]">
@@ -63,7 +63,7 @@ export function ContactSection() {
         ) : (
           <div
             data-reveal-block
-            className="rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-6 sm:p-8"
+            className="surface-glow card-hover-zoom rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-6 sm:p-8"
           >
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">

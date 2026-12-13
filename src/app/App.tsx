@@ -10,6 +10,10 @@ const router = createBrowserRouter([
     Component: HomePage,
   },
   {
+    path: "/projects/supply-management",
+    element: <Navigate to="/projects/supply-management-system" replace />,
+  },
+  {
     path: "/projects/vat-invoice-generator",
     element: <Navigate to="/projects/vat-fuel-tax-invoice-generator" replace />,
   },

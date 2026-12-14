@@ -26,5 +26,23 @@ export const profileData: ProfileData = {
         "Building software designed for real operational workflows, from offline-first progressive web apps to structured desktop and full-stack platforms.",
     },
   ],
+  contact: {
+    email: {
+      label: "Email",
+      address: "Shanakadilsara112@gmail.com",
+      href: "mailto:Shanakadilsara112@gmail.com",
+      displayValue: "Shanakadilsara112@gmail.com",
+    },
+    github: {
+      label: "GitHub",
+      href: "https://github.com/Shan-D",
+      displayValue: "github.com/Shan-D",
+    },
+    linkedin: {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/shanaka-dilsara-3a3055203/",
+      displayValue: "linkedin.com/in/shanaka-dilsara-3a3055203",
+    },
+  },
   cvUrl: undefined,
 };

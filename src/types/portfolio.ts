@@ -241,11 +241,17 @@ export interface SkillCategory {
 }
 
 export interface SocialProfileSlot {
-  id: "email" | "github" | "linkedin" | "creator";
+  id: "email" | "github" | "linkedin";
   label: string;
-  href?: string;
+  href: string;
   displayValue: string;
   available: boolean;
+}
+
+export interface ProfileContactChannel {
+  label: string;
+  href: string;
+  displayValue: string;
 }
 
 export interface ProfileData {
@@ -259,5 +265,10 @@ export interface ProfileData {
     title: string;
     description: string;
   }>;
+  contact: {
+    email: ProfileContactChannel & { address: string };
+    github: ProfileContactChannel;
+    linkedin: ProfileContactChannel;
+  };
   cvUrl?: string;
 }

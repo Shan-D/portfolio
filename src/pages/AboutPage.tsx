@@ -4,7 +4,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Copy,
   Gamepad2,
+  Mail,
   Shield,
   Terminal,
   Trophy,
@@ -22,6 +24,7 @@ import { Navbar } from "../components/layout/Navbar";
 import { SkipLink } from "../components/layout/SkipLink";
 import { SectionHeader } from "../components/shared/SectionHeader";
 import { aboutPageData } from "../data/about";
+import { profileData } from "../data/profile";
 import { cn } from "../lib/cn";
 import { applyDocumentMeta } from "../lib/seo";
 
@@ -30,6 +33,8 @@ const beyondIcons = [Gamepad2, Trophy, Users] as const;
 export function AboutPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const copyTimerRef = useRef<number | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const layers = aboutPageData.proofMatrix.layers;
   const [activeLayerId, setActiveLayerId] = useState<string>("governance");
   const activeLayer =
@@ -55,7 +60,36 @@ export function AboutPage() {
       aboutPageData.seo.description,
       { canonicalUrl: aboutPageData.seo.canonicalUrl }
     );
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
   }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profileData.contact.email.address);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = profileData.contact.email.address;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    setCopiedEmail(true);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedEmail(false);
+    }, 2000);
+  };
 
   const handleTabKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>,
@@ -434,6 +468,55 @@ export function AboutPage() {
                     <ArrowRight className="h-4 w-4 text-[#8E9BAE]" aria-hidden="true" />
                   </Link>
                 </div>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[rgba(220,228,238,0.09)] pt-6">
+                <a
+                  href={profileData.contact.email.href}
+                  data-cursor="link"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#131316] px-3.5 py-2 font-mono text-xs text-[#DCE4EE] transition-colors hover:border-[rgba(220,228,238,0.3)]"
+                >
+                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{profileData.contact.email.displayValue}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  data-cursor="link"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#131316] px-3 py-2 font-mono text-xs text-[#DCE4EE] transition-colors hover:border-[rgba(220,228,238,0.3)]"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                      <span className="text-[#34D399]">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </button>
+                <a
+                  href={profileData.contact.github.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  data-cursor="link"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#131316] px-3.5 py-2 font-mono text-xs text-[#A4ACB8] transition-colors hover:border-[rgba(220,228,238,0.3)] hover:text-[#DCE4EE]"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={profileData.contact.linkedin.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  data-cursor="link"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#131316] px-3.5 py-2 font-mono text-xs text-[#A4ACB8] transition-colors hover:border-[rgba(220,228,238,0.3)] hover:text-[#DCE4EE]"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </Container>

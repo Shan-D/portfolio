@@ -32,6 +32,7 @@ coverage
 !.vscode/extensions.json
 .idea
 .playwright-mcp/
+linkedin-carousels/
 .DS_Store
 Thumbs.db
 desktop.ini

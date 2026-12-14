@@ -18,7 +18,7 @@ export function NotFoundPage() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#050506] text-[#F2F4F8]">
+    <div className="relative z-10 flex min-h-screen flex-col text-[#F2F4F8]">
       <SkipLink />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex flex-1 items-center py-20">

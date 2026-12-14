@@ -4,6 +4,7 @@ import { AboutPage } from "../pages/AboutPage";
 import { ProjectDetailPage } from "../pages/ProjectDetailPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { CustomCursor } from "../components/layout/CustomCursor";
+import { FluidCursorTrail } from "../components/FluidCursorTrail";
 
 const router = createBrowserRouter([
   {
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
 export function App() {
   return (
     <>
+      <FluidCursorTrail />
       <CustomCursor />
       <RouterProvider router={router} />
     </>

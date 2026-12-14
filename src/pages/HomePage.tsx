@@ -69,7 +69,7 @@ export function HomePage() {
   }, [hash]);
 
   return (
-    <div ref={pageRef} className="min-h-screen bg-[#050506] text-[#F2F4F8]">
+    <div ref={pageRef} className="relative z-10 min-h-screen text-[#F2F4F8]">
       <SkipLink />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="outline-none">

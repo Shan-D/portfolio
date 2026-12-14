@@ -1,195 +1,217 @@
-export interface WorkflowStepItem {
-  number: string;
-  title: string;
-  description: string;
-}
-
-export interface PhilosophyItem {
-  title: string;
-  description: string;
-  stackNote: string;
-}
-
-export interface FoundationItem {
-  eyebrow: string;
-  title: string;
-  institutionOrRole: string;
-  description: string;
-}
-
-export interface GrowthAreaItem {
-  title: string;
-  description: string;
-  focusTags: readonly string[];
-}
-
-export interface SnapshotField {
-  label: string;
+export interface ManifestRow {
+  key: string;
   value: string;
+}
+
+export interface ProofLayerLink {
+  label: string;
+  to: string;
+}
+
+export interface ProofMatrixLayer {
+  id: string;
+  index: string;
+  shortTitle: string;
+  title: string;
+  summary: string;
+  mechanisms: readonly string[];
+  caseStudies: readonly ProofLayerLink[];
+}
+
+export interface TrajectoryMilestone {
+  index: string;
+  title: string;
+  organization: string;
+  summary: string;
+  tags: readonly string[];
+}
+
+export interface BeyondTerminalItem {
+  title: string;
+  detail: string;
 }
 
 export const aboutPageData = {
   seo: {
-    title: "About — Shanaka Dilsara | Software Engineer",
+    title: "About — Shanaka Dilsara | Systems & Security-Focused Engineer",
     description:
-      "Full-stack systems engineer and security-focused builder working across .NET 10, TypeScript/React, Python/FastAPI, and PostgreSQL.",
+      "Engineering software where trust is built into the architecture across .NET 10, TypeScript/React, Python/FastAPI, PostgreSQL RLS, and security-focused systems.",
     canonicalUrl: "https://shandev.tech/about",
   },
   hero: {
-    eyebrow: "ABOUT · ENGINEERING PROFILE",
-    title: "Full-Stack Systems Engineer & Security-Focused Builder.",
+    eyebrow: "ABOUT · SYSTEMS & SECURITY",
+    title: "Engineering Software Where Trust Is Built Into the Architecture.",
     paragraphs: [
-      "I design and build practical software systems, web applications, and desktop platforms with a focus on backend architecture, clean domain boundaries, and operational reliability. My work spans .NET 10 and Avalonia UI desktop clients, TypeScript and React interfaces, Python and FastAPI services, and PostgreSQL data models.",
-      "Across audit workflows, supply chain ledgers, offline progressive web apps, and quantitative market analysis tools, I prioritize type safety, deterministic business logic, and security-by-default engineering—continuously deepening my focus in application security and resilient systems design.",
+      "I design and build backend systems, cross-platform desktop and web applications, and audit-ready data pipelines across .NET 10, TypeScript/React, Python/FastAPI, and PostgreSQL. My focus is on systems where correctness, access boundaries, and operational reliability matter as much as the user interface.",
+      "From multi-branch audit and practice management software to database-enforced supply chain ledgers, offline-first progressive web apps, and deterministic quantitative analysis services, I treat authorization, auditability, and fault tolerance as core architectural layers rather than afterthoughts.",
     ],
-    portraitPath: "/images/profile-portrait.webp",
-    snapshotTitle: "Engineering Snapshot",
-    snapshotSubtitle: "Systems, Backend & Security Focus",
-    snapshotFields: [
-      { label: "Location", value: "Sri Lanka" },
+    manifestHeader: "OPERATOR & SYSTEM MANIFEST",
+    manifestTag: "VERIFIED PROFILE",
+    manifestRows: [
+      { key: "BASE", value: "Sri Lanka (UTC+5:30)" },
       {
-        label: "Core Focus",
-        value: "Backend Architecture, Full-Stack Systems & Cybersecurity",
+        key: "DISCIPLINES",
+        value: "Backend Architecture · Full-Stack · Cybersecurity",
       },
       {
-        label: "Availability",
-        value: "Open to Software Engineering & Security Roles",
+        key: "CORE STACK",
+        value: ".NET 10 · TypeScript · React 19 · Python · PostgreSQL",
       },
-    ] satisfies readonly SnapshotField[],
+      {
+        key: "METHODOLOGY",
+        value: "Spec-Driven Engineering + Automated Verification",
+      },
+      {
+        key: "ACADEMIC TRACK",
+        value: "BSc (Hons) CS & Software Engineering · HND in IT",
+      },
+    ] satisfies readonly ManifestRow[],
   },
-  workflow: {
+  proofMatrix: {
     index: "01",
-    eyebrow: "METHODOLOGY",
-    title: "How I Work With Clients & Teams",
-    subtitle:
-      "A structured engineering workflow from initial problem framing to verified production handoff.",
-    steps: [
+    eyebrow: "DEFENSIVE ARCHITECTURE & PROOF MATRIX",
+    title: "How Trust & Reliability Are Enforced",
+    description:
+      "Concrete architectural layers backed by implemented systems in the portfolio.",
+    layers: [
       {
-        number: "01",
-        title: "Discovery & Scoping",
-        description:
-          "Clarify operational constraints, user roles, edge cases, and non-negotiable security or compliance requirements before writing code.",
+        id: "governance",
+        index: "01",
+        shortTitle: "Database-Enforced Governance",
+        title: "Database-Enforced Governance",
+        summary:
+          "Pushing RBAC, Row-Level Security (RLS), branch isolation, and SECURITY DEFINER JSONB audit triggers into PostgreSQL so authorization never relies solely on frontend checks.",
+        mechanisms: [
+          "PostgreSQL RLS policies across multi-role tables preventing privilege escalation",
+          "SECURITY DEFINER triggers logging row mutations and role changes into immutable JSONB audit trails",
+          "Server-side branch filtering and 30-day soft-delete retention enforced in shared API base controllers",
+        ],
+        caseStudies: [
+          {
+            label: "Supply Management System",
+            to: "/projects/supply-management-system",
+          },
+          {
+            label: "Audit Practice Management System",
+            to: "/projects/aats",
+          },
+        ],
       },
       {
-        number: "02",
-        title: "Systems Planning",
-        description:
-          "Define relational data schemas, API contracts, authentication boundaries, and storage topologies tailored to real workloads.",
+        id: "verification",
+        index: "02",
+        shortTitle: "Step-Up Verification & Fault Tolerance",
+        title: "Step-Up Verification & Fault-Tolerant Pipelines",
+        summary:
+          "Gating sensitive mutations behind expiring 6-digit SMTP OTP challenges, designing S3-compatible Cloudflare R2 uploads with local disk fallbacks, and isolating deterministic math from LLM triage.",
+        mechanisms: [
+          "Expiring 6-digit email OTP approval required before high-impact record edits",
+          "Cloudflare R2 multipart storage with seamless local disk fallback and clean local SMTP skip",
+          "Deterministic technical indicators and 1,000-path Monte Carlo math isolated from 3-tier Gemini incident routing",
+        ],
+        caseStudies: [
+          {
+            label: "Audit Practice Management System",
+            to: "/projects/aats",
+          },
+          {
+            label: "TradeX",
+            to: "/projects/tradex",
+          },
+        ],
       },
       {
-        number: "03",
-        title: "Architecture & Prototype",
-        description:
-          "Establish modular layers, type-safe interfaces, and an end-to-end vertical slice to validate critical workflows early.",
+        id: "delivery",
+        index: "03",
+        shortTitle: "Spec-Driven Delivery & Verification",
+        title: "Spec-Driven Delivery & Automated Verification",
+        summary:
+          "Using structured architectural specifications paired with xUnit, pytest, Playwright E2E audits, and CI secret scanning (gitleaks) so rapid iteration never compromises reliability.",
+        mechanisms: [
+          "Automated backend & domain test suites across xUnit/Moq (.NET) and pytest (Python)",
+          "Playwright viewport, accessibility, reduced-motion, and console/network verification before release",
+          "Pre-commit gitleaks secret scanning and strict TypeScript/ESLint build gates",
+        ],
+        caseStudies: [
+          {
+            label: "TradeX",
+            to: "/projects/tradex",
+          },
+          {
+            label: "VAT Fuel Tax Invoice Generator",
+            to: "/projects/vat-fuel-tax-invoice-generator",
+          },
+        ],
       },
-      {
-        number: "04",
-        title: "Clean Development",
-        description:
-          "Implement readable, maintainable modules across backend services, database triggers, and responsive frontend or desktop UIs.",
-      },
-      {
-        number: "05",
-        title: "Security & Quality Checks",
-        description:
-          "Verify role-based access rules, input validation, build pipelines, responsive layouts, and automated test coverage.",
-      },
-      {
-        number: "06",
-        title: "Delivery & Support",
-        description:
-          "Ship documented repositories, production deployments, and clear architectural handoff notes for long-term maintainability.",
-      },
-    ] satisfies readonly WorkflowStepItem[],
-    deliverablesTitle: "What a Typical Delivery Includes",
-    deliverables: [
-      "Clean Git repository & documentation",
-      "Role-based auth & database schema",
-      "Responsive production build",
-      "Deployment & handoff walkthrough",
-    ] as const,
+    ] satisfies readonly ProofMatrixLayer[],
   },
-  philosophy: {
+  trajectory: {
     index: "02",
-    eyebrow: "PRINCIPLES",
-    title: "Engineering Philosophy",
-    subtitle:
-      "Core technical standards applied across backend services, desktop software, and web applications.",
-    items: [
+    eyebrow: "ENGINEERING TRAJECTORY",
+    title: "Systems Built & Technical Progression",
+    description:
+      "Four milestones shaping my focus across backend architecture, full-stack systems, and security.",
+    milestones: [
       {
-        title: "Type-Safe & Deterministic by Default",
-        description:
-          "Using TypeScript, C#, and Pydantic schemas to catch contract mismatches at compile time or system boundaries before they reach runtime.",
-        stackNote: "TypeScript · C# · Pydantic",
+        index: "01",
+        title: "Enterprise & Client Systems",
+        organization: "Nexora Software Solutions",
+        summary:
+          "Co-architecting a production ~30-module, 89-screen multi-branch audit, tax, and corporate secretarial desktop & REST API platform alongside supply chain ledgers and offline billing systems.",
+        tags: [".NET 10", "Avalonia UI", "ASP.NET Core", "PostgreSQL", "Cloudflare R2"],
       },
       {
-        title: "Security & Auditability Built In",
-        description:
-          "Treating PostgreSQL Row-Level Security, role-based access control, OTP step-up verification, and immutable JSONB audit trails as foundational architecture.",
-        stackNote: "PostgreSQL RLS · RBAC · Audit Trails",
+        index: "02",
+        title: "Quantitative & Applied AI Systems",
+        organization: "TradeX",
+        summary:
+          "Engineering real-time Binance WebSocket ingestion, 1,000-path Monte Carlo simulations, 3-tier Gemini risk-incident triage, and a zero-lookahead .NET 10 backtesting core.",
+        tags: ["Python", "FastAPI", "WebSockets", "Google GenAI", ".NET 10"],
       },
       {
-        title: "Practical AI With Guardrails",
-        description:
-          "Applying LLMs for structured extraction, incident triage, and classification while keeping core business logic, calculations, and risk limits strictly deterministic.",
-        stackNote: "Structured JSON · Deterministic Guardrails",
+        index: "03",
+        title: "Independent Game Systems & Anti-Exploit Scripting",
+        organization: "SD",
+        summary:
+          "Building modular Lua server frameworks and anti-abuse protections, sparking a deep focus on server-authoritative validation, trust boundaries, and application security.",
+        tags: ["Lua", "Server-Authoritative Validation", "Anti-Abuse"],
       },
-    ] satisfies readonly PhilosophyItem[],
+      {
+        index: "04",
+        title: "Computer Science & Cybersecurity Track",
+        organization: "SLIIT City University",
+        summary:
+          "Advancing from HND in IT into BSc (Hons) Computer Science & Software Engineering with a long-term focus on cybersecurity engineering and systems analysis.",
+        tags: ["BSc (Hons) CS & SE", "HND in IT", "Cybersecurity Focus"],
+      },
+    ] satisfies readonly TrajectoryMilestone[],
   },
-  foundation: {
+  beyond: {
     index: "03",
-    eyebrow: "BACKGROUND",
-    title: "Academic Foundation",
-    subtitle:
-      "Formal computer science study paired with hands-on systems engineering.",
+    eyebrow: "BEYOND THE TERMINAL",
+    title: "Interests Outside Production Code",
     items: [
       {
-        eyebrow: "UNDERGRADUATE DEGREE",
-        title: "BSc (Hons) in Computer Science & Software Engineering",
-        institutionOrRole: "SLIIT City University",
-        description:
-          "Building on an HND in IT with focused study in software architecture, distributed systems, database engineering, and secure software development.",
+        title: "Game Systems & 3D Modding",
+        detail:
+          "Exploring game engine scripting, asset pipelines, and interactive 3D environments.",
       },
       {
-        eyebrow: "APPLIED ENGINEERING",
-        title: "Applied Systems & Startup Engineering",
-        institutionOrRole: "Co-founder & Backend Engineer",
-        description:
-          "Architecting and shipping multi-branch enterprise practice management software, role-governed supply chain ledgers, offline PWAs, and quantitative market analytics systems.",
-      },
-    ] satisfies readonly FoundationItem[],
-  },
-  growth: {
-    index: "04",
-    eyebrow: "DIRECTION",
-    title: "Where I'm Growing: Systems, Backend & Cybersecurity",
-    subtitle:
-      "Areas where I am actively deepening architectural depth and production engineering rigor.",
-    items: [
-      {
-        title: "Production Backend & Cloud Architecture",
-        description:
-          "Designing fault-tolerant REST APIs, relational schemas, object storage pipelines, and automated CI/CD workflows across .NET, Node.js, and Python.",
-        focusTags: [".NET 10", "FastAPI", "PostgreSQL", "Cloudflare R2"],
+        title: "Competitive Chess",
+        detail:
+          "Sharpening pattern recognition, tactical calculation, and long-horizon decision-making.",
       },
       {
-        title: "Application & Infrastructure Security",
-        description:
-          "Hardening authentication flows, least-privilege database policies, secret hygiene, and verifiable audit logging across multi-role systems.",
-        focusTags: ["RBAC & RLS", "OTP Step-Up", "OWASP Practices"],
+        title: "Gaming Community Event Operations",
+        detail:
+          "Coordinating structured community tournaments, server rulesets, and live match operations.",
       },
-      {
-        title: "Reliable Full-Stack & Quantitative Systems",
-        description:
-          "Combining responsive React interfaces with real-time WebSocket streams, deterministic backtesting engines, and offline-first client persistence.",
-        focusTags: ["React", "TypeScript", "WebSockets", "Offline PWA"],
-      },
-    ] satisfies readonly GrowthAreaItem[],
+    ] satisfies readonly BeyondTerminalItem[],
   },
   closing: {
     eyebrow: "NEXT STEP",
-    title: "Let's build something dependable.",
+    title: "Have a system to architect or an engineering role to discuss?",
     description:
-      "Available to discuss software engineering roles, backend architecture, and security-focused systems work.",
+      "Open to software engineering, backend architecture, and security-focused systems opportunities.",
   },
 } as const;

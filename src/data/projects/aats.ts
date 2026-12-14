@@ -3,54 +3,51 @@ import type { Project } from "../../types/portfolio";
 export const aatsProject: Project = {
   slug: "aats",
   projectNumber: "01",
-  name: "AATS",
-  category: "Enterprise Audit, Tax & Secretarial Practice Management System",
+  name: "Audit Practice Management System",
+  category: "Desktop Application / Audit, Tax & Secretarial Practice",
   shortDescription:
-    "A cross-layered multi-branch desktop and REST API platform unifying Audit & Assurance, Tax Filing, and Corporate Secretarial practice workflows with 6-stage engagement tracking, OTP step-up authorization, and immutable audit logging.",
+    "A production desktop system that runs the day-to-day work of a multi-branch accounting firm: audit engagements, tax filings, and corporate secretarial services in one role-adaptive workspace.",
   homeLayout: "flagship-split",
   status: {
-    summaryLabel: "Completed · Production Ready",
-    badges: [
-      { key: "completed", label: "Completed" },
-      { key: "production-ready", label: "Production Ready" },
-    ],
+    summaryLabel: "In Production",
+    badges: [{ key: "production-ready", label: "In Production" }],
     parts: [
       {
-        area: ".NET 10 Avalonia UI Desktop Client",
+        area: "Avalonia UI 11.3 Desktop Client (.NET 10)",
         state: "completed",
         summary:
-          "~95% complete — 84 MVVM views across 24 practice modules, 6-stage engagement stepper, LiveCharts telemetry, QuestPDF & PdfiumViewer.",
+          "89 AXAML screens powered by shared CommunityToolkit.Mvvm base ViewModels, role-adaptive navigation/themes, LiveCharts2 analytics, and client-side QuestPDF + PDFium reporting.",
       },
       {
-        area: "ASP.NET Core Web API, OTP & Storage",
+        area: "ASP.NET Core Web API & Supabase PostgreSQL",
         state: "completed",
         summary:
-          "~88% complete — 30 REST endpoints, 11-table PostgreSQL schema, 6-digit SMTP OTP step-up, Cloudflare R2 + local fallback, 15/15 xUnit tests.",
+          "~30 service modules built on a generic base controller, 30-day soft-delete lifecycle, branch-scoped RBAC, SMTP OTP edit approval, and Cloudflare R2 with local disk fallback.",
       },
     ],
   },
   technologies: [
     "C#",
     ".NET 10",
-    "Avalonia UI",
+    "Avalonia UI 11.3",
     "ASP.NET Core Web API",
     "EF Core",
-    "PostgreSQL",
-    "Supabase",
-    "Cloudflare R2",
+    "PostgreSQL (Supabase)",
     "QuestPDF",
-    "JWT + SMTP OTP",
-    "SignalR",
-    "xUnit",
+    "PDFium",
+    "Cloudflare R2",
+    "JWT + BCrypt + SMTP OTP",
+    "LiveCharts2",
+    "xUnit & Moq",
   ],
   keyContributions: [
-    "84 Avalonia MVVM views across 24 practice modules (Accounts & Audit, Tax Filing, Secretarial & Advisory)",
-    "6-stage engagement lifecycle with email 6-digit OTP step-up verification and immutable activity logging",
-    "Clean Architecture ASP.NET Core Web API, Cloudflare R2 / local storage fallback & QuestPDF statements",
+    "~30 service modules and 89 Avalonia UI 11.3 (.NET 10) screens built with shared MVVM and generic API base classes",
+    "Role-adaptive workspace (Admin, Audit, Tax, Secretarial, Staff) with branch-scoped filtering and 30-day soft-delete retention",
+    "One-time email code (OTP) edit approval, Cloudflare R2 storage with local fallback, and client-side QuestPDF + PDFium reporting",
   ],
   screenshot: {
     src: "/images/projects/aats/aats-dashboard-1440.png",
-    alt: "AATS 1440x900 dark-mode Avalonia UI executive practice dashboard showing KPI cards, custom vector donut charts, branch activity bars, and global date/branch filters",
+    alt: "Audit Practice Management System 1440x900 dark-mode Avalonia UI executive practice dashboard showing KPI cards, custom vector donut charts, branch activity bars, and global date/branch filters",
     width: 1440,
     height: 900,
     caption:
@@ -59,7 +56,7 @@ export const aatsProject: Project = {
   screenshots: [
     {
       src: "/images/projects/aats/aats-dashboard-1440.png",
-      alt: "AATS 1440x900 dark-mode Avalonia UI executive practice dashboard showing KPI cards, custom vector donut charts, branch activity bars, and global date/branch filters",
+      alt: "Audit Practice Management System 1440x900 dark-mode Avalonia UI executive practice dashboard showing KPI cards, custom vector donut charts, branch activity bars, and global date/branch filters",
       width: 1440,
       height: 900,
       caption:
@@ -67,7 +64,7 @@ export const aatsProject: Project = {
     },
     {
       src: "/images/projects/aats/aats-audit-workflow-1440.png",
-      alt: "AATS 1440x900 Audit & Assurance engagement lifecycle view showing partial payment breakdown, QuestPDF/print controls, 6-stage workflow stepper, and stage working paper upload zone",
+      alt: "Audit Practice Management System 1440x900 Audit & Assurance engagement lifecycle view showing partial payment breakdown, QuestPDF/print controls, 6-stage workflow stepper, and stage working paper upload zone",
       width: 1440,
       height: 900,
       caption:
@@ -75,15 +72,15 @@ export const aatsProject: Project = {
     },
     {
       src: "/images/projects/aats/aats-activity-logs-1440.png",
-      alt: "AATS 1440x900 immutable authorization and activity audit log viewer showing filterable action badges, user attribution, timestamps, and branch tags across practice modules",
+      alt: "Audit Practice Management System 1440x900 immutable authorization and activity audit log viewer showing filterable action badges, user attribution, timestamps, and branch tags across practice modules",
       width: 1440,
       height: 900,
       caption:
-        "Immutable Authorization & Activity Audit Log (1440x900) — Cross-module auditing across Auth (step-up OTP verification challenges), Audit & Assurance, CIT, Registration, and Team modules with multi-axis filtering by Action, Module, Branch, search query, and Date Range.",
+        "Authorization & Activity Audit Log (1440x900) — Cross-module auditing across Auth (step-up OTP verification challenges), Audit & Assurance, CIT, Registration, and Team modules with multi-axis filtering by Action, Module, Branch, search query, and Date Range.",
     },
     {
       src: "/images/projects/aats/aats-team-rbac-1440.png",
-      alt: "AATS 1440x900 Role-Based Access Control team directory showing color-coded department role badges, branch assignments, and role/branch/date filters",
+      alt: "Audit Practice Management System 1440x900 Role-Based Access Control team directory showing color-coded department role badges, branch assignments, and role/branch/date filters",
       width: 1440,
       height: 900,
       caption:
@@ -92,39 +89,40 @@ export const aatsProject: Project = {
   ],
   conceptVisual: {
     badgeLabel: "Desktop ↔ API ↔ Cloud Storage Architecture",
-    title: "Avalonia Desktop ↔ ASP.NET Core ↔ R2",
+    title: "Avalonia UI 11.3 ↔ ASP.NET Core ↔ R2",
     subtitle:
-      "84 MVVM views across 24 practice modules backed by ASP.NET Core Web API, PostgreSQL, and Cloudflare R2.",
+      "~30 service modules and 89 screens backed by ASP.NET Core Web API, Supabase PostgreSQL, and Cloudflare R2.",
     nodes: [
       {
         id: "desktop",
-        label: ".NET 10 Avalonia UI [~95%]",
-        shortLabel: "84 MVVM Views · 24 Modules",
-        detail: "6-stage lifecycle, OTP step-up & QuestPDF export",
+        label: ".NET 10 Avalonia UI 11.3",
+        shortLabel: "89 Screens · Shared MVVM",
+        detail: "Role-adaptive UI, QuestPDF & PDFium preview",
         tone: "blue",
       },
       {
         id: "api",
-        label: "ASP.NET Core Web API [~88%]",
-        shortLabel: "30 Endpoints · JWT + OTP",
-        detail: "RBAC, 30-day soft-delete & immutable activity_logs",
+        label: "ASP.NET Core Web API",
+        shortLabel: "~30 Modules · Generic Base",
+        detail: "30-day soft-delete, branch RBAC & SMTP OTP",
         tone: "violet",
       },
       {
         id: "storage",
-        label: "Supabase PostgreSQL + R2",
-        shortLabel: "11 Tables + R2 / Local Disk",
-        detail: "EF Core Npgsql + AWSSDK.S3 working paper storage",
+        label: "PostgreSQL (Supabase) + R2",
+        shortLabel: "R2 + Local Disk Fallback",
+        detail: "EF Core Npgsql + sequential record codes",
         tone: "emerald",
       },
     ],
     footerNote:
-      "Completed · Production Ready (~92%) — sanitized 1440×900 desktop captures below.",
+      "In Production — Co-built by Shanaka Dilsara & Oshadha Premudith (Nexora Software Solutions).",
   },
   links: {
-    repositoryUrl: undefined,
+    repositoryUrl:
+      "https://github.com/Nexora-Software-Solutions/audit-practice-management-case-study",
     liveDemoUrl: undefined,
-    repositoryStatusNote: "Private / repository link not yet published",
+    repositoryStatusNote: "Private Client Software",
     caseStudyReady: true,
     caseStudyStatusNote: "Explore Case Study",
   },
@@ -132,147 +130,197 @@ export const aatsProject: Project = {
     presentationVariant: "desktop-architecture",
     overview: {
       headline:
-        "Cross-layered multi-branch desktop and REST API platform unifying Audit & Assurance, Tax Filing, and Corporate Secretarial practice workflows (~92% complete).",
+        "A production desktop system running multi-branch audit, tax, and corporate secretarial workflows (~30 service modules · 89 screens).",
       paragraphs: [
-        "Built to centralize operations for multi-branch accounting, audit, tax, and corporate secretarial practices, this Enterprise Audit & Practice Management System pairs a dark-themed .NET 10 Avalonia UI desktop client with a clean-architecture ASP.NET Core Web API and Supabase PostgreSQL backend. It manages 24 specialized engagement workflows across three practice departments (Accounts & Audit, Tax Filing, and Secretarial & Advisory), enforcing department- and branch-scoped Role-Based Access Control (RBAC) alongside role-specific theme variants.",
-        "Sensitive record modifications and workflow stage changes are gated behind an email-delivered 6-digit OTP step-up authorization challenge, while create, update, delete, print, and export events are persisted to a filterable audit trail. Supporting client KYC files and stage-level working papers upload seamlessly to Cloudflare R2 object storage (with automatic local disk fallback) and export as structured PDF statements via QuestPDF.",
+        "Built by Nexora Software Solutions for a private accounting firm, this Windows desktop client and REST API pairs Avalonia UI 11.3 (.NET 10, MVVM) with an ASP.NET Core Web API and Supabase PostgreSQL backend across ~30 service modules and 89 screens. Each user signs in to a workspace shaped by their role (Admin, Audit, Tax, Secretarial, Staff), with branch-scoped data filtering, one-time email code approval for sensitive edits, Cloudflare R2 document storage (with local disk fallback), and client-side QuestPDF reporting.",
+        "Source code belongs to the private client; every name, figure, and record in our visual walkthrough is synthetic.",
       ],
       scopeMetadata: [
-        { label: "Overall Completion", value: "Completed · Production Ready (~92%)" },
-        { label: "Desktop Client (.NET 10)", value: "~95% (84 Views · 24 Modules)" },
-        { label: "Backend & Storage", value: "~88% (30 Endpoints · 11 Tables)" },
-        { label: "Tests & CI", value: "15/15 xUnit · Dual-OS GitHub CI" },
+        {
+          label: "Scope",
+          value: "~30 Service Modules · 89 Screens · Multi-Branch RBAC",
+        },
+        { label: "Status", value: "In Production" },
+        {
+          label: "Team & Role",
+          value:
+            "Co-built by two full-stack developers (Shanaka Dilsara & Oshadha Premudith) sharing end-to-end ownership across PostgreSQL schema design, ASP.NET Core Web API, Avalonia MVVM client, and Cloudflare R2 / SMTP / QuestPDF integrations.",
+        },
+        {
+          label: "Client & Source",
+          value: "Private Client Software · Public Architecture Case Study Repo",
+        },
       ],
     },
     objectives: [
-      "Unify 24 engagement workflows across Accounts & Audit (7 modules), Tax Filing (6 modules), and Secretarial & Advisory (11 modules) inside an 84-view Avalonia MVVM desktop client.",
-      "Enforce department- and branch-scoped RBAC (Admin, Staff, Manager, Audit, Tax, Secretarial) with 30-day soft-delete retention and dynamic role-specific UI themes.",
-      "Gate sensitive record edits and workflow stage transitions behind an expiring email-delivered 6-digit OTP step-up verification challenge.",
-      "Persist immutable activity logs and store KYC / working papers in S3-compatible Cloudflare R2 buckets (with local disk fallback) alongside QuestPDF statement export.",
+      "Unify ~30 service modules and 89 AXAML screens across Audit engagements, Tax filings, and Corporate Secretarial workflows inside one role-adaptive Avalonia UI 11.3 (.NET 10) desktop workspace.",
+      "Eliminate boilerplate across ~30 modules via a shared generic API base controller, thin service-family subclasses, and a consistent 30-day soft-delete retention lifecycle.",
+      "Enforce branch- and role-scoped data isolation alongside one-time email code (OTP) approval for sensitive edits and workspace-wide activity logging.",
+      "Provide graceful storage and email degradation (Cloudflare R2 with local disk fallback, local SMTP skip), sequential human-readable record codes, and client-side QuestPDF + PDFium reporting.",
     ],
     architecture: {
-      heading: "Clean Architecture .NET 10 Desktop, ASP.NET Core API & Hybrid Storage",
+      heading: "Generic Controller API, Shared MVVM Desktop & Hybrid Storage",
       summary:
-        "AATS isolates presentation (84 Avalonia `.axaml` MVVM views) from Clean Architecture API layers (Domain, Application, Infrastructure, API, Server, AppHost), EF Core + PostgreSQL persistence, and S3-compatible Cloudflare R2 document storage with automatic local disk fallback.",
-      flowTitle: "ENGAGEMENT LIFECYCLE, OTP STEP-UP & STORAGE PIPELINE",
+        "The system pairs 89 Avalonia UI 11.3 (.NET 10) MVVM screens built on shared list/search/detail ViewModel base classes with an ASP.NET Core Web API built around a generic base controller across ~30 service modules, Supabase PostgreSQL persistence, and Cloudflare R2 storage with local disk fallback.",
+      flowTitle: "ROLE-ADAPTIVE DESKTOP, GENERIC API & HYBRID STORAGE PIPELINE",
       layers: [
         {
           id: "desktop",
-          layer: "01 · Desktop Client (.NET 10 Avalonia UI) [~95%]",
-          technology: "C# · .NET 10 · Avalonia UI 11 · CommunityToolkit.Mvvm",
+          layer: "01 · Avalonia UI 11.3 Desktop Client (.NET 10)",
+          technology: "C# · .NET 10 · Avalonia UI 11.3 · CommunityToolkit.Mvvm · LiveCharts2",
           responsibility:
-            "Renders 84 MVVM views across 24 practice modules with 6-stage engagement steppers, LiveChartsCore telemetry, SignalR updates, QuestPDF statement compilation, and PdfiumViewer desktop printing.",
-          connectsTo: "Calls 30 ASP.NET Core REST endpoints via typed HTTP services",
+            "Renders 89 AXAML screens using shared list, search/filter, and detail MVVM base classes, adapting navigation, visible modules, and accent themes to the signed-in role while generating client-side QuestPDF + PDFium reports.",
+          connectsTo: "Calls ~30 ASP.NET Core module endpoints via typed HTTP services",
           tone: "blue",
         },
         {
           id: "api",
-          layer: "02 · ASP.NET Core Web API & Auth/OTP [~88%]",
-          technology: "ASP.NET Core (.NET 10) · JWT · BCrypt · SMTP OTP",
+          layer: "02 · ASP.NET Core Web API (~30 Service Modules)",
+          technology: "ASP.NET Core (.NET 10) · Generic Base Controller · JWT + BCrypt + SMTP OTP",
           responsibility:
-            "Coordinates 9 controllers (30 route endpoints), enforces branch-scoped queries and 30-day soft-delete/restore in BaseApiController, issues JWT Bearer sessions, and validates 6-digit SMTP OTP step-up challenges.",
-          connectsTo: "Writes relational state to Supabase PostgreSQL & activity_logs",
+            "Provides list, get, create, update, soft-delete, restore, and permanent delete via a generic API base class with thin Audit, Tax, and Secretarial subclasses, enforcing branch filtering and OTP edit approval.",
+          connectsTo: "Persists domain entities & activity logs in Supabase PostgreSQL",
           tone: "violet",
         },
         {
           id: "db",
-          layer: "03 · Relational Persistence (11 Tables)",
-          technology: "Supabase · PostgreSQL · EF Core 9 · Npgsql",
+          layer: "03 · PostgreSQL (Supabase) & Soft-Delete Lifecycle",
+          technology: "Supabase PostgreSQL · EF Core · 30-Day Retention",
           responsibility:
-            "Stores client profiles, multi-department engagement states, team RBAC assignments, outstanding balances, and immutable `activity_logs` with `IsDeleted` / `DeletedAt` retention.",
-          connectsTo: "Pairs structured engagement records with uploaded document keys",
+            "Stores client profiles, sequential record codes (e.g., AUD-AS 000042), partial payments, cheques, and outstanding balances across entities inheriting a 30-day soft-delete and automated purge lifecycle.",
+          connectsTo: "Links domain records to R2 or local attachment keys",
           tone: "emerald",
         },
         {
           id: "storage",
-          layer: "04 · Cloudflare R2 + Local Fallback",
-          technology: "Cloudflare R2 (`AWSSDK.S3`) · Local Disk Fallback",
+          layer: "04 · Cloudflare R2 + Graceful Local Fallback",
+          technology: "Cloudflare R2 · Local Disk Fallback · Local SMTP Skip",
           responsibility:
-            "Routes client KYC attachments (`BR`, `TIN`, `Form 01`, `Article of Association`) and stage working papers through `UploadController` + `R2StorageService` to R2 or local disk.",
-          connectsTo: "Keeps binary working papers decoupled from relational tables",
+            "Uploads attachments to S3-compatible Cloudflare R2 when configured and falls back seamlessly to local disk otherwise, while SMTP OTP and notification delivery skip cleanly in local environments.",
+          connectsTo: "Keeps workflows operational across production and local setups",
           tone: "neutral",
         },
       ],
       dataFlowSteps: [
-        "Practice user authenticates into the Avalonia desktop client via JWT Bearer session and receives department/branch-scoped sidebar navigation and theme variant.",
-        "Advancing or reversing an engagement stage (`Bookkeep` → `Draft Account` → `Finalize` → `Handover` → `Submit` → `Return`) or editing a sensitive record triggers an expiring 6-digit SMTP OTP challenge (`ExecuteAuthorizedAction` / `AuthController`).",
-        "API verifies the OTP, applies the relational mutation in Supabase PostgreSQL via EF Core, and writes an immutable entry to `activity_logs`.",
-        "Stage working papers and KYC files upload via `UploadController` to Cloudflare R2 (falling back to local disk when offline/unconfigured), while `QuestPDF` compiles engagement PDFs.",
+        "User signs in with JWT + BCrypt credentials; the desktop workspace adapts its navigation, visible modules, and accent theme to their role (Admin, Audit, Tax, Secretarial, Staff) while the API filters queries by branch.",
+        "Each module generates sequential human-readable record codes (e.g., AUD-AS 000042) and tracks partial payments, cheques, and outstanding balances.",
+        "Sensitive record modifications trigger an email-delivered one-time verification code (OTP) before committing changes and recording actions in the workspace activity log.",
+        "Attachments route to Cloudflare R2 (falling back to local disk when unconfigured), and QuestPDF + PDFium compile and preview formatted PDF statements directly on the desktop client.",
       ],
     },
     technologyStack: [
       {
         name: "C# & .NET 10",
         category: "Desktop & API Runtime",
-        role: "Powers both the `net10.0-windows` Avalonia desktop client and the Clean Architecture ASP.NET Core Web API.",
+        role: "Unifies the Windows Avalonia desktop client and the ASP.NET Core Web API backend on .NET 10.",
       },
       {
-        name: "Avalonia UI & CommunityToolkit.Mvvm",
-        category: "Desktop UI (~95% · 84 Views)",
-        role: "Renders 24 practice modules, LiveChartsCore analytics, SignalR live updates, and dynamic role-based theme variants.",
+        name: "Avalonia UI 11.3 & CommunityToolkit.Mvvm",
+        category: "Desktop UI (89 Screens)",
+        role: "Powers 89 AXAML screens with shared list, search/filter, and detail base ViewModels plus role-adaptive themes.",
       },
       {
         name: "ASP.NET Core Web API & EF Core",
-        category: "Backend & Persistence (~88%)",
-        role: "Exposes 30 route endpoints across 9 controllers with AutoMapper, FluentValidation, Swashbuckle Swagger, and Npgsql.",
+        category: "Backend (~30 Service Modules)",
+        role: "Implements a generic controller base class, thin Audit/Tax/Secretarial subclasses, branch-scoped queries, and 30-day soft-delete.",
       },
       {
-        name: "Supabase & PostgreSQL (11 Tables)",
-        category: "Relational Database",
-        role: "Stores engagements, branches, RBAC roles, soft-delete metadata (30-day purge), and `activity_logs`.",
+        name: "PostgreSQL (Supabase)",
+        category: "Relational Persistence",
+        role: "Stores engagements, sequential record codes, payment/cheque ledgers, RBAC assignments, and activity logs.",
       },
       {
-        name: "JWT + BCrypt + SMTP OTP",
-        category: "Auth & Step-Up Security",
-        role: "Provides hashed credentials, JWT sessions, and expiring 6-digit email OTP verification before sensitive record edits.",
+        name: "QuestPDF, PDFium & LiveCharts2",
+        category: "Client Reporting & Analytics",
+        role: "Generates formatted PDF statements and previews directly on the desktop client alongside practice-wide LiveCharts2 telemetry.",
       },
       {
-        name: "Cloudflare R2, QuestPDF & xUnit",
-        category: "Storage, Reports & CI",
-        role: "Handles S3-compatible document storage with local fallback, QuestPDF/PdfiumViewer reporting, and 15/15 passing xUnit tests on dual-OS GitHub Actions CI.",
+        name: "Cloudflare R2, JWT + BCrypt + SMTP OTP & xUnit/Moq",
+        category: "Storage, Security & Testing",
+        role: "Handles R2 attachments with local disk fallback, OTP edit approval, and automated xUnit & Moq verification.",
       },
     ],
     coreImplementation: {
-      heading: "Core Implemented Practice Modules & Security Architecture",
+      heading: "Eight Core Engineering Highlights",
       areas: [
         {
-          id: "lifecycle-pipeline",
-          title: "6-Stage Engagement Lifecycle Pipeline (24 Modules)",
+          id: "generic-controller",
+          title: "1. Generic Controller Pattern Across ~30 Modules",
           summary:
-            "Sequential workflow stepper across Accounts & Audit (7), Tax Filing (6), and Secretarial & Advisory (11) modules.",
+            "Shared generic API base class eliminates duplicated CRUD and lifecycle endpoints across ~30 service modules.",
           details: [
-            "Guides engagements sequentially through `Bookkeep` → `Draft Account` → `Finalize` → `Handover` → `Submit` → `Return`.",
-            "Pairs each stage transition with contextual document upload dropzones and confirmation dialogs (`DetailViewModelBase`).",
+            "Provides list, get, create, update, soft-delete, restore, and permanent delete out of the box.",
+            "Thin service-family subclasses (Audit, Tax, Secretarial) only define category metadata and record-code prefixes.",
           ],
         },
         {
-          id: "otp-stepup",
-          title: "OTP Step-Up Verification & Immutable Activity Trail",
+          id: "soft-delete-lifecycle",
+          title: "2. Consistent 30-Day Soft-Delete Lifecycle",
           summary:
-            "Expiring 6-digit email OTP verification (`ExecuteAuthorizedAction` / `AuthController`) paired with server-persisted `activity_logs`.",
+            "Every domain entity inherits a shared base type with soft deletion, one-click restoration, and automated purging.",
           details: [
-            "Gates sensitive record modifications and backward workflow transitions behind an asynchronous SMTP OTP challenge.",
-            "Logs `Create`, `Update`, `Delete`, `Print`, and `Export` events into a paginated desktop viewer filterable by Action, Module, Branch, search query, and Date Range.",
+            "Supports safe recovery from accidental deletions across all ~30 modules via one-click restore.",
+            "Automatically purges soft-deleted records after a 30-day retention window.",
           ],
         },
         {
-          id: "multi-branch-rbac",
-          title: "Multi-Branch & Department-Scoped RBAC",
+          id: "branch-role-isolation",
+          title: "3. Branch- & Role-Scoped Data Isolation",
           summary:
-            "Role-scoped navigation, branch query filtering, and 30-day soft-delete/restore in `BaseApiController`.",
+            "Role-adaptive Avalonia workspace paired with server-side branch filtering in the shared API base.",
           details: [
-            "Supports `Admin`, `Staff`, `Manager`, `Audit`, `Tax`, and `Secretarial` roles with department-filtered modules and role theme variants.",
-            "Enforces server-side branch scoping and recoverable 30-day soft-delete retention.",
+            "Navigation, visible modules, and accent theme variants adapt dynamically to Admin, Audit, Tax, Secretarial, or Staff roles.",
+            "Shared API base filters client and team queries so Staff accounts see only their assigned branch.",
           ],
         },
         {
-          id: "r2-questpdf",
-          title: "Cloudflare R2 Storage Fallback & QuestPDF Reporting",
+          id: "graceful-degradation",
+          title: "4. Graceful Storage & Email Degradation",
           summary:
-            "Multipart KYC/working-paper uploads (`UploadController` + `R2StorageService`) and `QuestPDF` / `PdfiumViewer` output.",
+            "Seamless fallback behavior keeps local development and air-gapped environments running without external dependencies.",
           details: [
-            "Organizes client KYC documents (`BR`, `TIN`, `Form 01`, `Article of Association`) and stage files in Cloudflare R2 with automatic local disk fallback.",
-            "Compiles engagement statements via `RecordReportDocument` (`QuestPDF`) with direct desktop printing (`PdfiumViewer`).",
+            "Attachments upload to S3-compatible Cloudflare R2 when configured and fall back seamlessly to local disk otherwise.",
+            "SMTP OTP and email notifications skip cleanly in local environments.",
+          ],
+        },
+        {
+          id: "otp-activity-log",
+          title: "5. One-Time Code (OTP) Edit Approval & Activity Log",
+          summary:
+            "Sensitive record modifications require an email-delivered one-time verification code before execution.",
+          details: [
+            "Gates sensitive edits behind an email-delivered OTP approval challenge.",
+            "Tracks actions and notifications across the workspace in a filterable activity log.",
+          ],
+        },
+        {
+          id: "sequential-codes",
+          title: "6. Sequential Human-Readable Record Codes",
+          summary:
+            "Module-scoped sequential identifiers paired with financial payment and balance tracking.",
+          details: [
+            "Generates human-readable sequential identifiers per module (e.g., AUD-AS 000042).",
+            "Tracks partial payments, cheques, and outstanding balances per client.",
+          ],
+        },
+        {
+          id: "questpdf-pdfium",
+          title: "7. Client-Side QuestPDF Reporting & PDFium Preview",
+          summary:
+            "Generates formatted PDF statements directly on the desktop client with zero server reporting load.",
+          details: [
+            "Produces formatted PDF statements for any client, engagement, or tax filing via QuestPDF.",
+            "Provides instant in-app PDF preview and printing via PDFium.",
+          ],
+        },
+        {
+          id: "shared-viewmodels",
+          title: "8. Shared Base ViewModels Across 89 Screens",
+          summary:
+            "Reusable MVVM base classes keep 89 AXAML screens consistent, predictable, and maintainable.",
+          details: [
+            "Built on CommunityToolkit.Mvvm reusable list, search/filter, and detail ViewModel base classes.",
+            "Ensures uniform keyboard navigation, loading states, and validation across all 89 screens.",
           ],
         },
       ],
@@ -282,76 +330,76 @@ export const aatsProject: Project = {
       items: [
         {
           challenge:
-            "Preventing thick-client credential exposure while integrating Supabase PostgreSQL and Cloudflare R2.",
+            "Scaling ~30 service modules and 89 desktop screens without duplicating CRUD, soft-delete, or branch-filtering logic.",
           decision:
-            "Route all database persistence and R2 uploads exclusively through the ASP.NET Core Web API rather than embedding storage keys in the Avalonia client.",
+            "Standardize on a generic API base controller with thin Audit/Tax/Secretarial subclasses and shared CommunityToolkit.Mvvm base ViewModels.",
           rationale:
-            "Centralizes authorization, OTP validation, and `activity_logs` recording in one server boundary.",
+            "Keeps behavior uniform across all ~30 modules and 89 screens while making new modules fast to add and maintain.",
         },
         {
           challenge:
-            "Adding step-up accountability to high-impact audit record edits without blocking routine read workflows.",
+            "Protecting sensitive client records from unauthorized edits while preserving smooth day-to-day practice workflows.",
           decision:
-            "Require a 5-minute expiring 6-digit email OTP (`ExecuteAuthorizedAction`) specifically for sensitive edits and stage changes.",
+            "Gate sensitive record modifications behind an email-delivered one-time code (OTP) approval challenge and record workspace actions in the activity log.",
           rationale:
-            "Balances everyday practice speed with verifiable human-in-the-loop authorization on critical mutations.",
+            "Adds verifiable accountability on high-impact changes without slowing down routine read and navigation flows.",
         },
         {
           challenge:
-            "Maintaining document upload availability when cloud object storage is unreachable or running in local test environments.",
+            "Keeping attachments and PDF reporting reliable across both cloud production and local development environments.",
           decision:
-            "Implement automatic local disk fallback inside `R2StorageService` behind the unified `UploadController` contract.",
+            "Implement Cloudflare R2 with automatic local disk fallback, local SMTP skip, and client-side QuestPDF + PDFium report generation.",
           rationale:
-            "Keeps working-paper attachments functional across both cloud production and air-gapped/local verification runs.",
+            "Eliminates server reporting bottlenecks and prevents external service configuration from blocking local testing.",
         },
       ],
     },
     scopeMaturity: {
-      tocLabel: "Completion (~92%)",
-      eyebrow: "COMPLETION BREAKDOWN (~92% OVERALL)",
-      heading: "Production-Ready Scope (~92%) vs. Optional Phase-2 Hardening (~8%)",
-      implementedTitle: "COMPLETED & PRODUCTION READY (~92%)",
-      futureTitle: "OPTIONAL PHASE-2 HARDENING (~8%)",
+      tocLabel: "Production Scope",
+      eyebrow: "PRODUCTION SCOPE & TEAM OWNERSHIP",
+      heading: "In Production (~30 Modules · 89 Screens) vs. Synthetic Public Case Study",
+      implementedTitle: "IN PRODUCTION (PRIVATE CLIENT SOFTWARE)",
+      futureTitle: "PUBLIC CASE STUDY REPOSITORY",
       futureTone: "blue",
       implemented: [
-        "Avalonia Desktop UI (~95%): 84 MVVM views across 24 Audit, Tax & Secretarial modules with 6-stage lifecycle, LiveCharts & QuestPDF/PdfiumViewer",
-        "ASP.NET Core Web API (~88%): 9 controllers (30 endpoints), Clean Architecture layers, 11-table PostgreSQL schema & 30-day soft-delete/restore",
-        "Security & Auditing: JWT + BCrypt auth, 6-digit SMTP OTP step-up verification, multi-branch RBAC & filterable immutable activity_logs",
-        "Storage & Verification: Cloudflare R2 (`AWSSDK.S3`) with local fallback, 15/15 xUnit tests passing & dual-OS GitHub Actions CI",
+        "~30 service modules across Audit, Tax, and Corporate Secretarial practices backed by a generic ASP.NET Core base controller",
+        "89 Avalonia UI 11.3 (.NET 10) AXAML screens powered by shared CommunityToolkit.Mvvm list, search/filter, and detail base classes",
+        "Role-adaptive workspace (Admin, Audit, Tax, Secretarial, Staff) with branch-scoped data isolation and 30-day soft-delete retention",
+        "One-time email code (OTP) edit approval, Cloudflare R2 with local disk fallback, QuestPDF + PDFium reporting, and xUnit & Moq tests",
       ],
       futureImprovements: [
-        "Consistent ASP.NET Core `[Authorize]` and role-policy attributes across all resource controllers",
-        "Persistent Redis/PostgreSQL OTP challenge store with rate limiting and hardened response handling",
-        "Versioned EF Core migrations, package advisory updates, and Avalonia headless UI/E2E tests",
+        "Source code belongs to the private accounting firm client and remains closed-source",
+        "Public architecture & engineering-decisions documentation available on GitHub (Nexora-Software-Solutions/audit-practice-management-case-study)",
+        "Every client name, figure, and record shown in screenshots is synthetic",
       ],
     },
     workflowSchematic: {
-      label: "Desktop Engagement Lifecycle, OTP Step-Up & R2 Pipeline",
-      tag: "AUDIT FLOW",
+      label: "Role-Adaptive Desktop, Generic API & Hybrid Storage Pipeline",
+      tag: "IN PRODUCTION",
       stages: [
         {
           step: "01",
-          title: "Branch & Role Login",
-          desc: "JWT session loads department-scoped views across 24 modules",
+          title: "Role-Adaptive Login",
+          desc: "JWT + BCrypt session shapes modules & theme to role and branch",
         },
         {
           step: "02",
-          title: "6-Stage Stepper",
-          desc: "Sequential lifecycle with contextual working paper uploads",
+          title: "Generic API & Codes",
+          desc: "~30 modules generate sequential codes & enforce 30-day soft-delete",
         },
         {
           step: "03",
-          title: "6-Digit OTP Guard",
-          desc: "Email step-up challenge authorizes edits & logs activity",
+          title: "OTP Edit Approval",
+          desc: "Sensitive edits require email OTP verification & log workspace activity",
         },
         {
           step: "04",
-          title: "R2 + QuestPDF",
-          desc: "Cloudflare R2 / local disk storage & PDF statement export",
+          title: "R2 & QuestPDF",
+          desc: "Cloudflare R2 (local fallback) + client-side QuestPDF & PDFium",
         },
       ],
     },
     visualsNote:
-      "All four 1440×900 captures below were taken directly from the running Avalonia Desktop UI in a sanitized demo state (zero private client branding, personal contact details, or live credentials), showcasing the Executive Dashboard, 6-Stage Audit Workflow, Immutable Activity Logs, and Team RBAC Directory.",
+      "All four 1440×900 captures below were taken from the Avalonia UI 11.3 desktop client using synthetic data (source code belongs to the private client; zero real client names, figures, or credentials appear anywhere).",
   },
 };

@@ -757,22 +757,53 @@ export function CaseStudyRenderer({
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5">
-          <FolderGit2 className="h-5 w-5 shrink-0 text-[#DCE4EE]" aria-hidden="true" />
-          {project.links.repositoryUrl ? (
-            <a
-              href={project.links.repositoryUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="font-mono text-sm text-[#F2F4F8] underline decoration-[#DCE4EE]/50 underline-offset-4 hover:text-[#DCE4EE]"
-            >
-              {project.links.repositoryUrl}
-            </a>
-          ) : (
-            <p className="font-mono text-xs text-[#A4ACB8] sm:text-sm">
-              {project.links.repositoryStatusNote}
-            </p>
-          )}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5">
+          <div className="flex flex-wrap items-center gap-3">
+            <FolderGit2 className="h-5 w-5 shrink-0 text-[#DCE4EE]" aria-hidden="true" />
+            {project.links.repositoryUrl ? (
+              <div className="flex flex-wrap items-center gap-3">
+                {project.slug === "aats" ? (
+                  <span className="rounded-md border border-[rgba(220,228,238,0.14)] bg-[#0C0C0E] px-2.5 py-1 font-mono text-xs text-[#8E9BAE]">
+                    {project.links.repositoryStatusNote}
+                  </span>
+                ) : null}
+                <a
+                  href={project.links.repositoryUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="font-mono text-sm text-[#F2F4F8] underline decoration-[#DCE4EE]/50 underline-offset-4 hover:text-[#DCE4EE]"
+                >
+                  {project.slug === "aats"
+                    ? "View Architecture & Case Study Repo ↗"
+                    : project.links.repositoryUrl}
+                </a>
+              </div>
+            ) : (
+              <p className="font-mono text-xs text-[#A4ACB8] sm:text-sm">
+                {project.links.repositoryStatusNote}
+              </p>
+            )}
+          </div>
+          {project.slug === "aats" && project.links.repositoryUrl ? (
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#8E9BAE]">
+              <a
+                href={`${project.links.repositoryUrl}/blob/main/docs/architecture.md`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="underline decoration-[rgba(220,228,238,0.25)] underline-offset-4 hover:text-[#DCE4EE]"
+              >
+                architecture.md
+              </a>
+              <a
+                href={`${project.links.repositoryUrl}/blob/main/docs/engineering-decisions.md`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="underline decoration-[rgba(220,228,238,0.25)] underline-offset-4 hover:text-[#DCE4EE]"
+              >
+                engineering-decisions.md
+              </a>
+            </div>
+          ) : null}
         </div>
       </section>
     </div>

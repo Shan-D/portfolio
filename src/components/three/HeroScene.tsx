@@ -89,7 +89,7 @@ export default function HeroScene({ active, onContextLost }: HeroSceneProps) {
       </Canvas>
       <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[11px] text-[#8E9BAE]">
         <span>ARCH.LATTICE // INTERACTIVE</span>
-        <span>01 — 04</span>
+        <span>01 — 05</span>
       </div>
     </div>
   );

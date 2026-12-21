@@ -1,4 +1,4 @@
-export type ProjectNumber = "01" | "02" | "03" | "04";
+export type ProjectNumber = "01" | "02" | "03" | "04" | "05";
 
 export type ProjectStatusKey =
   | "completed"

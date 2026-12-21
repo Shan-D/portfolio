@@ -55,6 +55,7 @@ const domainCategoryLabels: Record<Project["projectNumber"], string> = {
   "02": "Full-Stack Ledger",
   "03": "Quantitative AI",
   "04": "Offline PWA",
+  "05": "Multi-Tenant SaaS",
 };
 
 function ProjectDomainPill({ project }: { project: Project }) {
@@ -300,6 +301,7 @@ export function ProjectsSection() {
   const pairLeft = projects[1];
   const pairRight = projects[2];
   const spotlight = projects[3];
+  const fifth = projects[4];
 
   return (
     <section
@@ -311,7 +313,7 @@ export function ProjectsSection() {
           index="01"
           eyebrow="SELECTED PROJECTS"
           title="Engineered Systems & Applications"
-          description="Four practical software projects spanning desktop engineering, full-stack inventory management, financial analytics simulation, and offline progressive web applications."
+          description="Five practical software projects spanning desktop engineering, full-stack inventory management, financial analytics simulation, offline progressive web applications, and multi-tenant SaaS."
         />
 
         <div className="space-y-8">
@@ -323,6 +325,8 @@ export function ProjectsSection() {
           </div>
 
           {spotlight ? <UtilitySpotlightCard project={spotlight} /> : null}
+
+          {fifth ? <FlagshipProjectCard project={fifth} /> : null}
         </div>
       </Container>
     </section>

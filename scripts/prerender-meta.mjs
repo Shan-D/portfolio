@@ -12,6 +12,7 @@ const projectFiles = [
   "supply-management.ts",
   "tradex.ts",
   "vat-invoice-generator.ts",
+  "restaurant-os.ts",
 ];
 
 function escapeHtml(value) {

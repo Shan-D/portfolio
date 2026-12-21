@@ -308,7 +308,7 @@ export function ProjectDetailPage() {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="font-mono text-xs text-[#8E9BAE]">
-                      PORTFOLIO PROJECTS (01 — 04)
+                      PORTFOLIO PROJECTS (01 — 05)
                     </p>
                     <h2 className="mt-1 font-display text-xl font-semibold text-[#F2F4F8]">
                       Explore Other Projects
@@ -323,7 +323,7 @@ export function ProjectDetailPage() {
                   </Link>
                 </div>
 
-                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                   {projects.map((item) => {
                     const isCurrent = item.slug === project.slug;
                     if (isCurrent) {

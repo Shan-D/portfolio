@@ -240,41 +240,81 @@ export function ProjectDetailPage() {
                   {project.shortDescription}
                 </p>
 
-                {project.slug === "aats" && project.links.repositoryUrl ? (
+                {(project.slug === "aats" && project.links.repositoryUrl) ||
+                project.links.liveDemoUrl ? (
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#0C0C0E] px-3.5 py-2 font-mono text-xs text-[#8E9BAE]">
-                      <Lock className="h-3.5 w-3.5 text-[#DCE4EE]" aria-hidden="true" />
-                      <span>{project.links.repositoryStatusNote}</span>
-                    </span>
-                    <a
-                      href={project.links.repositoryUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      data-cursor="magnetic"
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#DCE4EE] px-4 py-2 text-xs font-semibold text-[#050506] transition-colors hover:bg-[#EFF4FA]"
-                    >
-                      <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>View Architecture &amp; Case Study Repo</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                    <a
-                      href={`${project.links.repositoryUrl}/blob/main/docs/architecture.md`}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#131316] px-3.5 py-2 font-mono text-xs text-[#A4ACB8] transition-colors hover:border-[#DCE4EE]/40 hover:text-[#F2F4F8]"
-                    >
-                      <FileText className="h-3.5 w-3.5 text-[#DCE4EE]" aria-hidden="true" />
-                      <span>architecture.md</span>
-                    </a>
-                    <a
-                      href={`${project.links.repositoryUrl}/blob/main/docs/engineering-decisions.md`}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#131316] px-3.5 py-2 font-mono text-xs text-[#A4ACB8] transition-colors hover:border-[#DCE4EE]/40 hover:text-[#F2F4F8]"
-                    >
-                      <FileText className="h-3.5 w-3.5 text-[#DCE4EE]" aria-hidden="true" />
-                      <span>engineering-decisions.md</span>
-                    </a>
+                    {project.slug === "aats" && project.links.repositoryUrl ? (
+                      <>
+                        <span className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#0C0C0E] px-3.5 py-2 font-mono text-xs text-[#8E9BAE]">
+                          <Lock className="h-3.5 w-3.5 text-[#DCE4EE]" aria-hidden="true" />
+                          <span>{project.links.repositoryStatusNote}</span>
+                        </span>
+                        <a
+                          href={project.links.repositoryUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          data-cursor="magnetic"
+                          className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#DCE4EE] px-4 py-2 text-xs font-semibold text-[#050506] transition-colors hover:bg-[#EFF4FA]"
+                        >
+                          <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>View Architecture &amp; Case Study Repo</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                        <a
+                          href={`${project.links.repositoryUrl}/blob/main/docs/architecture.md`}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#131316] px-3.5 py-2 font-mono text-xs text-[#A4ACB8] transition-colors hover:border-[#DCE4EE]/40 hover:text-[#F2F4F8]"
+                        >
+                          <FileText className="h-3.5 w-3.5 text-[#DCE4EE]" aria-hidden="true" />
+                          <span>architecture.md</span>
+                        </a>
+                        <a
+                          href={`${project.links.repositoryUrl}/blob/main/docs/engineering-decisions.md`}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#131316] px-3.5 py-2 font-mono text-xs text-[#A4ACB8] transition-colors hover:border-[#DCE4EE]/40 hover:text-[#F2F4F8]"
+                        >
+                          <FileText className="h-3.5 w-3.5 text-[#DCE4EE]" aria-hidden="true" />
+                          <span>engineering-decisions.md</span>
+                        </a>
+                      </>
+                    ) : null}
+                    {project.links.liveDemoUrl ? (
+                      <a
+                        href={project.links.liveDemoUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        data-cursor="magnetic"
+                        className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#DCE4EE] px-4 py-2 text-xs font-semibold text-[#050506] transition-colors hover:bg-[#EFF4FA]"
+                      >
+                        <span>{project.links.liveDemoStatusNote ?? "Live Demo"}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    {project.links.apiHealthUrl ? (
+                      <a
+                        href={project.links.apiHealthUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[rgba(220,228,238,0.16)] bg-[#131316] px-3.5 py-2 font-mono text-xs text-[#DCE4EE] transition-colors hover:border-[#DCE4EE]/40 hover:bg-[#1A1A1F]"
+                      >
+                        <span>API Health</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    {project.slug !== "aats" && project.links.repositoryUrl ? (
+                      <a
+                        href={project.links.repositoryUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[rgba(220,228,238,0.16)] bg-[#131316] px-3.5 py-2 font-mono text-xs text-[#A4ACB8] transition-colors hover:border-[#DCE4EE]/40 hover:text-[#F2F4F8]"
+                      >
+                        <FolderGit2 className="h-3.5 w-3.5 text-[#DCE4EE]" aria-hidden="true" />
+                        <span>Repository</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
                   </div>
                 ) : null}
               </Container>

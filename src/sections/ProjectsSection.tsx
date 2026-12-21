@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, FolderGit2, Info } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, FolderGit2, Info } from "lucide-react";
 import { Link } from "react-router";
 import { projects } from "../data/projects";
 import type { Project } from "../types/portfolio";
@@ -29,6 +29,18 @@ function ProjectActionMeta({ project }: { project: Project }) {
           <span>{project.links.caseStudyStatusNote}</span>
         </span>
       )}
+
+      {project.links.liveDemoUrl ? (
+        <a
+          href={project.links.liveDemoUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[rgba(220,228,238,0.2)] bg-[#0C0C0E] px-4 py-2.5 font-mono text-xs text-[#DCE4EE] transition-colors hover:border-[#DCE4EE]/50 hover:bg-[#1A1A1F]"
+        >
+          <span>{project.links.liveDemoStatusNote ?? "Live Demo"}</span>
+          <ArrowUpRight className="h-3.5 w-3.5 text-[#DCE4EE]" aria-hidden="true" />
+        </a>
+      ) : null}
 
       {project.links.repositoryUrl ? (
         <a

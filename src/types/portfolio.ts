@@ -38,6 +38,7 @@ export interface ProjectStatus {
 export interface ProjectLinks {
   repositoryUrl?: string;
   liveDemoUrl?: string;
+  apiHealthUrl?: string;
   repositoryStatusNote: string;
   liveDemoStatusNote?: string;
   caseStudyReady: boolean;

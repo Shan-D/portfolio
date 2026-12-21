@@ -784,6 +784,30 @@ export function CaseStudyRenderer({
               </p>
             )}
           </div>
+          {project.links.liveDemoUrl || project.links.apiHealthUrl ? (
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+              {project.links.liveDemoUrl ? (
+                <a
+                  href={project.links.liveDemoUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="underline decoration-[rgba(220,228,238,0.35)] underline-offset-4 text-[#DCE4EE] hover:text-[#EFF4FA]"
+                >
+                  {project.links.liveDemoStatusNote ?? "Live Demo"} ↗
+                </a>
+              ) : null}
+              {project.links.apiHealthUrl ? (
+                <a
+                  href={project.links.apiHealthUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="underline decoration-[rgba(220,228,238,0.25)] underline-offset-4 text-[#8E9BAE] hover:text-[#DCE4EE]"
+                >
+                  API Health ↗
+                </a>
+              ) : null}
+            </div>
+          ) : null}
           {project.slug === "aats" && project.links.repositoryUrl ? (
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#8E9BAE]">
               <a

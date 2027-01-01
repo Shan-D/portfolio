@@ -234,7 +234,6 @@ export function ProjectDetailPage() {
 
                 <h1
                   key={project.slug}
-                  data-decode-immediate
                   className="mt-5 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#F2F4F8]"
                 >
                   {project.name}

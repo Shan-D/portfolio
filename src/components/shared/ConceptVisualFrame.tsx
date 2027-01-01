@@ -9,6 +9,8 @@ interface ConceptVisualFrameProps {
   conceptVisual: ProjectConceptVisual;
   layout?: "vertical" | "horizontal";
   variant?: "preview" | "detailed";
+  constrainAspect?: boolean;
+  softenBrightUi?: boolean;
 }
 
 const nodeToneClasses: Record<
@@ -29,21 +31,39 @@ export function ConceptVisualFrame({
   conceptVisual,
   layout = "vertical",
   variant = "preview",
+  constrainAspect = false,
+  softenBrightUi = false,
 }: ConceptVisualFrameProps) {
   if (screenshot) {
     return (
-      <figure className="relative overflow-hidden rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#0C0C0E]">
-        <img
-          src={screenshot.src}
-          alt={screenshot.alt}
-          width={screenshot.width}
-          height={screenshot.height}
-          loading="lazy"
-          decoding="async"
-          className="h-auto w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.02]"
-        />
+      <figure
+        className={cn(
+          "relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0C0C0E]",
+          softenBrightUi && "ring-1 ring-white/10"
+        )}
+      >
+        <div
+          className={cn(
+            "w-full overflow-hidden",
+            constrainAspect && "aspect-[16/10] rounded-lg"
+          )}
+        >
+          <img
+            src={screenshot.src}
+            alt={screenshot.alt}
+            width={screenshot.width}
+            height={screenshot.height}
+            loading="lazy"
+            decoding="async"
+            className={cn(
+              "w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.02]",
+              constrainAspect ? "h-full object-top" : "h-auto",
+              softenBrightUi && "brightness-[0.94] contrast-[0.98]"
+            )}
+          />
+        </div>
         {screenshot.caption ? (
-          <figcaption className="border-t border-[rgba(220,228,238,0.09)] px-4 py-2.5 font-mono text-xs text-[#8E9BAE]">
+          <figcaption className="border-t border-white/[0.08] px-4 py-2.5 font-mono text-xs text-[#8E9BAE]">
             {screenshot.caption}
           </figcaption>
         ) : null}

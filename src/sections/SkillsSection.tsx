@@ -74,7 +74,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="border-b border-[rgba(220,228,238,0.09)] py-16 sm:py-24 lg:py-28"
+      className="border-b border-white/[0.08] py-24"
     >
       <Container>
         <SectionHeader
@@ -84,11 +84,11 @@ export function SkillsSection() {
           description="Organized across seven core domains—only technologies actively applied in software systems, applications, and interactive environments."
         />
 
-        <div data-reveal-block className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        <div data-reveal-block className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
           <div
             role="tablist"
             aria-label="Technical skill categories"
-            className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-4 lg:flex lg:flex-col"
+            className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-4 lg:flex lg:h-full lg:flex-col lg:justify-between"
           >
             {skillCategories.map((category, index) => {
               const Icon = categoryIcons[category.iconKey];
@@ -140,7 +140,7 @@ export function SkillsSection() {
             id={`skill-panel-${activeCategory.id}`}
             aria-labelledby={`skill-tab-${activeCategory.id}`}
             tabIndex={0}
-            className="rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-8 lg:col-span-8"
+            className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#131316] p-5 sm:p-8 lg:col-span-8"
           >
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[rgba(220,228,238,0.09)] pb-5">
               <div className="flex items-start gap-3.5">
@@ -162,7 +162,7 @@ export function SkillsSection() {
               {activeCategory.items.map((item) => (
                 <li
                   key={item.name}
-                  className="card-hover-zoom flex flex-col justify-between gap-3 rounded-xl border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E] p-4"
+                  className="card-hover-zoom flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0C0C0E] p-4"
                 >
                   <span className="font-mono text-sm font-medium text-[#F2F4F8]">
                     {item.name}

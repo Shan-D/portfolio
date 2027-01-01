@@ -205,7 +205,7 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative overflow-hidden border-b border-[rgba(220,228,238,0.09)] hero-atmosphere"
     >
-      <Container className="py-12 sm:py-20 lg:py-24">
+      <Container className="py-20 sm:py-24">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <div

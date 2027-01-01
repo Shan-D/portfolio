@@ -10,7 +10,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="border-b border-[rgba(220,228,238,0.09)] bg-[#0C0C0E]/70 py-16 sm:py-24 lg:py-28"
+      className="border-b border-white/[0.08] bg-[#0C0C0E]/70 py-24"
     >
       <Container>
         <SectionHeader
@@ -50,7 +50,7 @@ export function AboutSection() {
                 <div
                   key={pillar.title}
                   data-reveal-block
-                  className="surface-glow card-hover-zoom rounded-xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-6"
+                  className="surface-glow card-hover-zoom rounded-xl border border-white/[0.08] bg-[#131316] p-5 sm:p-6"
                 >
                   <div className="flex items-start gap-4">
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[rgba(220,228,238,0.14)] bg-[#1A1A1F] text-[#DCE4EE]">

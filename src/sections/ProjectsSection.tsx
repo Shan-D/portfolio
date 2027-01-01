@@ -2,15 +2,27 @@ import { ArrowRight, ArrowUpRight, Clock, FolderGit2, Info } from "lucide-react"
 import { Link } from "react-router";
 import { projects } from "../data/projects";
 import type { Project } from "../types/portfolio";
+import { cn } from "../lib/cn";
 import { Container } from "../components/layout/Container";
 import { SectionHeader } from "../components/shared/SectionHeader";
 import { StatusBadge } from "../components/shared/StatusBadge";
 import { TechTag } from "../components/shared/TechTag";
 import { ConceptVisualFrame } from "../components/shared/ConceptVisualFrame";
 
-function ProjectActionMeta({ project }: { project: Project }) {
+function ProjectActionMeta({
+  project,
+  alignBottom = false,
+}: {
+  project: Project;
+  alignBottom?: boolean;
+}) {
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[rgba(220,228,238,0.09)] pt-5">
+    <div
+      className={cn(
+        "flex flex-wrap items-center gap-4 border-t border-white/[0.08] pt-5",
+        alignBottom ? "mt-auto pt-6" : "mt-6"
+      )}
+    >
       {project.links.caseStudyReady ? (
         <Link
           to={`/projects/${project.slug}`}
@@ -96,7 +108,7 @@ function FlagshipProjectCard({ project }: { project: Project }) {
     <article
       id={`project-${project.slug}`}
       data-reveal-block
-      className="surface-glow card-hover-zoom group rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-8 lg:p-10"
+      className="surface-glow card-hover-zoom group rounded-2xl border border-white/[0.08] bg-[#131316] p-5 sm:p-8 lg:p-10"
     >
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
@@ -148,6 +160,7 @@ function FlagshipProjectCard({ project }: { project: Project }) {
             projectNumber={project.projectNumber}
             screenshot={project.screenshot}
             conceptVisual={project.conceptVisual}
+            softenBrightUi={project.slug === "restaurant-os"}
             variant="preview"
           />
         </div>
@@ -163,7 +176,7 @@ function CompactEditorialProjectCard({ project }: { project: Project }) {
     <article
       id={`project-${project.slug}`}
       data-reveal-block
-      className="surface-glow card-hover-zoom group flex flex-col rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-8"
+      className="surface-glow card-hover-zoom group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#131316] p-5 sm:p-8"
     >
       <ProjectCategoryHeader project={project} />
 
@@ -213,24 +226,25 @@ function CompactEditorialProjectCard({ project }: { project: Project }) {
           projectNumber={project.projectNumber}
           screenshot={project.screenshot}
           conceptVisual={project.conceptVisual}
+          softenBrightUi={project.slug === "supply-management-system"}
           variant="preview"
         />
       </div>
 
       {project.disclaimer ? (
-        <p className="mt-4 flex items-start gap-2 rounded-lg border border-[rgba(220,228,238,0.09)] bg-[#0C0C0E]/80 p-3 text-xs leading-relaxed text-[#8E9BAE]">
+        <p className="mt-4 flex items-start gap-2 rounded-lg border border-white/[0.08] bg-[#0C0C0E]/80 p-3 text-xs leading-relaxed text-[#8E9BAE]">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8E9BAE]" aria-hidden="true" />
           <span>{project.disclaimer}</span>
         </p>
       ) : null}
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mb-6 mt-5 flex flex-wrap gap-2">
         {project.technologies.map((tech) => (
           <TechTag key={tech} label={tech} />
         ))}
       </div>
 
-      <ProjectActionMeta project={project} />
+      <ProjectActionMeta project={project} alignBottom />
     </article>
   );
 }
@@ -240,7 +254,7 @@ function UtilitySpotlightCard({ project }: { project: Project }) {
     <article
       id={`project-${project.slug}`}
       data-reveal-block
-      className="surface-glow card-hover-zoom group rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#131316] p-5 sm:p-8 lg:p-10"
+      className="surface-glow card-hover-zoom group rounded-2xl border border-white/[0.08] bg-[#131316] p-5 sm:p-8 lg:p-10"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <ProjectCategoryHeader project={project} />
@@ -286,6 +300,8 @@ function UtilitySpotlightCard({ project }: { project: Project }) {
           screenshot={project.screenshot}
           conceptVisual={project.conceptVisual}
           layout="horizontal"
+          constrainAspect={project.slug === "vat-fuel-tax-invoice-generator"}
+          softenBrightUi={project.slug === "vat-fuel-tax-invoice-generator"}
           variant="preview"
         />
       </div>
@@ -318,7 +334,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-[rgba(220,228,238,0.09)] py-16 sm:py-24 lg:py-28"
+      className="border-b border-white/[0.08] py-24"
     >
       <Container>
         <SectionHeader
@@ -331,7 +347,7 @@ export function ProjectsSection() {
         <div className="space-y-8">
           {flagship ? <FlagshipProjectCard project={flagship} /> : null}
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
             {pairLeft ? <CompactEditorialProjectCard project={pairLeft} /> : null}
             {pairRight ? <CompactEditorialProjectCard project={pairRight} /> : null}
           </div>

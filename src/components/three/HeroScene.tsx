@@ -72,7 +72,7 @@ export default function HeroScene({ active, onContextLost }: HeroSceneProps) {
   return (
     <div
       aria-hidden="true"
-      className="relative h-[280px] w-full overflow-hidden rounded-2xl border border-[rgba(220,228,238,0.12)] bg-[#0C0C0E]/90 architectural-grid-bg sm:h-[340px] lg:h-[420px]"
+      className="relative h-[280px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0C0C0E]/90 architectural-grid-bg sm:h-[320px] lg:h-[380px]"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(220,228,238,0.14),rgba(142,155,174,0.07)_45%,transparent_75%)]" />
       <Canvas

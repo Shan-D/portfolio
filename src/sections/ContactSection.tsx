@@ -49,7 +49,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 lg:py-28">
+    <section id="contact" className="py-24">
       <Container>
         <SectionHeader
           index="04"
@@ -68,7 +68,7 @@ export function ContactSection() {
                 <div
                   key={slot.id}
                   data-reveal-block
-                  className="surface-glow card-hover-zoom flex min-h-[118px] flex-col justify-between gap-4 rounded-2xl border border-[rgba(220,228,238,0.14)] bg-[#131316] p-5 sm:p-6"
+                  className="surface-glow card-hover-zoom flex min-h-[118px] flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#131316] p-5 sm:p-6"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <a
@@ -133,7 +133,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noreferrer noopener"
                 data-cursor="link"
-                className="surface-glow card-hover-zoom group flex min-h-[118px] items-center justify-between gap-4 rounded-2xl border border-[rgba(220,228,238,0.14)] bg-[#131316] p-5 hover:bg-[#1A1A1F] sm:p-6"
+                className="surface-glow card-hover-zoom group flex min-h-[118px] items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#131316] p-5 hover:bg-[#1A1A1F] sm:p-6"
               >
                 <div className="flex min-w-0 items-start gap-4">
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DCE4EE]/30 bg-[#DCE4EE]/10 text-[#DCE4EE]">

@@ -1,6 +1,7 @@
 import { gsap } from "./gsap-config";
 
 const DECODE_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_-.#@";
+const SCRAMBLE_STEP_MS = 60;
 
 export interface DecodeTextOptions {
   duration?: number;
@@ -24,23 +25,49 @@ export function createTextDecodeTween(
 
   const state = { progress: 0 };
   const length = originalText.length;
-  const duration = options.duration ?? Math.min(1.8, Math.max(0.95, length * 0.04));
+  const duration = options.duration ?? Math.min(2.0, Math.max(1.2, length * 0.05));
+
+  let lastScrambleAt = 0;
+  let lastResolvedCount = -1;
+  let scrambledPool = Array.from({ length }, (_, idx) => {
+    const char = originalText[idx] ?? "";
+    if (/\s/.test(char)) return char;
+    return DECODE_GLYPHS[Math.floor(Math.random() * DECODE_GLYPHS.length)] ?? char;
+  });
 
   const renderFrame = (progress: number) => {
+    const now = performance.now();
     const resolvedCount = Math.floor(progress * length);
-    let output = "";
+    const shouldReshuffle = now - lastScrambleAt >= SCRAMBLE_STEP_MS;
 
+    if (!shouldReshuffle && resolvedCount === lastResolvedCount) {
+      return;
+    }
+
+    if (shouldReshuffle) {
+      lastScrambleAt = now;
+      scrambledPool = scrambledPool.map((prevGlyph, i) => {
+        const char = originalText[i] ?? "";
+        if (/\s/.test(char) || i < resolvedCount) return char;
+        return DECODE_GLYPHS[Math.floor(Math.random() * DECODE_GLYPHS.length)] ?? prevGlyph;
+      });
+    }
+
+    lastResolvedCount = resolvedCount;
+
+    let output = "";
     for (let i = 0; i < length; i++) {
       const char = originalText[i] ?? "";
       if (/\s/.test(char) || i < resolvedCount) {
         output += char;
       } else {
-        const glyphIndex = Math.floor(Math.random() * DECODE_GLYPHS.length);
-        output += DECODE_GLYPHS[glyphIndex] ?? char;
+        output += scrambledPool[i] ?? char;
       }
     }
 
-    element.textContent = output;
+    if (element.textContent !== output) {
+      element.textContent = output;
+    }
   };
 
   const tween = gsap.to(state, {

@@ -63,8 +63,8 @@ export function setupHeroAnimations(container: HTMLElement): () => void {
     decodeTargets.forEach((el, index) => {
       decodeCleanups.push(
         createTextDecodeTween(el, {
-          delay: 0.1 + index * 0.22,
-          duration: 1.15,
+          delay: 0.12 + index * 0.25,
+          duration: 1.4,
         })
       );
     });

@@ -1,4 +1,5 @@
 import { gsap } from "./gsap-config";
+import { createTextDecodeTween } from "./text-decode";
 
 export function setupHeroAnimations(container: HTMLElement): () => void {
   const mm = gsap.matchMedia();
@@ -56,6 +57,21 @@ export function setupHeroAnimations(container: HTMLElement): () => void {
         },
         0.18
       );
+
+    const decodeCleanups: Array<() => void> = [];
+    const decodeTargets = container.querySelectorAll<HTMLElement>("[data-decode-hero]");
+    decodeTargets.forEach((el, index) => {
+      decodeCleanups.push(
+        createTextDecodeTween(el, {
+          delay: 0.08 + index * 0.09,
+          duration: 0.65,
+        })
+      );
+    });
+
+    return () => {
+      decodeCleanups.forEach((dispose) => dispose());
+    };
   });
 
   mm.add("(prefers-reduced-motion: reduce)", () => {

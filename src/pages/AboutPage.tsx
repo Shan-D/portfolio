@@ -140,7 +140,10 @@ export function AboutPage() {
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#8E9BAE]">
                   {aboutPageData.hero.eyebrow}
                 </p>
-                <h1 className="mt-4 font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-[#F2F4F8] sm:text-4xl lg:text-[2.85rem]">
+                <h1
+                  data-decode-immediate
+                  className="mt-4 font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-[#F2F4F8] sm:text-4xl lg:text-[2.85rem]"
+                >
                   {aboutPageData.hero.title}
                 </h1>
 

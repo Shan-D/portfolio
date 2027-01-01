@@ -233,10 +233,13 @@ export function HeroSection() {
 
             <h1 className="font-display text-[clamp(2.4rem,5.4vw,4.65rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#F2F4F8]">
               <span data-hero-headline-line className="block">
-                I Build Things{" "}
+                <span data-decode-hero>I Build Things </span>
               </span>
               <span data-hero-headline-line className="block text-[#F2F4F8]">
-                That <span className="text-[#DCE4EE]">Matter.</span>
+                <span data-decode-hero>That </span>
+                <span data-decode-hero className="text-[#DCE4EE]">
+                  Matter.
+                </span>
               </span>
             </h1>
 

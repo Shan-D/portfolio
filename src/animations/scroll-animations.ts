@@ -1,9 +1,23 @@
 import { gsap, ScrollTrigger } from "./gsap-config";
+import { createTextDecodeTween } from "./text-decode";
 
 export function setupSectionScrollAnimations(container: HTMLElement): () => void {
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const decodeCleanups: Array<() => void> = [];
+
+    const immediateTargets =
+      container.querySelectorAll<HTMLElement>("[data-decode-immediate]");
+    immediateTargets.forEach((target, index) => {
+      decodeCleanups.push(
+        createTextDecodeTween(target, {
+          delay: 0.06 + index * 0.08,
+          duration: 0.65,
+        })
+      );
+    });
+
     const headers = container.querySelectorAll<HTMLElement>("[data-reveal-header]");
     headers.forEach((header) => {
       gsap.from(header, {
@@ -17,6 +31,21 @@ export function setupSectionScrollAnimations(container: HTMLElement): () => void
           start: "top 88%",
           once: true,
         },
+      });
+
+      const decodeNodes = header.querySelectorAll<HTMLElement>("[data-decode-text]");
+      decodeNodes.forEach((node, idx) => {
+        decodeCleanups.push(
+          createTextDecodeTween(node, {
+            delay: idx * 0.06,
+            duration: idx === 0 ? 0.45 : 0.65,
+            scrollTrigger: {
+              trigger: header,
+              start: "top 88%",
+              once: true,
+            },
+          })
+        );
       });
     });
 
@@ -35,6 +64,10 @@ export function setupSectionScrollAnimations(container: HTMLElement): () => void
         },
       });
     });
+
+    return () => {
+      decodeCleanups.forEach((dispose) => dispose());
+    };
   });
 
   mm.add("(prefers-reduced-motion: reduce)", () => {

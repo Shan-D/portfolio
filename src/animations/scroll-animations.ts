@@ -12,8 +12,8 @@ export function setupSectionScrollAnimations(container: HTMLElement): () => void
     immediateTargets.forEach((target, index) => {
       decodeCleanups.push(
         createTextDecodeTween(target, {
-          delay: 0.06 + index * 0.08,
-          duration: 0.65,
+          delay: 0.08 + index * 0.16,
+          duration: 1.45,
         })
       );
     });
@@ -37,8 +37,8 @@ export function setupSectionScrollAnimations(container: HTMLElement): () => void
       decodeNodes.forEach((node, idx) => {
         decodeCleanups.push(
           createTextDecodeTween(node, {
-            delay: idx * 0.06,
-            duration: idx === 0 ? 0.45 : 0.65,
+            delay: idx * 0.14,
+            duration: idx === 0 ? 0.95 : 1.35,
             scrollTrigger: {
               trigger: header,
               start: "top 88%",

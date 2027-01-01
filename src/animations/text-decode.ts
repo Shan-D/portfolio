@@ -24,7 +24,7 @@ export function createTextDecodeTween(
 
   const state = { progress: 0 };
   const length = originalText.length;
-  const duration = options.duration ?? Math.min(0.85, Math.max(0.45, length * 0.018));
+  const duration = options.duration ?? Math.min(1.8, Math.max(0.95, length * 0.04));
 
   const renderFrame = (progress: number) => {
     const resolvedCount = Math.floor(progress * length);

@@ -9,7 +9,7 @@ import { HeroSceneCanvas } from "../components/three/HeroSceneCanvas";
 
 const roleSegments = profileData.descriptor.split(" | ");
 
-const CV_PATH = "/cv/Shanaka-Dilsara-CV.pdf";
+const CV_PATH = profileData.cvUrl ?? "/cv/Shanaka-Dilsara-CV.pdf";
 const CV_FILENAME = "Shanaka-Dilsara-CV.pdf";
 
 function DotNetIcon() {

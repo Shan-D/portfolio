@@ -44,5 +44,5 @@ export const profileData: ProfileData = {
       displayValue: "linkedin.com/in/shanaka-dilsara-3a3055203",
     },
   },
-  cvUrl: undefined,
+  cvUrl: "/cv/Shanaka-Dilsara-CV.pdf",
 };

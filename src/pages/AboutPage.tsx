@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Download,
   Gamepad2,
   Mail,
   Shield,
@@ -167,11 +168,22 @@ export function AboutPage() {
                   <Link
                     to="/#contact"
                     data-cursor="magnetic"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(220,228,238,0.16)] bg-[#131316] px-5 py-2.5 text-sm font-medium text-[#F2F4F8] transition-colors duration-200 hover:border-[rgba(220,228,238,0.3)] hover:bg-[#1A1A1F]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.14] bg-[#131316] px-5 py-2.5 text-sm font-medium text-[#F2F4F8] transition-colors duration-200 hover:border-white/30 hover:bg-[#1A1A1F]"
                   >
                     <span>Get In Touch</span>
                     <ArrowRight className="h-4 w-4 text-[#8E9BAE]" aria-hidden="true" />
                   </Link>
+                  {profileData.cvUrl ? (
+                    <a
+                      href={profileData.cvUrl}
+                      download="Shanaka-Dilsara-CV.pdf"
+                      data-cursor="magnetic"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.14] bg-[#0C0C0E] px-5 py-2.5 text-sm font-medium text-[#DCE4EE] transition-colors duration-200 hover:border-white/30 hover:bg-[#1A1A1F]"
+                    >
+                      <Download className="h-4 w-4 text-[#DCE4EE]" aria-hidden="true" />
+                      <span>Download CV</span>
+                    </a>
+                  ) : null}
                 </div>
               </div>
 
